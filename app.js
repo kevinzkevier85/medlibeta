@@ -19,7 +19,8 @@
     return { settings: {}, questions: [] };
   }
   let USER = loadUser();
-  function saveUser() { try { localStorage.setItem(LSKEY, JSON.stringify(USER)); return true; } catch (e) { return false; } }
+  let WIPED = false;   // "ลบข้อมูลทั้งหมดในเครื่อง" ran: nothing may be written back before the reload
+  function saveUser() { if (WIPED) return true; try { localStorage.setItem(LSKEY, JSON.stringify(USER)); return true; } catch (e) { return false; } }
   function normProg(p) {
     p = p && typeof p === "object" ? p : {};
     const m = p.marks = p.marks && typeof p.marks === "object" ? p.marks : {};
@@ -30,6 +31,7 @@
   let PROG = normProg((() => { try { return JSON.parse(localStorage.getItem(PKEY) || "null"); } catch (e) { return null; } })());
   let progWarned = false;
   function saveProg() {
+    if (WIPED) return true;
     try { localStorage.setItem(PKEY, JSON.stringify(PROG)); return true; }
     catch (e) { if (!progWarned) { progWarned = true; toast("บันทึกความคืบหน้าไม่ได้ พื้นที่เบราว์เซอร์อาจเต็ม ลองส่งออกข้อมูลในหน้าตั้งค่า"); } return false; }
   }
@@ -41,7 +43,7 @@
   function syncState() {
     try { const s = JSON.parse(localStorage.getItem(SYNC_KEY) || "null"); return s && SYNC_CODE.test(s.code) ? s : null; } catch (e) { return null; }
   }
-  function setSyncState(s) { try { if (s) localStorage.setItem(SYNC_KEY, JSON.stringify(s)); else localStorage.removeItem(SYNC_KEY); } catch (e) { /* storage blocked */ } }
+  function setSyncState(s) { if (WIPED) return; try { if (s) localStorage.setItem(SYNC_KEY, JSON.stringify(s)); else localStorage.removeItem(SYNC_KEY); } catch (e) { /* storage blocked */ } }
   const syncBase = () => String(APP.config.drive_proxy_url || "").replace(/\/+$/, "");
   const normCode = (s) => String(s || "").trim().toLowerCase();
   // JSON with sorted keys, so two equal progress objects compare equal
@@ -149,31 +151,56 @@
     if (!r.ok) throw new Error(`อ่าน ${u} ไม่ได้ (HTTP ${r.status})`);
     return r.json();
   }
+  // Load fast first, check later: block.json files come in parallel (small, needed for the menu),
+  // exam files of every block also download in parallel. The full lib/validate.js check of each exam set
+  // runs after the first screen is drawn (validateLoaded), and a set that fails is taken out again.
   async function loadBlocks(base, sample) {
     let idx;
-    try { idx = await getJSON(`${base}/index.json`); } catch (e) { APP.problems.push(e.message); return; }
-    for (const id of idx.blocks || []) {
-      try {
-        const b = await getJSON(`${base}/${id}/block.json`);
-        const be = V.validateBlock(b);
-        if (be.length) { APP.problems.push(`บล็อก ${id}: ${be.slice(0, 3).join(" · ")}`); continue; }
-        if (findBlock(b.id)) { APP.problems.push(`รหัสบล็อก ${b.id} ซ้ำ`); continue; }
-        Object.assign(b, { _base: `${base}/${id}`, _sample: !!sample, exams: [], sets: [], papers: b.papers || [] });
-        const sets = await Promise.all(b.exam_sets.map((sid) => getJSON(`${b._base}/exams/${sid}.json`).catch((e) => { APP.problems.push(e.message); return null; })));
-        sets.forEach((set, i) => {
-          if (!set) return;
-          const sid = b.exam_sets[i];
-          const se = V.validateExamSet(set, b);
-          if (se.length) { APP.problems.push(`${id}/${sid}: ${se.slice(0, 3).join(" · ")}`); return; }
-          const qs = set.questions.slice().sort((x, y) => x.n - y.n);
-          qs.forEach((q) => { q._set = sid; });
-          const m = set.meta || {};
-          b.sets.push({ id: sid, meta: m, cohort: m.cohort || (qs[0] && qs[0].cohort) || 0, type: m.type || (qs[0] && qs[0].type) || "MCQ", title: m.title || sid, questions: qs, guide: set.guide || null });
-          b.exams.push(...qs);
-        });
-        APP.blocks.push(b);
-      } catch (e) { APP.problems.push(e.message); }
+    try { idx = await getJSON(`${base}/index.json`); } catch (e) { APP.problems.push(e.message); return []; }
+    const got = await Promise.all((idx.blocks || []).map((id) => getJSON(`${base}/${id}/block.json`).then((b) => [id, b], (e) => { APP.problems.push(e.message); return null; })));
+    const pending = [];
+    for (const r of got) {
+      if (!r) continue;
+      const [id, b] = r;
+      const be = V.validateBlock(b);
+      if (be.length) { APP.problems.push(`บล็อก ${id}: ${be.slice(0, 3).join(" · ")}`); continue; }
+      if (findBlock(b.id)) { APP.problems.push(`รหัสบล็อก ${b.id} ซ้ำ`); continue; }
+      Object.assign(b, { _base: `${base}/${id}`, _sample: !!sample, exams: [], sets: [], papers: b.papers || [] });
+      APP.blocks.push(b);
+      pending.push(loadSets(b, id));
     }
+    return pending;
+  }
+  async function loadSets(b, id) {
+    const sets = await Promise.all(b.exam_sets.map((sid) => getJSON(`${b._base}/exams/${sid}.json`).catch((e) => { APP.problems.push(e.message); return null; })));
+    sets.forEach((set, i) => {
+      const sid = b.exam_sets[i];
+      if (!set) return;
+      if (!Array.isArray(set.questions)) { APP.problems.push(`${id}/${sid}: ไม่มีรายการข้อสอบ`); return; }
+      const qs = set.questions.slice().sort((x, y) => x.n - y.n);
+      qs.forEach((q) => { q._set = sid; });
+      const m = set.meta || {};
+      b.sets.push({ id: sid, meta: m, cohort: m.cohort || (qs[0] && qs[0].cohort) || 0, type: m.type || (qs[0] && qs[0].type) || "MCQ", title: m.title || sid, questions: qs, guide: set.guide || null, _raw: set });
+      b.exams.push(...qs);
+    });
+  }
+  // full check with the one rule file (lib/validate.js), a few sets per idle slice so the page stays responsive
+  function validateLoaded() {
+    const todo = APP.blocks.flatMap((b) => b.sets.map((x) => [b, x]));
+    let bad = 0;
+    const idle = window.requestIdleCallback || ((f) => setTimeout(() => f({ timeRemaining: () => 8 }), 1));
+    const step = (dl) => {
+      while (todo.length && dl.timeRemaining() > 2) {
+        const [b, x] = todo.shift();
+        const se = V.validateExamSet(x._raw, b); delete x._raw;
+        if (!se.length) continue;
+        APP.problems.push(`${b.id}/${x.id}: ${se.slice(0, 3).join(" · ")}`); bad++;
+        b.sets = b.sets.filter((y) => y !== x); b.exams = b.exams.filter((q) => q._set !== x.id);
+      }
+      if (todo.length) idle(step);
+      else if (bad && !parseHash()[0]) route();   // show the problems banner on the home page
+    };
+    idle(step);
   }
 
   /* ---------- small UI helpers ---------- */
@@ -337,7 +364,7 @@
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('href="#/settings/about"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
       <div class="msep" role="separator"></div>
-      <div class="mgroup">${item('href="#/settings/data"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
+      <div class="mgroup">${item('href="#/settings/local"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
   }
   function drawMenu() {
     let m = document.getElementById("ddmenu");
@@ -367,6 +394,11 @@
   function viewHome() {
     const blocks = visibleBlocks();
     const card = (b) => {
+      if (APP.loading) return `<a class="card" href="#/b/${enc(b.id)}" data-bmodal="${esc(b.id)}" style="--blk:${esc(b.color || "var(--artery)")}">
+        <span class="code">${esc(b.id)}${b._sample ? `<span class="pill">ตัวอย่าง</span>` : ""}</span>
+        <span class="cname">${esc(b.name)}</span>
+        <span class="stats"><span>${b.exam_sets.length} ชุดข้อสอบ</span>${b.lectures.length ? `<span>${b.lectures.length} lecture</span>` : ""}</span>
+        <span class="meter"><span style="width:0%"></span></span><span class="hint">กำลังโหลดข้อสอบ…</span></a>`;
       const ex = liveExams(b).filter((q) => QZ.counts(q)), res = QZ.blockResults(b);   // draft/disputed and switched-off sets do not count
       const done = ex.filter((q) => q.id in res).length, ok = ex.filter((q) => res[q.id] >= 0.999).length, pct = ex.length ? Math.round((done / ex.length) * 100) : 0;
       return `<a class="card" href="#/b/${enc(b.id)}" data-bmodal="${esc(b.id)}" style="--blk:${esc(b.color || "var(--artery)")}">
@@ -387,7 +419,7 @@
     }).join("");
     main.innerHTML = `${problemsBanner()}
       <div class="head"><h2>ข้อสอบเก่า</h2><p class="hint">เลือกบล็อกเพื่อเปิด MCQ / KF / OSPE / Lecture · ความคืบหน้าเก็บในเบราว์เซอร์นี้</p></div>
-      ${quickBar(blocks)}
+      ${APP.loading ? "" : quickBar(blocks)}
       ${groups || `<div class="grid"><div class="card empty"><span>ไม่มีบล็อกที่แสดงอยู่</span><a href="#/settings">เปิดการแสดงบล็อกในหน้าตั้งค่า</a></div></div>`}`;
   }
   // per-viewer UI memory (which years are open in the menu / on the home page); storage may be blocked → in memory only
@@ -593,7 +625,7 @@
       const src = pdfSource(b, l), pane = this.pane();
       const status = (m, err) => { if (token === this.token) pane.innerHTML = `<p class="status ${err ? "err" : ""}">${esc(m)}</p>`; };
       if (!src) return status("บทนี้ยังไม่มีไฟล์ PDF ใส่ drive_file_id หรือ url ของบทนี้ใน block.json แล้วจะเปิดได้", true);
-      if (!window.pdfjsLib) return status("โหลดตัวอ่าน PDF ไม่ได้ ต้องมีโฟลเดอร์ vendor อยู่ข้าง index.html", true);
+      if (!(await loadPdfJs())) return status("โหลดตัวอ่าน PDF ไม่ได้ ต้องมีโฟลเดอร์ vendor อยู่ข้าง index.html", true);
       try {
         const rec = await idbGet(src.id).catch(() => null);
         let blob = rec && rec.blob, cached = !!blob;
@@ -608,7 +640,7 @@
           cached = true;
         }
         if (token !== this.token) return;
-        const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
+        const doc = await (await loadPdfJs()).getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
         if (token !== this.token) { doc.destroy(); return; }
         this.doc = doc;
         this.base = (await doc.getPage(1)).getViewport({ scale: 1 });
@@ -758,7 +790,18 @@
   }
 
   const P = { doc: null, docId: null, task: null, token: 0, page: 1, cached: false, text: null, textFor: null };
-  if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+  // PDF.js (~1.4 MB with its worker) loads only the first time a PDF is opened, not with the home page
+  let pdfjsP = null;
+  function loadPdfJs() {
+    if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if (!pdfjsP) pdfjsP = new Promise((res) => {
+      const sc = document.createElement("script"); sc.src = "vendor/pdf.min.js";
+      sc.onload = () => { if (window.pdfjsLib) window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js"; res(window.pdfjsLib || null); };
+      sc.onerror = () => { pdfjsP = null; sc.remove(); res(null); };
+      document.head.append(sc);
+    });
+    return pdfjsP;
+  }
   const pdfStatus = (msg, err) => { const el = $("#pdfstage"); if (el) el.innerHTML = `<p class="status ${err ? "err" : ""}">${esc(msg)}</p>`; };
 
   async function download(src, onProgress) {
@@ -810,7 +853,7 @@
     document.querySelectorAll(".hotpages .hp").forEach((a) => a.classList.toggle("cur", Number(a.dataset.hp) === page));
     $("#pdfrefs").innerHTML = qs.length ? `<div class="examnote"><b>${isPaper ? "ข้อในหน้านี้" : `หน้านี้เคยออกสอบ (ชุด ${[...ep[page].years].sort().join(", ")})`}</b>${qs.map((e) => `<a class="pill exam" href="#/q/${enc(e.id)}">ชุด ${e.cohort} ${e.type} ข้อ ${QZ.qPos(e)}</a>`).join("")}</div>` : "";
     if (!src) return pdfStatus("บทนี้ยังไม่มีไฟล์ PDF ใส่ drive_file_id หรือ url ของบทนี้ใน block.json แล้วจะเปิดได้", true);
-    if (!window.pdfjsLib) return pdfStatus("โหลดตัวอ่าน PDF ไม่ได้ ต้องมีโฟลเดอร์ vendor อยู่ข้าง index.html", true);
+    if (!(await loadPdfJs())) return pdfStatus("โหลดตัวอ่าน PDF ไม่ได้ ต้องมีโฟลเดอร์ vendor อยู่ข้าง index.html", true);
     const token = ++P.token;
     try {
       if (P.docId !== src.id) {
@@ -828,7 +871,7 @@
           P.cached = true;
         }
         if (token !== P.token) return;
-        const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
+        const doc = await (await loadPdfJs()).getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
         if (token !== P.token) { doc.destroy(); return; }
         P.doc = doc; P.docId = src.id;
       }
@@ -948,7 +991,7 @@
           await idbPut({ id: src.id, blob, saved: Date.now() }).catch(() => {});
         }
         if (token !== POP.token) return;
-        const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
+        const doc = await (await loadPdfJs()).getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
         if (token !== POP.token) { doc.destroy(); return; }
         POP.doc = doc; POP.docId = src.id;
       }
@@ -992,6 +1035,24 @@
     if (ev.target.classList && ev.target.classList.contains("pdfpop")) history.back();   // click on the dimmed backdrop
   }, true);
 
+  /* ---------- everything this site keeps in the browser: size + erase all ---------- */
+  const fmtBytes = (n) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const medlibKeys = () => { try { return Object.keys(localStorage).filter((k) => k.startsWith("medlib")); } catch (e) { return []; } };
+  async function localUsage() {
+    let ls = 0; try { medlibKeys().forEach((k) => { ls += (k.length + (localStorage.getItem(k) || "").length) * 2; }); } catch (e) { /* storage blocked */ }
+    let other = 0; try { if (navigator.storage && navigator.storage.estimate) other = (await navigator.storage.estimate()).usage || 0; } catch (e) { /* not supported */ }
+    return { ls, total: ls + other };
+  }
+  async function wipeAll() {
+    WIPED = true;
+    try { medlibKeys().forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage blocked */ }
+    try { if (P.doc) P.doc.destroy(); const db = idbP && (await idbP.catch(() => null)); if (db) db.close(); idbP = null;
+      await new Promise((res) => { const r = indexedDB.deleteDatabase("medlib"); r.onsuccess = r.onerror = r.onblocked = () => res(); }); } catch (e) { /* no IndexedDB */ }
+    try { if (window.caches) await Promise.all((await caches.keys()).filter((k) => k.startsWith("medlib-")).map((k) => caches.delete(k))); } catch (e) { /* no Cache API */ }
+    try { if (navigator.serviceWorker) await Promise.all((await navigator.serviceWorker.getRegistrations()).map((r) => r.unregister())); } catch (e) { /* no service worker */ }
+    location.replace(location.pathname);   // start fresh on the home page
+  }
+
   /* ---------- settings + personal data file ---------- */
   let toastMsg = null;
   async function viewSettings(section) {
@@ -1000,6 +1061,7 @@
     const opt = (v, cur, label) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(label)}</option>`;
     const lbl = { lec: "Lecture", exam: "ข้อสอบ", plan: "แผนอ่าน", true: "แสดง", false: "ซ่อน", normal: "ปกติ", large: "ใหญ่", xl: "ใหญ่มาก", xxl: "ใหญ่สุด", auto: "ตามเครื่อง", light: "สว่าง", dark: "มืด" };
     const pdfCount = await idbCount().catch(() => 0);
+    const local = await localUsage();
     // on/off rows use the same switch as the set toggles (shadcn Switch look)
     const tog = (id, attrs, on, title, sub) => `<div class="setrow"><label for="${id}">${title}<small>${sub}</small></label>
       <label class="switch solo"><input type="checkbox" role="switch" id="${id}" ${attrs} ${on ? "checked" : ""}><i aria-hidden="true"></i></label></div>`;
@@ -1053,6 +1115,11 @@
       <div class="section"><h3>ไฟล์ PDF ในเครื่อง</h3>
         <p class="hint">เก็บไว้ ${pdfCount} ไฟล์ ไฟล์ที่เคยเปิดแล้วจะเปิดได้แม้ไม่มีเน็ต · ดึงไฟล์จาก Google Drive: ${APP.config.drive_proxy_url ? "ผ่าน Cloudflare Worker" : APP.config.drive_api_key ? "ใช้ API key ในเครื่อง (config.json)" : "ยังไม่ได้ตั้งค่า"} · แจ้งเฉลย: ${APP.config.report_url || APP.config.drive_proxy_url ? "ส่งผ่าน Worker" : "ยังไม่ได้ตั้งค่า (ใช้วิธีคัดลอกข้อความ)"}</p>
         <div class="btns"><button class="btn danger" data-act="clearpdf" ${pdfCount ? "" : "disabled"}>ลบไฟล์ PDF ที่เก็บไว้</button></div></div>
+
+      <div class="section" id="local"><h3>ข้อมูลในเครื่อง</h3>
+        <p class="hint">เว็บนี้เก็บข้อมูลไว้ในเบราว์เซอร์นี้ประมาณ <b>${fmtBytes(local.total)}</b>: ความคืบหน้า การตั้งค่า และข้อสอบที่เพิ่มเอง ${fmtBytes(local.ls)} · ไฟล์ PDF ${pdfCount} ไฟล์ · ไฟล์ข้อสอบและรูปที่เก็บไว้ให้เปิดเร็วและใช้ออฟไลน์ · ไม่มีข้อมูลส่งไปที่อื่น นอกจากที่เปิดซิงก์ไว้เอง</p>
+        <p class="hint">ลบทั้งหมดแล้วเว็บจะกลับเป็นเหมือนเปิดครั้งแรก ความคืบหน้าที่ไม่ได้ส่งออกหรือซิงก์ไว้จะหายถาวร${syncState() ? " · รหัสซิงก์ในเครื่องนี้จะถูกลบด้วย (ข้อมูลบนเซิร์ฟเวอร์ยังอยู่ ใส่รหัสเดิมเพื่อดึงกลับได้)" : ""}</p>
+        <div class="btns"><button class="btn" data-act="export">ส่งออกไฟล์ความคืบหน้าก่อน</button><button class="btn danger" data-act="wipeall">ลบข้อมูลทั้งหมดในเครื่อง</button></div></div>
       ${toastMsg ? `<p class="toast ${toastMsg.err ? "err" : ""}">${esc(toastMsg.text)}</p>` : ""}
 
       <div class="section" id="about"><h3>เวอร์ชัน</h3>
@@ -1162,6 +1229,7 @@
     QZ.stop();
     if (view !== "search") $("#q").value = "";
     side(view, a);
+    if (APP.loading && view) { main.innerHTML = `<p class="hint">กำลังโหลดข้อสอบ…</p>`; return; }   // boot() routes again when the files are in
     switch (view) {
       case "b": return viewBlock(a[0]);
       case "lec": return a[0] ? viewLec(a[0], a[1], a[2]) : viewLecHome();
@@ -1206,7 +1274,7 @@
       if (d && d.dataset.act === "pickTheme") { DD.open = false; DD.sub = false; drawMenu(); }   // falls through to the normal theme handler below
     }
     const bm = ev.target.closest("a[data-bmodal]");   // home grid: open the block pop-up (ctrl/⌘/middle click still opens the page)
-    if (bm && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); openBlockModal(bm.dataset.bmodal); return; }
+    if (bm && !APP.loading && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0) { ev.preventDefault(); openBlockModal(bm.dataset.bmodal); return; }
     if (ev.target.closest("[data-bmclose]")) { closeBlockModal(); return; }
     const t = ev.target.closest("button, img[data-zoom]"); if (!t) return;
     if (t.dataset.act === "bmclose") { closeBlockModal(); return; }
@@ -1273,6 +1341,7 @@
     if (act === "syncnow") return syncNow();
     if (act === "syncoff") { if (!armed(t)) return; setSyncState(null); SY.msg = { text: "เลิกซิงก์ในเครื่องนี้แล้ว ความคืบหน้ายังอยู่ในเครื่อง" }; return route(); }
     if (act === "export") { toastMsg = { text: await exportUser() }; return route(); }
+    if (act === "wipeall") { if (!armed(t, "กดอีกครั้งเพื่อลบทั้งหมด")) return; t.disabled = true; t.textContent = "กำลังลบ…"; return wipeAll(); }
     if (act === "clearprog") {
       if (!armed(t)) return;
       const old = JSON.stringify(PROG); PROG = normProg({}); saveProg(); route();
@@ -1430,11 +1499,16 @@
     APP.defaults = { settings: Object.assign({ defaultTab: "exam", showDrafts: true, fontSize: "normal", hiddenBlocks: [], hiddenSets: [], showSample: false, theme: "auto" }, defs.settings) };
     applyTheme();
     applyFont();
-    await loadBlocks("data/blocks", false);
-    await loadBlocks("samples/blocks", true);
-    route();
+    const [p1, p2] = await Promise.all([loadBlocks("data/blocks", false), loadBlocks("samples/blocks", true)]);
+    APP.loading = true;
+    route();                  // menu + home cards show right away, exam numbers fill in when the files arrive
     drawContact();
+    await Promise.all(p1.concat(p2));
+    APP.loading = false;
+    const typing = document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    if (!typing) route(); else if (location.hash.startsWith("#/search/")) route();
     syncSoon();
+    validateLoaded();
   }
   /* ---------- PWA: install + offline (sw.js) ---------- */
   const PWA = { prompt: null, sw: false };
@@ -1444,6 +1518,7 @@
     navigator.serviceWorker.register("sw.js").catch(() => { PWA.sw = false; });
     navigator.serviceWorker.addEventListener("message", (e) => {
       const d = e.data || {}; const el = $("#cachemsg");
+      if (d.type === "data-updated" && !PWA.told) { PWA.told = true; toast("มีข้อสอบหรือเฉลยอัปเดตใหม่", "โหลดใหม่", () => location.reload()); }
       if (d.type === "cache-progress" && el) el.textContent = d.done >= d.total ? `เก็บรูปครบ ${d.total} รูปแล้ว` : `กำลังเก็บ ${d.done}/${d.total}…`;
     });
   }
