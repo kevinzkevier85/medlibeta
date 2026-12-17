@@ -29,6 +29,12 @@ samples/blocks/...              same layout, DEMO data only — never put real d
 Lecture: `id` (unique in the block, e.g. `L02`), `title`, `pages` (page count), `lecturer?`,
 and where the PDF is: `drive_file_id` (Google Drive file, shared "anyone with the link") or `file`
 (path relative to the block folder). With neither, the lecture shows but cannot be opened.
+Optional `spec` = how many questions this lecture gets in the current table of spec: `{ "mcq": 6, "kf": 9, "low": 0 }`
+(`low` = low-stake MCQ). Shown on the blueprint page.
+
+`topics.json` (next to block.json) is the hand-edited source that `tools/apply_topics.cjs` writes into the generated exam files:
+`topics`, `questions` (question id → topic id) and `lectures` (question id → list of `"L06"` or `{ "lecture": "L06", "pages": [14, 17] }`).
+`"lecture_pages_from_map": true` = every lecture page in this block comes from here, so removing one here removes it from the exams.
 
 Paper (original exam or answer-key PDF — shown in the ข้อสอบ tab next to its set, never in the Lecture tab):
 `id` (unique across lectures and papers, e.g. `MCQ52`, `MCQ52-KEY`), `title`, `pages`, `cohort`, `type` (`MCQ` / `KF` / `OSPE`),

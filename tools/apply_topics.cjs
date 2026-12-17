@@ -29,12 +29,21 @@ function withTopic(q, topic) {
   return out;
 }
 
-// "read this lecture" refs ({lecture} without pages) come from topics.json › lectures; refs with pages are left alone
-function withLectures(q, ls) {
+// topics.json › lectures[<question id>] = list of "L06" (read this lecture) or {"lecture":"L06","pages":[14,17]}
+const lecList = (ls) => (Array.isArray(ls) ? ls : ls ? [ls] : []).map((l) => (typeof l === "string" ? { lecture: l } : l));
+// Lecture refs written after the paper refs. Refs without pages always come from the map. Refs with pages that are already
+// in the exam file are kept (CVS has its own) unless the map gives pages for that lecture, or `own` says all of them come from the map.
+function withLectures(q, ls, own) {
   if (!Array.isArray(q.refs)) return q;
-  const keep = q.refs.filter((r) => !(r && r.lecture && r.pages === undefined));
-  const add = (Array.isArray(ls) ? ls : ls ? [ls] : []).filter((l, i, a) => a.indexOf(l) === i && !keep.some((r) => r && r.lecture === l));
-  return { ...q, refs: [...keep, ...add.map((l) => ({ lecture: l }))] };
+  const list = lecList(ls), paged = new Set(list.filter((l) => l.pages).map((l) => l.lecture));
+  const keep = q.refs.filter((r) => !(r && r.lecture && (own || r.pages === undefined || paged.has(r.lecture))));
+  const seen = new Set(), add = [];
+  for (const l of list) {
+    const key = JSON.stringify([l.lecture, l.pages]);
+    if (seen.has(key) || (!l.pages && (paged.has(l.lecture) || keep.some((r) => r && r.lecture === l.lecture)))) continue;
+    seen.add(key); add.push(l.pages ? { lecture: l.lecture, pages: l.pages } : { lecture: l.lecture });
+  }
+  return { ...q, refs: [...keep, ...add] };
 }
 
 function applyTopics(blockDir) {
@@ -45,21 +54,27 @@ function applyTopics(blockDir) {
   const raws = files.map((f) => fs.readFileSync(f, "utf8")), sets = raws.map((r) => JSON.parse(r));
   // check everything before writing anything
   const seen = new Set(sets.flatMap((s) => s.questions.map((q) => q.id)));
-  const lecIds = new Set((block.lectures || []).map((l) => l.id)), lecMap = map.lectures || {};
+  const lecs = new Map((block.lectures || []).map((l) => [l.id, l])), lecMap = map.lectures || {};
   const bad = [
     ...Object.entries(map.questions || {}).filter(([, tp]) => !ids.has(tp)).map(([qid, tp]) => `${qid}: ไม่มีหัวข้อ ${tp} ในรายชื่อ`),
-    ...Object.entries(lecMap).flatMap(([qid, ls]) => (Array.isArray(ls) ? ls : [ls]).filter((l) => !lecIds.has(l)).map((l) => `${qid}: ไม่มี lecture ${l} ในบล็อก`)),
+    ...Object.entries(lecMap).flatMap(([qid, ls]) => lecList(ls).flatMap(({ lecture, pages }) => {
+      const doc = lecs.get(lecture);
+      if (!doc) return [`${qid}: ไม่มี lecture ${lecture} ในบล็อก`];
+      if (pages === undefined) return [];
+      const ok = Array.isArray(pages) && pages.length && pages.every((p) => Number.isInteger(p) && p > 0 && p <= doc.pages);
+      return ok ? [] : [`${qid}: ${lecture} เลขหน้า ${JSON.stringify(pages)} ใช้ไม่ได้ (มี ${doc.pages} หน้า)`];
+    })),
   ];
   if (bad.length) throw new Error(`topics.json ของ ${block.id} ผิด:\n  ${bad.join("\n  ")}`);
   // a question removed from the exams but still in topics.json: skip it (warn), never block the rebuild
-  const stale = Object.keys(map.questions || {}).filter((qid) => !seen.has(qid));
+  const stale = [...new Set([...Object.keys(map.questions || {}), ...Object.keys(lecMap)])].filter((qid) => !seen.has(qid));
 
   let tagged = 0; const untagged = [];
   sets.forEach((s, i) => {
     s.questions = s.questions.map((q) => {
-      const tp = map.questions[q.id];
+      const tp = (map.questions || {})[q.id];
       if (tp) tagged++; else untagged.push(q.id);
-      return withLectures(withTopic(q, tp), lecMap[q.id]);
+      return withLectures(withTopic(q, tp), lecMap[q.id], map.lecture_pages_from_map);
     });
     writeLike(files[i], raws[i], s);
   });
