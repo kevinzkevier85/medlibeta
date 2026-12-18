@@ -205,4 +205,18 @@ t("stemMarks: no phrases or empty phrase → stem unchanged", () => {
   assert.deepStrictEqual(Q.stemMarks("abc", ["", null]), [{ t: "abc", k: false }]);
   assert.deepStrictEqual(Q.stemMarks("", ["x"]), []);
 });
+t("lectureBlueprint: count per lecture × cohort, spec by type, untagged", () => {
+  const lec = [{ id: "L1", spec: { mcq: 6 } }, { id: "L2" }, { id: "L3" }];
+  const mq = (cohort, type, ...ls) => ({ cohort, type, refs: [{ paper: "P", pages: [1] }, ...ls.map((lecture) => ({ lecture, pages: [1] }))] });
+  const r = Q.lectureBlueprint([mq(51, "MCQ", "L2"), mq(50, "MCQ", "L2", "L1"), mq(51, "KF", "L1"), mq(51, "MCQ")], lec, "MCQ");
+  assert.deepStrictEqual(r.cohorts, [51, 50]);
+  assert.deepStrictEqual(r.rows.map((x) => [x.id, x.total, x.spec]), [["L2", 2, null], ["L1", 1, 6], ["L3", 0, null]]);
+  assert.deepStrictEqual(r.rows[0].byCohort, { 51: 1, 50: 1 });
+  assert.deepStrictEqual([r.tagged, r.untagged], [2, 1]);
+});
+t("lectureBlueprint: two refs to the same lecture count once; unknown lecture ignored", () => {
+  const q = { cohort: 51, type: "MCQ", refs: [{ lecture: "L1", pages: [1] }, { lecture: "L1", pages: [9] }, { lecture: "LX" }] };
+  const r = Q.lectureBlueprint([q], [{ id: "L1" }], "MCQ");
+  assert.deepStrictEqual([r.rows[0].total, r.tagged, r.untagged], [1, 1, 0]);
+});
 console.log(`\n${pass} ผ่าน`);
