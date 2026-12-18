@@ -623,6 +623,34 @@ window.MedLibQuizUI = function (ML) {
     h += `<h3>อ่านซ่อมจากข้อที่ผิดในชุดนี้</h3>${rereadHTML(b, wrong) || `<div class="empty">ยังไม่มีข้อที่ผิด เมื่อตรวจคำตอบแล้ว หน้าที่ควรอ่านซ่อมจะขึ้นที่นี่</div>`}`;
     ML.main.innerHTML = h;
   }
+  // #/blueprint/<block>[/<type>]: questions per lecture × cohort, with this year's spec count, from the sets that are on
+  function viewBlueprint(bid, type) {
+    const b = ML.findBlock(bid);
+    if (!b) return ML.notFound(`ไม่พบบล็อก ${bid}`);
+    const qs = ML.examsOf(b);
+    const types = ["MCQ", "KF", "OSPE"].filter((x) => qs.some((q) => q.type === x));
+    const ty = types.includes(String(type || "").toUpperCase()) ? String(type).toUpperCase() : types[0] || "MCQ";
+    let h = `<div class="crumbs"><a href="#/">ข้อสอบ</a><span>/</span><a href="#/b/${enc(b.id)}">${esc(b.name)}</a><span>/</span><span>Blueprint</span></div>
+      <div class="head"><h2>Blueprint: lecture ไหนออกกี่ข้อ</h2><p class="hint">นับเป็นจำนวนข้อ จากชุดที่เปิดอยู่ · ข้อที่อ้าง 2 lecture นับในทั้งสองแถว</p></div>`;
+    if (!b.lectures.length) { ML.main.innerHTML = h + `<div class="empty">บล็อกนี้ยังไม่มีข้อมูล lecture</div>`; return; }
+    const r = C.lectureBlueprint(qs, b.lectures, ty);
+    const res = blockResults(b), max = Math.max(1, ...r.rows.flatMap((x) => Object.values(x.byCohort)));
+    const hasSpec = r.rows.some((x) => x.spec !== null);
+    // cohorts whose questions have no lecture yet would be a column of zeros: leave them out
+    const cols = r.cohorts.filter((c) => r.rows.some((x) => x.byCohort[c]));
+    const mine = (l) => {
+      const ids = qs.filter((q) => q.type === ty && (q.refs || []).some((x) => x.lecture === l) && C.counts(q, kov()) && q.id in res);
+      return ids.length ? `${ids.length}/${ids.filter((q) => res[q.id] >= 0.999).length}` : "–";
+    };
+    h += `<nav class="tabs bptabs">${types.map((x) => `<a class="tab ${x === ty ? "on" : ""}" href="#/blueprint/${enc(b.id)}/${x}">${x}</a>`).join("")}</nav>`;
+    h += `<div class="tablewrap"><table class="blueprint"><thead><tr><th>Lecture</th>${hasSpec ? "<th>ปีนี้ (spec)</th>" : ""}${cols.map((c) => `<th>${c}</th>`).join("")}<th>รวม</th><th>ฉันทำ/ถูก</th><th></th></tr></thead><tbody>${r.rows.map((x) => {
+      const cells = cols.map((c) => { const n = x.byCohort[c] || 0; return `<td class="n" style="--a:${(n / max).toFixed(2)}">${n}</td>`; }).join("");
+      return `<tr data-l="${esc(x.id)}"><td class="bplec">${esc(lecName(b, x.id))}</td>${hasSpec ? `<td class="spec">${x.spec === null ? "–" : x.spec}</td>` : ""}${cells}<td class="tot">${x.total}</td><td>${mine(x.id)}</td>
+        <td class="lpbtn"><a class="btn sm" href="#/lec/${enc(b.id)}/${enc(x.id)}">อ่าน</a><button class="btn sm" data-z="mixlec" data-b="${esc(b.id)}" data-l="${esc(x.id)}">ฝึก</button></td></tr>`;
+    }).join("")}</tbody></table></div>`;
+    h += `<p class="hint">${ty} ระบุ lecture แล้ว ${r.tagged} ข้อ${r.untagged ? ` · ยังไม่ระบุ lecture ${r.untagged} ข้อ` : ""}</p>`;
+    ML.main.innerHTML = h;
+  }
   // Reading plan per lecture, for blocks whose questions point at lectures but not at pages yet (END)
   function lecPlanHTML(b, qs) {
     const res = blockResults(b), by = {};
@@ -1060,5 +1088,5 @@ window.MedLibQuizUI = function (ML) {
     return false;
   }
 
-  return { counts: (q) => C.counts(q, kov()), qPos, view, viewSingle, viewStats, reviewCounts, lastActive, examTabHTML, setCardHTML, planHTML, planTypes, onClick, onChange, onInput, onKey, stop, blockResults };
+  return { counts: (q) => C.counts(q, kov()), qPos, view, viewSingle, viewStats, viewBlueprint, reviewCounts, lastActive, examTabHTML, setCardHTML, planHTML, planTypes, onClick, onChange, onInput, onKey, stop, blockResults };
 };

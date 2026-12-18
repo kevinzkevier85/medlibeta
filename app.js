@@ -505,7 +505,7 @@
     const mine = USER.questions.filter((q) => q.block === b.id);
     main.innerHTML = `<div class="crumbs"><a href="#/">ข้อสอบ</a><span>/</span><span>${esc(b.name)}</span></div>
       <div class="head blockhead" style="--blk:${esc(b.color || "var(--artery)")}"><h2><i class="dot"></i>${esc(b.name)}</h2>
-        <p class="hint">${nSetQ} ข้อ${b._sample ? " · ข้อมูลตัวอย่าง" : ""}</p></div>
+        <p class="hint">${nSetQ} ข้อ${b._sample ? " · ข้อมูลตัวอย่าง" : ""}${b.lectures.length ? ` · <a href="#/blueprint/${enc(b.id)}">Blueprint: lecture ไหนออกกี่ข้อ</a>` : ""}</p></div>
       ${QZ.examTabHTML(b)}
       ${mine.length ? `<h3>ข้อที่ฉันเพิ่มเอง (${mine.length})</h3><div class="rows">${mine.map((e) => `<a class="row" href="#/q/${enc(e.id)}"><span class="id">ชุด ${e.cohort} · ข้อ ${e.n}</span><span class="t">${esc(stem(e).slice(0, 80))}</span><span class="meta"><span class="pill">ของฉัน</span></span></a>`).join("")}</div>` : ""}`;
   }
@@ -1315,6 +1315,7 @@
       case "info": return viewInfo();
       case "add": return viewAdd();
       case "stats": return QZ.viewStats();
+      case "blueprint": return QZ.viewBlueprint(a[0], a[1]);
       default: return viewHome();
     }
   }

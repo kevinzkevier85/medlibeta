@@ -851,3 +851,12 @@ body.examfold .qfoldbar { display: flex; position: sticky; top: 8px; z-index: 10
 .logitem { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .logitem > summary { cursor: pointer; padding: 4px 0; }
 .logitem > ul { margin: 4px 0 8px; }
+/* #/blueprint/<block>: lecture × cohort counts */
+.bptabs { margin: 0 0 8px; }
+.blueprint { border-collapse: collapse; width: 100%; font-size: 14px; }
+.blueprint th, .blueprint td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.blueprint th:first-child, .blueprint td.bplec { text-align: left; white-space: normal; min-width: 150px; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.blueprint td.n { background: color-mix(in srgb, var(--artery, #c0392b) calc(var(--a) * 45%), transparent); }
+.blueprint td.spec, .blueprint td.tot { font-weight: 600; }
+.blueprint td.lpbtn { text-align: right; }
+.blueprint td.lpbtn .btn + .btn { margin-left: 4px; }
