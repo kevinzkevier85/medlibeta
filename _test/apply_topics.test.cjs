@@ -18,7 +18,7 @@ function makeBlock(map, opts = {}) {
   const paper = { refs: [{ paper: "MCQ1", pages: [1] }] };
   const set = { meta: { set_id: "1_MCQ", block: "X" }, questions: [q(1, paper), q(2, paper), q(3, { ...paper, ...(opts.oldTopic ? { topic: "adrenal" } : {}) })] };
   fs.writeFileSync(path.join(dir, "exams", "1_MCQ.json"), JSON.stringify(set, null, 1));
-  fs.writeFileSync(path.join(dir, "topics.json"), JSON.stringify({ topics: TOP, questions: map, ...(opts.lectures ? { lectures: opts.lectures } : {}) }, null, 2));
+  fs.writeFileSync(path.join(dir, "topics.json"), JSON.stringify({ topics: TOP, questions: map, ...(opts.lectures ? { lectures: opts.lectures } : {}), ...(opts.own ? { lecture_pages_from_map: true } : {}) }, null, 2));
   return dir;
 }
 const read = (dir, f) => fs.readFileSync(path.join(dir, f), "utf8");
@@ -70,5 +70,44 @@ t("lectures: unknown lecture id → throws, nothing written", () => {
   const dir = makeBlock({}, { lectures: { "X-1-MCQ-001": ["L9"] } }), before = snap(dir);
   assert.throws(() => applyTopics(dir), (e) => /L9/.test(e.message));
   assert.deepStrictEqual(snap(dir), before);
+});
+const P14 = { lecture: "L1", pages: [1, 4] };
+const refsOf = (dir, i) => JSON.parse(read(dir, "exams/1_MCQ.json")).questions[i].refs;
+t("lectures with pages: written after paper refs, same on a second run", () => {
+  const dir = makeBlock({}, { lectures: { "X-1-MCQ-001": [P14, "L2"] } });
+  applyTopics(dir); const a = snap(dir); applyTopics(dir);
+  assert.deepStrictEqual(snap(dir), a);
+  assert.deepStrictEqual(refsOf(dir, 0), [{ paper: "MCQ1", pages: [1] }, P14, { lecture: "L2" }]);
+});
+t("changed pages replace the old ref of that lecture", () => {
+  const dir = makeBlock({}, { lectures: { "X-1-MCQ-001": [P14] } }); applyTopics(dir);
+  const f = path.join(dir, "topics.json"), m = JSON.parse(read(dir, "topics.json"));
+  m.lectures["X-1-MCQ-001"] = [{ lecture: "L1", pages: [7] }]; fs.writeFileSync(f, JSON.stringify(m));
+  applyTopics(dir);
+  assert.deepStrictEqual(refsOf(dir, 0), [{ paper: "MCQ1", pages: [1] }, { lecture: "L1", pages: [7] }]);
+});
+t("refs with pages that are not in the map are left alone (CVS)", () => {
+  const dir = makeBlock({}, { lectures: { "X-1-MCQ-001": ["L1", { lecture: "L2", pages: [3] }] } });
+  const f = path.join(dir, "exams", "1_MCQ.json"), s = JSON.parse(read(dir, "exams/1_MCQ.json"));
+  s.questions[0].refs = [P14]; s.questions[1].refs = [P14]; fs.writeFileSync(f, JSON.stringify(s, null, 1));
+  applyTopics(dir);
+  assert.deepStrictEqual(refsOf(dir, 0), [P14, { lecture: "L2", pages: [3] }]);
+  assert.deepStrictEqual(refsOf(dir, 1), [P14]);
+});
+t("bad page (past the end, or not a list of numbers) → throws, nothing written", () => {
+  for (const pages of [[10], [], [0], "3"]) {
+    const dir = makeBlock({}, { lectures: { "X-1-MCQ-001": [{ lecture: "L1", pages }] } }), before = snap(dir);
+    assert.throws(() => applyTopics(dir), /X-1-MCQ-001.*L1/); assert.deepStrictEqual(snap(dir), before);
+  }
+});
+t("lecture map id no longer in the exams → listed as stale", () => {
+  assert.deepStrictEqual(applyTopics(makeBlock({}, { lectures: { "X-1-MCQ-009": [P14] } })).stale, ["X-1-MCQ-009"]);
+});
+t("lecture_pages_from_map: dropping a question from the map removes its pages too", () => {
+  const dir = makeBlock({}, { own: true, lectures: { "X-1-MCQ-001": [P14, { lecture: "L1", pages: [8] }], "X-1-MCQ-002": [P14] } }); applyTopics(dir);
+  assert.deepStrictEqual(refsOf(dir, 0), [{ paper: "MCQ1", pages: [1] }, P14, { lecture: "L1", pages: [8] }]);
+  const m = JSON.parse(read(dir, "topics.json")); delete m.lectures["X-1-MCQ-002"];
+  fs.writeFileSync(path.join(dir, "topics.json"), JSON.stringify(m)); applyTopics(dir);
+  assert.deepStrictEqual(refsOf(dir, 1), [{ paper: "MCQ1", pages: [1] }]);
 });
 console.log(`\n${pass} ผ่าน`);
