@@ -128,6 +128,7 @@ mark { background: #FFE58A; color: #18202E; border-radius: 3px; padding: 0 2px; 
 .nav small { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: .75rem; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--blk, var(--artery)); flex: none; }
 .main { padding: 22px 28px 90px; max-width: 1000px; width: 100%; min-width: 0; }
+.credit { grid-column: 2; padding: 0 28px 24px; font-size: .78rem; color: var(--muted); }
 
 /* ---------- common blocks ---------- */
 .head { margin-bottom: 14px; }
@@ -558,9 +559,11 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   .brand { font-size: 1rem; }
   .side { position: static; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 10px; gap: 4px; }
   .side .lbl { display: none; }
+  .cfab { display: none; }   /* phones: contact is in the ▾ menu (ติดต่อผู้ดูแล) */
   .nav { width: auto; white-space: nowrap; padding: 6px 10px; }
   .nav small { display: none; }
   .main { padding: 14px 16px 90px; }
+  .credit { grid-column: 1; padding: 0 16px 20px; }
   .tabs, .qrow, .side { scrollbar-width: none; }
   .toolbar select { flex: 1 1 140px; }
   .qhdr, .pdfbar { top: 53px; }
@@ -586,6 +589,7 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
 .shell.lecmode { grid-template-columns: minmax(0, 1fr); }
 .shell.lecmode .side { display: none; }
 .shell.lecmode .main { max-width: none; padding: 0; }
+.shell.lecmode .credit { display: none; }
 .lec { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: calc(100vh - 57px); height: calc(100dvh - 57px); }
 .lecside { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--surface); min-height: 0; }
 .lechead { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-bottom: 1px solid var(--line); }
@@ -599,7 +603,6 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
 .lecitem a:hover { color: var(--vein); }
 .lecitem .lid { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
 .lecitem .sub { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
-.lecitem .hotn { color: var(--artery); }
 .lecitem.on { background: var(--artery-soft); box-shadow: inset 3px 0 0 var(--artery); }
 .lecitem.on a { font-weight: 600; }
 .lecitem.isdone a { color: var(--muted); }
@@ -613,7 +616,9 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
 .rdtitle { flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rdtitle b { font-family: var(--mono); color: var(--artery); margin-right: 4px; }
 .zoom { display: inline-flex; gap: 2px; }
-.drawerbtn, .srchbtn { display: none; }
+.srchbtn { display: none; }
+.drawerbtn { white-space: nowrap; flex: none; }
+@media (min-width: 761px) { .lec.collapsed { grid-template-columns: minmax(0, 1fr); } .lec.collapsed .lecside { display: none; } }   /* computer: ☰ hides the lecture list */
 .lecmain .hotpages { padding: 0 14px; margin: 6px 0 0; }
 .lecmain #examnote, .lecmain #toc, .lecmain #pdfhits { padding: 0 14px; }
 .lecmain #toc .tocs { max-height: 40vh; overflow-y: auto; margin: 8px 0; }
@@ -636,7 +641,7 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   .lecside { position: fixed; left: 0; top: 0; bottom: 0; width: min(320px, 86vw); z-index: 70; transform: translateX(-102%); transition: transform .2s; box-shadow: var(--shadow); }
   .lec.drawer .lecside { transform: none; }
   .lec.drawer .lecscrim { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,.35); }
-  .drawerbtn, .srchbtn { display: inline-flex; }
+  .drawerbtn, .srchbtn { display: inline-flex; } .drawerbtn { white-space: nowrap; flex: none; }
   .rdbar { padding: 6px 8px; gap: 4px 6px; }
   .rdbar .btn.sm { padding: 3px 8px; }
   .rdtitle { order: -1; flex-basis: calc(100% - 50px); font-size: .92rem; }
@@ -786,6 +791,8 @@ body.modal-open { overflow: hidden; }
 /* settings: on/off rows */
 .switch.solo { gap: 0; flex: none; }
 .setrow.sub { background: var(--hover); padding-top: 8px; padding-bottom: 8px; }
+.setrow.sub > b { white-space: nowrap; flex: none; }
+.setrow.sub .yrall { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
 @media (max-width: 760px) {
   .yrlist { flex-direction: row; padding-left: 0; margin-left: 0; border-left: 0; gap: 4px; }
   .yrbtn { margin-top: 0; white-space: nowrap; width: auto; }

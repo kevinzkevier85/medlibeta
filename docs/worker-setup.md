@@ -49,7 +49,7 @@ Worker `medlib` → **Settings** → **Variables and Secrets** → **Add**
 | `DRIVE_API_KEY` | **Secret** | key จากขั้น 4.1 |
 | `GITHUB_TOKEN` | **Secret** | token จากขั้น 4.2 |
 | `GITHUB_REPO` | Text | `kevinzkevier85/medlibeta` |
-| `ALLOWED_ORIGINS` | Text | `https://kevinzkevier85.github.io,http://localhost:8765,http://127.0.0.1:8765` |
+| `ALLOWED_ORIGINS` | Text | `https://kevinzkevier85.github.io,https://medlibeta.pages.dev,http://localhost:8765,http://127.0.0.1:8765` |
 
 กด **Deploy** อีกครั้งถ้ามีปุ่มขึ้น
 
