@@ -339,7 +339,7 @@ window.MedLibQuizUI = function (ML) {
       const cls = ["qc", graded ? ss : fl ? "flag" : ss === "answered" ? "answered" : "", graded && fl ? "flag-ring" : "", x === q ? "cur" : ""].join(" ");
       return `<button class="${cls}" data-go="${at(x)}" title="ข้อ ${at(x)}">${at(x)}</button>`;
     }).join("") || `<span class="hint">ไม่มีข้อที่ตรงกับตัวกรอง</span>`;
-    const lecs = [...new Set(s.questions.flatMap((x) => (x.refs || []).filter((y) => y.lecture).map((y) => y.lecture)))].sort();
+    const lecs = C.lectureSort(new Set(s.questions.flatMap((x) => (x.refs || []).filter((y) => y.lecture).map((y) => y.lecture))), b.lectures);
     const sel = (v, l, cur) => `<option value="${esc(v)}" ${cur === v ? "selected" : ""}>${esc(l)}</option>`;
     const limit = r.mode === "timed" ? limitOf(s) * 60 : 0;
     const timerTxt = () => (r.mode === "practice" ? "" : limit ? `เหลือ ${mmss(Math.max(0, limit - r.elapsed))}` : `เวลา ${mmss(r.elapsed)}`);
@@ -666,7 +666,7 @@ window.MedLibQuizUI = function (ML) {
     const qs = ML.examsOf(b), res = blockResults(b);
     const lecCount = {};
     qs.forEach((q) => new Set((q.refs || []).filter((x) => x.lecture).map((x) => x.lecture)).forEach((l) => { lecCount[l] = (lecCount[l] || 0) + 1; }));
-    const lecs = Object.keys(lecCount).sort();
+    const lecs = C.lectureSort(Object.keys(lecCount), b.lectures);
     const wrongN = qs.filter((q) => q.id in res && res[q.id] < 0.999).length;
     const flagN = qs.filter((q) => marks().flag[q.id]).length;
     const unsureN = uncountedTried(b).length;

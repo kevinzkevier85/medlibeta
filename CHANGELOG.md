@@ -15,6 +15,7 @@
 - บล็อก Gastrointestinal มี lecture 25 บท (L1A–L24B) เปิด PDF จาก Google Drive ได้ในแท็บ Lecture · มีจำนวนข้อตาม table of spec ปี 2569
 - MCQ รุ่น 47–51 จำนวน 352 ข้อ บอกหน้า lecture ที่ใช้ตอบ (ใต้เฉลย และป้าย "หน้านี้เคยออกสอบ" ในหน้า lecture) · แผนอ่าน GI เรียงตามหน้าที่ออกบ่อย
 - L15 ใช้ฉบับใหม่ 61 หน้า (ไม่มี Hepatitis B/D) · 2 ข้อที่ไม่มีหน้าในสไลด์ไม่ใส่เลขหน้า
+- การ์ดในแท็บ Lecture และตัวกรอง lecture ในชุดข้อสอบเรียงตามลำดับบทของบล็อก (L1A, L1B, L2 … ) ไม่เรียงตามตัวอักษรที่ทำให้ L11 ขึ้นก่อน L1A (`lib/quizcore.js › lectureSort`)
 - เครื่องมือ: `auditor/tools/import_lecture_map.py` (`--drive-ids`, `--offsets`, ตั้ง `lecture_pages_from_map`) · `tools/apply_topics.cjs` รับเลขหน้า lecture
 
 ## v0.67.1 · 2026-12-14 · เฉลยข้อผิด/ข้อถูกแยกสีชัดทุกธีม
