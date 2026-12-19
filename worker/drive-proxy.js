@@ -15,7 +15,7 @@
 // Settings (Worker → Settings → Variables and Secrets):
 //   DRIVE_API_KEY    type "Secret"  — Google API key restricted to "Google Drive API" only
 //   ALLOWED_ORIGINS  type "Text"    — comma-separated sites allowed to use this worker, e.g.
-//                    https://kevinzkevier85.github.io,http://localhost:8765,http://127.0.0.1:8765
+//                    https://kevinzkevier85.github.io,https://medlibeta.pages.dev,http://localhost:8765,http://127.0.0.1:8765
 //   GITHUB_TOKEN     type "Secret"  — fine-grained token: only the medlibeta repo, permission "Issues: Read and write"
 //   GITHUB_REPO      type "Text"    — owner/repo, e.g. kevinzkevier85/medlibeta
 //   SYNC             KV namespace binding (Worker → Settings → Bindings → KV namespace, variable name SYNC)

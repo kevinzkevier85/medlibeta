@@ -238,6 +238,12 @@
     el.innerHTML = contactHTML();
     if (CT.open) { const x = document.getElementById("ctext"); if (x) x.focus(); }
   }
+  // search box: the long hint is cut to "ค้นทุ…" on phones, so phones show only "ค้น"
+  {
+    const qi = document.getElementById("q"), mq = matchMedia("(max-width: 760px)"), long = qi ? qi.placeholder : "";
+    const setPh = () => { if (qi) qi.placeholder = mq.matches ? "ค้น" : long; };
+    setPh(); if (mq.addEventListener) mq.addEventListener("change", setPh);
+  }
   async function contactSend() {
     const cats = [...document.querySelectorAll('#cpanel [data-act="ccat"][aria-pressed="true"]')].map((b) => b.dataset.c);
     const text = ($("#ctext").value || "").trim(), msg = $("#cmsg");
@@ -350,6 +356,7 @@
     plus: MI('<path d="M12 5v14M5 12h14"/>'),
     phone: MI('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'),
     info: MI('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'),
+    chat: MI('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
     check: MI('<path d="M5 12l5 5 9-10"/>'),
     right: MI('<path d="M9 6l6 6-6 6"/>'),
     trash: MI('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),
@@ -362,7 +369,7 @@
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('href="#/settings/sync"', MICONS.sync, "ซิงก์ข้ามเครื่อง")}${item('data-act="export"', MICONS.download, "ส่งออกความคืบหน้า")}${item('href="#/add"', MICONS.plus, "เพิ่มข้อสอบ")}${item('href="#/settings/app"', MICONS.phone, "ติดตั้งแอป / ใช้ออฟไลน์")}</div>
       <div class="msep" role="separator"></div>
-      <div class="mgroup">${item('href="#/settings/about"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
+      <div class="mgroup">${item('data-act="contactmenu"', MICONS.chat, "ติดต่อผู้ดูแล")}${item('href="#/settings/about"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('href="#/settings/local"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
   }
@@ -536,11 +543,11 @@
   }
   const lecFilter = { q: "" };
   function lecListHTML(b, lid) {
-    const ex = examsOf(b), q = lecFilter.q.trim().toLowerCase();
+    const q = lecFilter.q.trim().toLowerCase();
     return b.lectures.filter((l) => !q || (l.id + " " + l.title).toLowerCase().includes(q)).map((l) => {
-      const r = readOf(b, l.id) || {}, n = ex.filter((e) => (e.refs || []).some((x) => x.lecture === l.id)).length;
+      const r = readOf(b, l.id) || {};
       return `<div class="lecitem ${l.id === lid ? "on" : ""} ${r.done ? "isdone" : ""}"><button class="readchk" data-read="${esc(l.id)}" aria-pressed="${!!r.done}" title="${r.done ? "อ่านจบแล้ว (กดเพื่อยกเลิก)" : "ติ๊กว่าอ่านจบแล้ว"}">${r.done ? "✓" : ""}</button>
-        <a href="#/lec/${enc(b.id)}/${enc(l.id)}${r.page && !r.done ? "/" + r.page : ""}"><span class="lid">${esc(l.id)}</span> ${esc(l.title)}<span class="sub">${l.pages} หน้า${r.page && !r.done ? ` · อ่านถึงหน้า ${r.page}` : ""}${n ? ` · <span class="hotn">ออกสอบ ${n}</span>` : ""}${l.drive_file_id || l.file || l.url ? "" : " · ยังไม่มีไฟล์"}</span></a></div>`;
+        <a href="#/lec/${enc(b.id)}/${enc(l.id)}${r.page && !r.done ? "/" + r.page : ""}"><span class="lid">${esc(l.id)}</span> ${esc(l.title)}<span class="sub">${l.pages} หน้า${r.page && !r.done ? ` · อ่านถึงหน้า ${r.page}` : ""}${l.drive_file_id || l.file || l.url ? "" : " · ยังไม่มีไฟล์"}</span></a></div>`;
     }).join("") || `<p class="hint" style="padding:10px">ไม่พบ lecture</p>`;
   }
   function lecHeadHTML(b, lid) {
@@ -1065,8 +1072,11 @@
     // on/off rows use the same switch as the set toggles (shadcn Switch look)
     const tog = (id, attrs, on, title, sub) => `<div class="setrow"><label for="${id}">${title}<small>${sub}</small></label>
       <label class="switch solo"><input type="checkbox" role="switch" id="${id}" ${attrs} ${on ? "checked" : ""}><i aria-hidden="true"></i></label></div>`;
-    const blocksRows = byYear(enabledBlocks()).map(([y, bs]) => `<div class="setrow sub"><b>${esc(yearName(y))}</b><span class="hint">${bs.filter((b) => !s.hiddenBlocks.includes(b.id)).length}/${bs.length} บล็อกที่แสดง</span></div>`
-      + bs.map((b) => tog(`hide-${esc(b.id)}`, `data-hide="${esc(b.id)}"`, !s.hiddenBlocks.includes(b.id), `แสดงบล็อก ${esc(b.name)}`, `ค่ากลาง: ${d.hiddenBlocks.includes(b.id) ? "ซ่อน" : "แสดง"}`)).join("")).join("");
+    const blocksRows = byYear(enabledBlocks()).map(([y, bs]) => { const nOn = bs.filter((b) => !s.hiddenBlocks.includes(b.id)).length;
+      return `<div class="setrow sub"><b>${esc(yearName(y))}</b><span class="yrall"><span class="hint">${nOn}/${bs.length} บล็อกที่แสดง</span>`
+        + `<button class="btn sm" data-act="yearblocks" data-y="${esc(y)}" data-on="1"${nOn === bs.length ? " disabled" : ""}>เปิดทั้งหมด</button>`
+        + `<button class="btn sm" data-act="yearblocks" data-y="${esc(y)}" data-on="0"${nOn === 0 ? " disabled" : ""}>ปิดทั้งหมด</button></span></div>`
+        + bs.map((b) => tog(`hide-${esc(b.id)}`, `data-hide="${esc(b.id)}"`, !s.hiddenBlocks.includes(b.id), `แสดงบล็อก ${esc(b.name)}`, `ค่ากลาง: ${d.hiddenBlocks.includes(b.id) ? "ซ่อน" : "แสดง"}`)).join(""); }).join("");
     const TYPES = ["MCQ", "KF", "OSPE"];
     const setsRows = enabledBlocks().filter((b) => b.sets.length).map((b) => {
       const on = onSets(b).length;
@@ -1271,6 +1281,7 @@
       if (d && d.id === "ddbtn") { if (DD.open) closeMenu(false); else openMenu(ev.detail === 0); return; }   // keyboard click (detail 0) → focus first item
       if (d && d.dataset.act === "ddsub") { DD.sub = !DD.sub; drawMenu(); const f = DD.sub ? $("#ddmenu .subm .mitem") : $('#ddmenu [data-act="ddsub"]'); if (f) f.focus(); return; }
       if (d && d.dataset.act === "export") { closeMenu(true); toast(await exportUser()); return; }
+      if (d && d.dataset.act === "contactmenu") { closeMenu(false); CT.open = true; drawContact(); return; }   // phones: the floating button is hidden, contact lives here
       if (d && d.dataset.act === "pickTheme") { DD.open = false; DD.sub = false; drawMenu(); }   // falls through to the normal theme handler below
     }
     const bm = ev.target.closest("a[data-bmodal]");   // home grid: open the block pop-up (ctrl/⌘/middle click still opens the page)
@@ -1331,6 +1342,13 @@
       return;
     }
     if (act === "reset") { if (!armed(t)) return; USER.settings = {}; saveUser(); applyTheme(); toastMsg = { text: "กลับไปใช้ค่ากลางทั้งหมดแล้ว" }; return route(); }
+    if (act === "yearblocks") {   // show / hide every block of one year at once (Settings › บล็อกที่แสดง)
+      const ids = (byYear(enabledBlocks()).find(([y]) => String(y) === t.dataset.y) || [, []])[1].map((b) => b.id);
+      const h = S().hiddenBlocks.filter((x) => !ids.includes(x)); if (t.dataset.on !== "1") h.push(...ids);
+      const same = JSON.stringify([...h].sort()) === JSON.stringify([...APP.defaults.settings.hiddenBlocks].sort());
+      if (same) delete USER.settings.hiddenBlocks; else USER.settings.hiddenBlocks = h;
+      saveUser(); return route();
+    }
     if (act === "setsall") {   // switch every set of one block on/off without re-drawing the page (keeps <details> open)
       const b = findBlock(t.dataset.b); if (!b) return;
       setHidden(b.sets.map((x) => setKey(b, x.id)), t.dataset.on !== "1");

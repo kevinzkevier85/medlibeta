@@ -4,6 +4,7 @@ _test/shots/
 
 # Drive API key stays on this computer only (see config.example.json)
 config.json
+config.json.bak
 
 # Python venv + exam auditor caches (source PDFs and rendered pages are not committed)
 .venv/
@@ -13,3 +14,6 @@ __pycache__/
 
 # Reference repos cloned for comparison (CVS-pdf, psu-quiz)
 _ref/
+
+# END lecture PDFs live on Google Drive (drive_file_id in block.json); local copies only
+data/blocks/END/pdf/
