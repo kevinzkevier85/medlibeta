@@ -369,7 +369,7 @@
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('href="#/settings/sync"', MICONS.sync, "ซิงก์ข้ามเครื่อง")}${item('data-act="export"', MICONS.download, "ส่งออกความคืบหน้า")}${item('href="#/add"', MICONS.plus, "เพิ่มข้อสอบ")}${item('href="#/settings/app"', MICONS.phone, "ติดตั้งแอป / ใช้ออฟไลน์")}</div>
       <div class="msep" role="separator"></div>
-      <div class="mgroup">${item('data-act="contactmenu"', MICONS.chat, "ติดต่อผู้ดูแล")}${item('href="#/settings/about"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
+      <div class="mgroup">${item('data-act="contactmenu"', MICONS.chat, "ติดต่อผู้ดูแล")}${item('href="#/info"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('href="#/settings/local"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
   }
@@ -1075,7 +1075,15 @@
 
   /* ---------- settings + personal data file ---------- */
   let toastMsg = null;
+  // #/info: version + change log (moved out of settings, it was long) · newest open, older ones folded
+  function viewInfo() {
+    const v = APP.version, hs = v.history || [];
+    const entry = (h, open) => `<details class="logitem"${open ? " open" : ""}><summary><strong class="mono">v${esc(h.version)}</strong> <span class="hint">· ${esc(fmtDate(h.date))}${h.title ? " · " + esc(h.title) : ""}</span></summary><ul>${(h.changes || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></details>`;
+    main.innerHTML = `<div class="head"><h2>เวอร์ชันและสิ่งที่เปลี่ยน</h2><p class="hint">MedLib <b class="mono">v${esc(v.version)}</b> · ${esc(fmtDate(v.date))} · กดหัวข้อเพื่อดูรายละเอียด</p></div>
+      <div class="log">${hs.map((h, i) => entry(h, i === 0)).join("")}</div>`;
+  }
   async function viewSettings(section) {
+    if (section === "about") { location.replace("#/info"); return; }   // old link
     const s = S(); const d = APP.defaults.settings; const mine = USER.settings;
     const own = (k) => (k in mine ? `<span class="own">ค่าส่วนตัว</span>` : "");
     const opt = (v, cur, label) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(label)}</option>`;
@@ -1146,8 +1154,7 @@
       ${toastMsg ? `<p class="toast ${toastMsg.err ? "err" : ""}">${esc(toastMsg.text)}</p>` : ""}
 
       <div class="section" id="about"><h3>เวอร์ชัน</h3>
-        <p>MedLib <b class="mono">v${esc(v.version)}</b> · ${esc(fmtDate(v.date))}</p>
-        <div class="log">${(v.history || []).map((h) => `<div><strong class="mono">v${esc(h.version)}</strong> <span class="hint">· ${esc(fmtDate(h.date))}${h.title ? " · " + esc(h.title) : ""}</span><ul>${(h.changes || []).map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("")}</div></div>`;
+        <p>MedLib <b class="mono">v${esc(v.version)}</b> · ${esc(fmtDate(v.date))} · <a href="#/info">ดูสิ่งที่เปลี่ยน →</a></p></div>`;
     toastMsg = null;
     if (section && section.startsWith("sets") && $("#sets")) {   // #/settings/sets or #/settings/sets-END (opens that block)
       const d = $(`#sets details[data-blk="${CSS.escape(section.slice(5))}"]`); if (d) d.open = true;
@@ -1249,6 +1256,7 @@
     if (view === "pdf") { const b = findBlock(a[0]); if (b && b.lectures.some((x) => x.id === a[1])) return goLec(`#/lec/${enc(a[0])}/${enc(a[1])}/${a[2] || 1}`); }
     if (view !== "pdf") { delete main.dataset.pdf; P.token++; }
     if (view !== "lec" || !a[0]) { delete main.dataset.lec; RD.close(); }
+    if (!(view === "set" && a[2] === "run")) document.body.classList.remove("examfold");
     QZ.stop();
     if (view !== "search") $("#q").value = "";
     side(view, a);
@@ -1262,6 +1270,7 @@
       case "pdf": return viewPdf(a[0], a[1], Number(a[2]) || 1);
       case "search": { const qv = a.join("/"); if ($("#q").value !== qv) $("#q").value = qv; return viewSearch(qv); }
       case "settings": return viewSettings(a[0]);
+      case "info": return viewInfo();
       case "add": return viewAdd();
       case "stats": return QZ.viewStats();
       default: return viewHome();
@@ -1467,6 +1476,7 @@
     }
     if (ev.key === "ArrowDown" && ev.target.id === "ddbtn" && !DD.open) { ev.preventDefault(); openMenu(true); return; }
     if (ev.key === "Escape" && document.body.classList.contains("reading") && !BM.id && !CT.open) { setReading(false); const f = $(".readbtn"); if (f) f.focus(); return; }
+    if (ev.key === "Escape" && document.body.classList.contains("examfold") && !BM.id && !CT.open && !POP.open && !$("img.zoom")) { document.body.classList.remove("examfold"); const f = $(".foldbtn"); if (f) f.focus(); return; }
     if (ev.key === "Escape" && BM.id) { closeBlockModal(); return; }
     if (ev.key === "Escape" && CT.open) { CT.open = false; drawContact(); const f = $(".sidecontact"); if (f && f.offsetParent) f.focus(); return; }
     if (ev.key === "Escape") { const z = $("img.zoom"); if (z) { z.classList.remove("zoom"); z.style.transform = ""; return; } if (POP.open) { history.back(); return; } }

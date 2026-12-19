@@ -344,7 +344,8 @@ window.MedLibQuizUI = function (ML) {
     const limit = r.mode === "timed" ? limitOf(s) * 60 : 0;
     const timerTxt = () => (r.mode === "practice" ? "" : limit ? `เหลือ ${mmss(Math.max(0, limit - r.elapsed))}` : `เวลา ${mmss(r.elapsed)}`);
     const isLast = !next;
-    ML.main.innerHTML = headHTML(b, s, "") + `
+    const fold = `<div class="readbar qfoldbar"><span class="t"><b>${esc(s.title)}</b></span><span class="pg">ข้อ ${i + 1} / ${r.qids.length}</span><span class="pg" id="ztimer2">${timerTxt()}</span><button class="readexit" data-z="fold">ขยาย</button></div>`;
+    ML.main.innerHTML = fold + headHTML(b, s, "") + `
       <div class="qhdr">
         <div class="qnav ${r.navOpen ? "open" : ""}"><div class="qrow">${strip}</div><button class="qexp" data-z="navtoggle">${r.navOpen ? "ย่อ" : "ดูทั้งหมด"}</button></div>
         <div class="qlegend"><span><i class="lg ok"></i>ถูก</span><span><i class="lg wrong"></i>ผิด</span><span><i class="lg partial"></i>ถูกบางส่วน</span><span><i class="lg flag"></i>ปักธง</span><span><i class="lg answered"></i>ตอบแล้ว รอตรวจ</span><span class="done">${r.mode === "practice" ? `ทำแล้ว ${st.checked + st.uncounted}/${st.total} · ถูก ${st.ok}` : `ตอบแล้ว ${st.answered}/${st.total}`}</span></div>
@@ -352,7 +353,7 @@ window.MedLibQuizUI = function (ML) {
       <div class="toolbar"><span class="pill">${MODE_TH[r.mode]}</span>${r.kind !== "full" ? `<span class="pill">${KIND_TH[r.kind]}</span>` : ""}
         ${lecs.length ? `<select data-zf="lec" aria-label="กรองตาม Lecture">${sel("all", "ทุก Lecture", r.lec || "all")}${lecs.map((l) => sel(l, lecName(b, l).slice(0, 48), r.lec)).join("")}</select>` : ""}
         <select data-zf="filter" aria-label="กรองตามสถานะ">${sel("all", "ทุกข้อ", r.filter || "all")}${sel("blank", "ยังไม่ได้ทำ", r.filter)}${sel("wrong", "เฉพาะข้อที่ผิด", r.filter)}${sel("flag", "เฉพาะข้อที่ปักธง", r.filter)}</select>
-        <span class="timer" id="ztimer">${timerTxt()}</span></div>
+        <span class="timer" id="ztimer">${timerTxt()}</span><button class="btn sm foldbtn" data-z="fold" title="ย่อแถบด้านบน เหลือแค่ข้อสอบ (Esc ขยาย)">ย่อ</button></div>
       <article class="qcard">
         <div class="qhead"><div class="qnum">ข้อ ${i + 1} <small>/ ${r.qids.length} · ${esc(q.type)}${s.mix ? ` · ชุด ${q.cohort}` : ""}</small>${uncountedBadge(q)}</div>
           <button class="flagbtn" data-z="flag" aria-pressed="${!!marks().flag[q.id]}">${marks().flag[q.id] ? "ปักธงไว้ทบทวนแล้ว" : "ปักธงไว้ทบทวน"}</button></div>
@@ -373,7 +374,7 @@ window.MedLibQuizUI = function (ML) {
     TIMER = setInterval(() => {
       if (!document.body.contains($("#ztimer"))) return stop();
       if (r.mode === "timed") clockNow(r); else r.elapsed++;
-      $("#ztimer").textContent = timerTxt();
+      $("#ztimer").textContent = timerTxt(); const t2 = $("#ztimer2"); if (t2) t2.textContent = timerTxt();
       if (limit && r.elapsed >= limit) { r.elapsed = limit; ML.toast("หมดเวลาสอบ ส่งคำตอบให้แล้ว"); finishRound(b, s, r, true); return; }
       if (++tick % 5 === 0) save();
     }, 1000);
@@ -880,6 +881,11 @@ window.MedLibQuizUI = function (ML) {
       startRound(c.b, c.s, { mode, shuffleQ, shuffleC }); return true;
     }
     if (z === "abandon") { if (!ML.armed(t)) return true; const r = activeRound(c.b, c.s); if (r) { r.done = true; r.abandoned = true; r.finished = Date.now(); save(); } rerender(); return true; }
+    if (z === "fold") {   // fold every bar above the question into one thin bar; stays folded from question to question
+      const on = !document.body.classList.contains("examfold"); document.body.classList.toggle("examfold", on);
+      const f = $(on ? ".qfoldbar .readexit" : ".foldbtn"); if (f) f.focus();
+      return true;
+    }
     if (z === "navtoggle") { c.r.navOpen = !c.r.navOpen; save(); rerender(); return true; }
     if (z === "flag") { const id = t.dataset.q || (q && q.id); if (id) { if (marks().flag[id]) delete marks().flag[id]; else { marks().flag[id] = true; C.reviewAdd(P(), (ML.findQuestion(id) || {}).q, Date.now(), kov()); } C.touch(P(), "flag", id); save(); rerender(); } return true; }
     if (z === "check") { if (q && c.r) { c.r.chk[q.id] = true; graded(q, c.r); save(); rerender(); } return true; }
