@@ -224,9 +224,7 @@
   function contactHTML() {
     const chat = `<div class="cmsg bot">สวัสดี มีอะไรให้ช่วยไหม เลือกเรื่องด้านล่าง แล้วเล่าสั้น ๆ ได้เลย<small>ถ้าเป็นปัญหาของข้อสอบข้อหนึ่ง ใช้ปุ่ม "แจ้งปัญหาข้อนี้" ใต้ข้อนั้นจะส่งเลขข้อให้อัตโนมัติ</small></div>`
       + (CT.sent ? `<div class="cmsg me">${esc(CT.sent.text)}</div><div class="cmsg bot">${CT.sent.html}</div>` : "");
-    return `<button class="cfab" data-act="contact" aria-expanded="${CT.open}" aria-controls="cpanel" title="ติดต่อผู้ดูแล">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>${CT.open ? "ปิด" : "ติดต่อ"}</span></button>
-      ${CT.open ? `<section class="cpanel" id="cpanel" role="dialog" aria-label="ติดต่อผู้ดูแล"><header><b>ติดต่อผู้ดูแล MedLib</b><button class="linkbtn" data-act="contact" aria-label="ปิด">✕</button></header>
+    return `${CT.open ? `<section class="cpanel" id="cpanel" role="dialog" aria-label="ติดต่อผู้ดูแล"><header><b>ติดต่อผู้ดูแล MedLib</b><button class="linkbtn" data-act="contact" aria-label="ปิด">✕</button></header>
         <div class="cbody">${chat}</div>
         ${CT.sent && CT.sent.ok ? `<div class="cfoot"><button class="btn sm" data-act="contactnew">เขียนเรื่องใหม่</button></div>` : `<div class="cfoot"><div class="chips">${CONTACT_CATS.map(([k, l]) => `<button type="button" class="chip" data-act="ccat" data-c="${k}" aria-pressed="false">${l}</button>`).join("")}</div>
           <textarea id="ctext" rows="3" placeholder="พิมพ์ข้อความ…"></textarea>
@@ -319,6 +317,8 @@
         return [`<button class="nav yrbtn" data-act="navyr" data-y="${y}" aria-expanded="${open}" aria-controls="yr-${y}"><span>${esc(yearName(y))}</span><small>${bs.length}</small><i class="chev" aria-hidden="true"></i></button>`,
           `<div class="yrlist" id="yr-${y}"${open ? "" : " hidden"}>${bs.map((b) => `<a class="nav ${cur === b.id ? "on" : ""}" href="${lecMode ? `#/lec/${enc(b.id)}` : `#/b/${enc(b.id)}`}" style="--blk:${esc(b.color || "var(--artery)")}"><i class="dot"></i>${esc(b.name)}</a>`).join("")}</div>`];
       }),
+      // bottom of the menu: contact + credit (phones use the page footer instead)
+      `<div class="sidefoot"><button class="nav sidecontact" data-act="contact" aria-controls="cpanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ติดต่อผู้ดูแล</button><small class="sidecredit">Powered by Kelvin and Fin</small></div>`,
     ].join("");
     const IC = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const ICONS = {
@@ -599,12 +599,18 @@
     RD.open(b, l, Math.max(1, Number(page) || (readOf(b, l.id) || {}).page || 1));
   }
 
+  // Reading mode: hide every bar above the lecture, keep one thin bar (title · page · exit)
+  function setReading(on) {
+    if (document.body.classList.contains("reading") === on) return;
+    document.body.classList.toggle("reading", on);
+    window.dispatchEvent(new Event("resize"));   // the PDF re-fits to the new width
+  }
   // Continuous-scroll reader: page boxes are laid out first, canvases render when they come near the screen.
   const RD = {
     b: null, l: null, key: null, doc: null, token: 0, zoom: 1, base: null, obs: null, cur: 1, rendered: new Set(), saveT: 0, text: null,
-    close() { this.token++; if (this.obs) this.obs.disconnect(); this.obs = null; if (this.doc) this.doc.destroy(); Object.assign(this, { doc: null, key: null, text: null, rendered: new Set() }); },
+    close() { setReading(false); this.token++; if (this.obs) this.obs.disconnect(); this.obs = null; if (this.doc) this.doc.destroy(); Object.assign(this, { doc: null, key: null, text: null, rendered: new Set() }); },
     pane() { return $("#lecpages"); },
-    scale() { const p = this.pane(); return Math.max(0.3, ((p ? p.clientWidth : 800) - 40) / this.base.width) * this.zoom; },
+    scale() { const p = this.pane(); return Math.max(0.1, ((p ? p.clientWidth : 800) - 40) / this.base.width) * this.zoom; },   // low floor: wide slides must still fit a phone
     async open(b, l, page) {
       const key = b.id + "/" + l.id;
       if (this.key === key && $("#lecpages")) { this.goto(page); return; }
@@ -617,6 +623,7 @@
           <button class="btn sm drawerbtn" data-act="drawer" title="ย่อ/ขยายรายชื่อ lecture" aria-label="ย่อ/ขยายรายชื่อ lecture">☰</button>
           ${prev ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(prev.id)}" title="lecture ก่อนหน้า: ${esc(prev.title)}">‹ ${esc(prev.id)}</a>` : ""}
           <span class="rdtitle"><b>${esc(l.id)}</b> ${esc(l.title)}</span>
+          <button class="btn sm readbtn" data-act="readmode" title="โหมดอ่าน: ซ่อนแถบด้านบน เหลือแค่หน้า lecture (Esc ออก)">📖<span class="rmlbl"> โหมดอ่าน</span></button>
           ${next ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(next.id)}" title="lecture ถัดไป: ${esc(next.title)}">${esc(next.id)} ›</a>` : ""}
           <button class="btn sm" data-read="${esc(l.id)}" aria-pressed="${!!r.done}">${r.done ? "✓ อ่านจบแล้ว" : "อ่านจบแล้ว"}</button>
         </div>
@@ -629,6 +636,7 @@
           <span id="pdfinfo" class="hint"></span>
         </div>
         ${hotStripHTML(b, l)}
+        <div class="readbar"><span class="t"><b>${esc(l.id)}</b> ${esc(l.title)}</span><span class="pg">หน้า <span id="rdpg">${page}</span> / <span id="rdtot">${l.pages}</span></span><button class="readexit" data-act="readmode">ออกจากโหมดอ่าน</button></div>
         <div id="examnote"></div><div id="toc"></div><div id="pdfhits"></div>
         <div class="lecpages" id="lecpages"><p class="status">กำลังโหลด…</p></div>`;
       markRead(b, l.id, { page });
@@ -655,7 +663,7 @@
         if (token !== this.token) { doc.destroy(); return; }
         this.doc = doc;
         this.base = (await doc.getPage(1)).getViewport({ scale: 1 });
-        $("#pgtotal").textContent = `/ ${doc.numPages}`; $("#pgin").max = doc.numPages;
+        $("#pgtotal").textContent = `/ ${doc.numPages}`; $("#rdtot").textContent = doc.numPages; $("#pgin").max = doc.numPages;
         $("#pdfinfo").textContent = cached ? "เก็บไว้ในเครื่องแล้ว อ่านได้แม้ไม่มีเน็ต" : "";
         this.layout(Math.min(page, doc.numPages));
       } catch (e) { status(e.message || "เปิดไฟล์นี้ไม่ได้", true); }
@@ -702,6 +710,7 @@
       if (n === this.cur) return;
       this.cur = n;
       const inp = $("#pgin"); if (inp && document.activeElement !== inp) inp.value = n;
+      const rp = $("#rdpg"); if (rp) rp.textContent = n;
       history.replaceState(null, "", `#/lec/${enc(this.b.id)}/${enc(this.l.id)}/${n}`); lastHash = location.hash;
       this.note();
       clearTimeout(this.saveT); const b = this.b, l = this.l; this.saveT = setTimeout(() => markRead(b, l.id, { page: n }), 600);
@@ -1318,7 +1327,7 @@
       return route();
     }
     const act = t.dataset.act;
-    if (act === "contact") { CT.open = !CT.open; drawContact(); if (!CT.open) { const f = $(".cfab"); if (f) f.focus(); } return; }
+    if (act === "contact") { CT.open = !CT.open; drawContact(); if (!CT.open) { const f = $(".sidecontact"); if (f && f.offsetParent) f.focus(); } return; }
     if (act === "contactnew") { CT.sent = null; return drawContact(); }
     if (act === "ccat") { t.setAttribute("aria-pressed", String(t.getAttribute("aria-pressed") !== "true")); return; }
     if (act === "contactsend") return contactSend();
@@ -1339,6 +1348,11 @@
       if (matchMedia("(max-width: 760px)").matches) { l.classList.toggle("drawer"); return; }
       const hide = l.classList.toggle("collapsed"); try { localStorage.setItem(LECSIDE_KEY, hide ? "hidden" : "shown"); } catch (e) {}
       window.dispatchEvent(new Event("resize"));   // the PDF re-fits to the new width
+      return;
+    }
+    if (act === "readmode") {
+      const on = !document.body.classList.contains("reading"); setReading(on);
+      const f = $(on ? ".readexit" : ".readbtn"); if (f) f.focus();
       return;
     }
     if (act === "toc") { const el = $("#toc"); el.innerHTML = el.innerHTML ? "" : tocHTML(RD.b, RD.l); return; }
@@ -1452,8 +1466,9 @@
       if (ev.key === "Home" || ev.key === "End") { ev.preventDefault(); const f = ev.key === "Home" ? items[0] : items[items.length - 1]; if (f) f.focus(); return; }
     }
     if (ev.key === "ArrowDown" && ev.target.id === "ddbtn" && !DD.open) { ev.preventDefault(); openMenu(true); return; }
+    if (ev.key === "Escape" && document.body.classList.contains("reading") && !BM.id && !CT.open) { setReading(false); const f = $(".readbtn"); if (f) f.focus(); return; }
     if (ev.key === "Escape" && BM.id) { closeBlockModal(); return; }
-    if (ev.key === "Escape" && CT.open) { CT.open = false; drawContact(); const f = $(".cfab"); if (f) f.focus(); return; }
+    if (ev.key === "Escape" && CT.open) { CT.open = false; drawContact(); const f = $(".sidecontact"); if (f && f.offsetParent) f.focus(); return; }
     if (ev.key === "Escape") { const z = $("img.zoom"); if (z) { z.classList.remove("zoom"); z.style.transform = ""; return; } if (POP.open) { history.back(); return; } }
     if (POP.open) { if (ev.key === "ArrowRight") popAction("next"); if (ev.key === "ArrowLeft") popAction("prev"); return; }
     if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
