@@ -1,6 +1,6 @@
 """Register a block's lectures and the lecture pages each MCQ uses.
 
-  python auditor/tools/import_lecture_map.py --map <mcq_lecture_map.json> --block GI [--drive-ids <json>]
+  python auditor/tools/import_lecture_map.py --map <mcq_lecture_map.json> --block GI [--drive-ids <json>] [--offsets <json>]
 
 Reads the lecture map made outside the repo (GI: projects/GI/lecture/_build_mcq_map.py):
   questions[<question id>] = {refs: [{lecture, pages}], weak}, pages[<lecture>] = page count.
@@ -10,6 +10,8 @@ Writes
 then run  node tools/apply_topics.cjs <B>  to put the refs into the exam files.
 Questions not on the site are skipped with a warning; questions with no refs are skipped.
 --drive-ids: {"<lecture id>": "<drive file id>"}; ids already in block.json are kept.
+--offsets: {"<file name in map.files>": n} (GI/lecture-toc/_offsets.json): the PDFs on Drive have n
+  contents pages in front, so page counts and lecture pages are shifted by n (map pages stay original).
 """
 import argparse, json, os, sys
 
@@ -61,8 +63,10 @@ def write_like(f, data):
         with open(f, "w", encoding="utf-8", newline="\n") as h: h.write(out)
 
 
-def build(block, m, block_json, site_ids, drive_ids):
-    """Return (lectures list, topics lectures dict, warnings). Raises ValueError on bad input."""
+def build(block, m, block_json, site_ids, drive_ids, offsets=None):
+    """Return (lectures list, topics lectures dict, warnings). Raises ValueError on bad input.
+    offsets: {lecture id: contents pages in front of the Drive file}; page ranges are checked on the original."""
+    offsets = offsets or {}
     rows = LECTURES[block]
     total = {k: sum(r[2][k] for r in rows) for k in ("mcq", "kf", "low")}
     if total != SPEC_TOTAL[block]: raise ValueError(f"spec รวมไม่ตรง: {total} ≠ {SPEC_TOTAL[block]}")
@@ -72,12 +76,12 @@ def build(block, m, block_json, site_ids, drive_ids):
         lid, title, spec = r[0], r[1], r[2]
         pages = r[3] if len(r) > 3 else m["pages"].get(lid)
         if not pages: raise ValueError(f"{lid}: ไม่รู้จำนวนหน้า")
-        l = {**old.get(lid, {}), "id": lid, "title": title, "pages": pages}
+        l = {**old.get(lid, {}), "id": lid, "title": title, "pages": pages + offsets.get(lid, 0)}
         did = drive_ids.get(lid) or l.get("drive_file_id")
         if did: l["drive_file_id"] = did
         l["spec"] = spec
         lectures.append(l)
-    known = {l["id"]: l["pages"] for l in lectures}
+    known = {l["id"]: l["pages"] - offsets.get(l["id"], 0) for l in lectures}
     out, warn = {}, []
     for qid, v in sorted(m["questions"].items()):
         refs = [x for x in v.get("refs") or []]
@@ -87,20 +91,33 @@ def build(block, m, block_json, site_ids, drive_ids):
             if x["lecture"] not in known: raise ValueError(f"{qid}: ไม่มี lecture {x['lecture']}")
             bad = [p for p in x["pages"] if not 1 <= p <= known[x["lecture"]]]
             if bad: raise ValueError(f"{qid}: {x['lecture']} เลขหน้า {bad} เกิน {known[x['lecture']]} หน้า")
-        out[qid] = [{"lecture": x["lecture"], "pages": sorted(set(x["pages"]))} for x in refs]
+        out[qid] = [{"lecture": x["lecture"], "pages": sorted({p + offsets.get(x["lecture"], 0) for p in x["pages"]})}
+                    for x in refs]
     return lectures, out, warn
 
 
 def main(argv=None):
+    if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")  # Windows Thai console (cp874)
     ap = argparse.ArgumentParser()
     ap.add_argument("--map", required=True); ap.add_argument("--block", required=True); ap.add_argument("--drive-ids")
+    ap.add_argument("--offsets")
     a = ap.parse_args(argv)
+    m = load(a.map)
+    offsets = {}
+    if a.offsets:
+        by_file = load(a.offsets)
+        missing = [lid for lid, f in m["files"].items() if f not in by_file]
+        if missing: raise SystemExit(f"--offsets ไม่มีไฟล์ของ {missing}")
+        offsets = {lid: by_file[f] for lid, f in m["files"].items()}
+        for r in LECTURES[a.block]:  # lectures with no questions (GI L2) are not in map.files: match "<id>_"
+            hit = [f for f in by_file if f.startswith(r[0] + "_")]
+            if r[0] not in offsets and len(hit) == 1: offsets[r[0]] = by_file[hit[0]]
     bdir = os.path.join(ROOT, "data", "blocks", a.block)
     bfile, tfile = os.path.join(bdir, "block.json"), os.path.join(bdir, "topics.json")
     bj = load(bfile)
     site = {q["id"] for s in bj.get("exam_sets", []) if os.path.exists(os.path.join(bdir, "exams", f"{s}.json"))
             for q in load(os.path.join(bdir, "exams", f"{s}.json"))["questions"]}
-    lectures, lec_map, warn = build(a.block, load(a.map), bj, site, load(a.drive_ids) if a.drive_ids else {})
+    lectures, lec_map, warn = build(a.block, m, bj, site, load(a.drive_ids) if a.drive_ids else {}, offsets)
     nb = {}
     for k, v in bj.items():
         nb[k] = lectures if k == "lectures" else v
