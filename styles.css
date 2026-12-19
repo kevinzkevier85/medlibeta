@@ -639,7 +639,7 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   .lecside { position: fixed; left: 0; top: 0; bottom: 0; width: min(320px, 86vw); z-index: 70; transform: translateX(-102%); transition: transform .2s; box-shadow: var(--shadow); }
   .lec.drawer .lecside { transform: none; }
   .lec.drawer .lecscrim { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,.35); }
-  .drawerbtn, .srchbtn { display: inline-flex; }
+  .drawerbtn, .srchbtn { display: inline-flex; } .drawerbtn { white-space: nowrap; flex: none; }
   .rdbar { padding: 6px 8px; gap: 4px 6px; }
   .rdbar .btn.sm { padding: 3px 8px; }
   .rdtitle { order: -1; flex-basis: calc(100% - 50px); font-size: .92rem; }

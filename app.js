@@ -542,6 +542,8 @@
     return b.lectures.map((l) => ({ l, r: readOf(b, l.id) })).filter((x) => x.r && x.r.page && !x.r.done).sort((x, y) => y.r.t - x.r.t)[0] || null;
   }
   const lecFilter = { q: "" };
+  // "แผนอ่าน (MCQ)": the plan only counts exam types whose questions are linked to lecture pages
+  const planLabel = (b) => { const t = QZ.planTypes(b); return "แผนอ่าน" + (t.length ? ` (${t.join(" · ")})` : ""); };
   function lecListHTML(b, lid) {
     const q = lecFilter.q.trim().toLowerCase();
     return b.lectures.filter((l) => !q || (l.id + " " + l.title).toLowerCase().includes(q)).map((l) => {
@@ -555,7 +557,7 @@
     return `<div class="lechead">
       <select data-lecblock="1" aria-label="บล็อก">${visibleBlocks().filter((x) => x.lectures.length).map((x) => `<option value="${esc(x.id)}" ${x.id === b.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
       <div class="lecprog"><span>อ่านจบ ${done}/${n} บท (${pct}%)</span><span class="meter"><span style="width:${pct}%"></span></span></div>
-      <div class="lecbtns"><a class="btn sm ${lid === "plan" ? "primary" : ""}" href="#/lec/${enc(b.id)}/plan">แผนอ่าน</a><a class="btn sm" href="#/b/${enc(b.id)}">ข้อสอบบล็อกนี้</a></div>
+      <div class="lecbtns"><a class="btn sm ${lid === "plan" ? "primary" : ""}" href="#/lec/${enc(b.id)}/plan">${esc(planLabel(b))}</a><a class="btn sm" href="#/b/${enc(b.id)}">ข้อสอบบล็อกนี้</a></div>
       <input type="search" data-lecfilter="1" placeholder="ค้นชื่อ lecture…" value="${esc(lecFilter.q)}" autocomplete="off"></div>`;
   }
   function ensureLecShell(b, lid) {
@@ -580,7 +582,7 @@
     const pane = $("#lecmain");
     if (lid === "plan") {
       RD.close();
-      pane.innerHTML = `<div class="lecpad"><div class="lectop"><button class="btn sm drawerbtn" data-act="drawer">☰ รายชื่อ</button><h2>แผนอ่าน · ${esc(b.name)}</h2></div>${QZ.planHTML(b)}</div>`;
+      pane.innerHTML = `<div class="lecpad"><div class="lectop"><button class="btn sm drawerbtn" data-act="drawer">☰ รายชื่อ</button><h2>${esc(planLabel(b))} · ${esc(b.name)}</h2></div>${QZ.planHTML(b)}</div>`;
       pane.scrollTop = 0; return;
     }
     const l = lid && b.lectures.find((x) => x.id === lid);
@@ -589,7 +591,7 @@
       const last = lastRead(b);
       pane.innerHTML = `<div class="lecpad"><div class="lectop"><button class="btn sm drawerbtn" data-act="drawer">☰ รายชื่อ</button><h2>${esc(b.name)}</h2></div>
         <p class="hint">เลือก lecture จากรายการ${matchMedia("(max-width: 760px)").matches ? " (กด ☰ รายชื่อ)" : "ด้านซ้าย"} · ติ๊ก ✓ เมื่ออ่านจบ · หน้าที่เคยออกสอบจะมีป้ายสีแดง</p>
-        <div class="btns">${last ? `<a class="btn primary" href="#/lec/${enc(b.id)}/${enc(last.l.id)}/${last.r.page}">อ่านต่อ: ${esc(last.l.id)} หน้า ${last.r.page}</a>` : `<a class="btn primary" href="#/lec/${enc(b.id)}/${enc(b.lectures[0].id)}">เริ่มอ่าน ${esc(b.lectures[0].id)}</a>`}<a class="btn" href="#/lec/${enc(b.id)}/plan">ดูแผนอ่าน</a></div></div>`;
+        <div class="btns">${last ? `<a class="btn primary" href="#/lec/${enc(b.id)}/${enc(last.l.id)}/${last.r.page}">อ่านต่อ: ${esc(last.l.id)} หน้า ${last.r.page}</a>` : `<a class="btn primary" href="#/lec/${enc(b.id)}/${enc(b.lectures[0].id)}">เริ่มอ่าน ${esc(b.lectures[0].id)}</a>`}<a class="btn" href="#/lec/${enc(b.id)}/plan">ดู${esc(planLabel(b))}</a></div></div>`;
       return;
     }
     RD.open(b, l, Math.max(1, Number(page) || (readOf(b, l.id) || {}).page || 1));

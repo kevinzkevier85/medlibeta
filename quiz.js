@@ -631,6 +631,11 @@ window.MedLibQuizUI = function (ML) {
           <td class="lpbtn"><a class="btn sm" href="#/lec/${enc(b.id)}/${enc(l)}">อ่าน</a><button class="btn sm" data-z="mixlec" data-b="${esc(b.id)}" data-l="${esc(l)}">ฝึก</button></td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
+  // which exam types the reading plan is built from (questions linked to lecture pages), e.g. ["MCQ"]
+  function planTypes(b) {
+    const t = new Set(ML.examsOf(b).filter((q) => (q.refs || []).some((x) => x.lecture && x.pages)).map((q) => q.type).filter(Boolean));
+    return [...t].sort((x, y) => ((TYPE_ORDER.indexOf(x) + 1) || 99) - ((TYPE_ORDER.indexOf(y) + 1) || 99) || String(x).localeCompare(String(y)));
+  }
   // Block tab "แผนอ่าน": every exam question of the block → pages to read, by tier
   function planHTML(b) {
     const qs = ML.examsOf(b);
@@ -641,8 +646,10 @@ window.MedLibQuizUI = function (ML) {
     const withLec = qs.filter((q) => (q.refs || []).some((x) => x.lecture && x.pages));   // the plan works on lecture pages; page-less "read this lecture" refs do not count
     const t1pages = topics.filter((t) => t.tier === 1).reduce((a, t) => a + t.pages[1] - t.pages[0] + 1, 0);
     const t1q = new Set(topics.filter((t) => t.tier === 1).flatMap((t) => t.own));
-    const cohorts = [...new Set(qs.map((q) => q.cohort))].sort();
+    const cohorts = [...new Set((withLec.length ? withLec : qs).map((q) => q.cohort))].sort();   // only the cohorts the plan really counts
     let h = `<p class="lead">หน้า lecture ที่ข้อสอบชุด ${cohorts.join(", ")} อ้างถึง เรียงจาก Lecture ที่ออกมากสุด · กดเลขหน้าเพื่อเปิดอ่านตรงหน้านั้น</p>`;
+    const types = planTypes(b);
+    if (types.length) h += `<p class="hint">วิเคราะห์จากข้อสอบ ${esc(types.join(", "))} เท่านั้น (ข้อที่โยงกับหน้า lecture แล้ว)</p>`;
     if (!withLec.length) return lecPlanHTML(b, qs) || h + `<div class="empty">ข้อสอบในบล็อกนี้ยังไม่ได้โยงกับหน้า lecture แผนอ่านจะขึ้นเมื่อมี lecture และ Auditor ใส่หน้าอ้างอิงแล้ว</div>`;
     h += `<div class="statrow"><div><b>${t1pages}</b><span>หน้า Tier 1</span></div><div><b>${withLec.length ? Math.round((t1q.size / withLec.length) * 100) : 0}%</b><span>ของข้อที่โยง lecture ได้ อยู่ในหน้า Tier 1</span></div><div><b>${topics.length}</b><span>หัวข้อทั้งหมด</span></div></div>`;
     h += `<div class="toolbar">${tierLegend}<label>แสดง <select data-zplan="1"><option value="1" ${tierF === 1 ? "selected" : ""}>Tier 1 อย่างเดียว</option><option value="2" ${tierF === 2 ? "selected" : ""}>Tier 1–2</option><option value="3" ${tierF === 3 ? "selected" : ""}>ทุก Tier</option></select></label></div>`;
@@ -1031,5 +1038,5 @@ window.MedLibQuizUI = function (ML) {
     return false;
   }
 
-  return { counts: (q) => C.counts(q, kov()), qPos, view, viewSingle, viewStats, reviewCounts, lastActive, examTabHTML, setCardHTML, planHTML, onClick, onChange, onInput, onKey, stop, blockResults };
+  return { counts: (q) => C.counts(q, kov()), qPos, view, viewSingle, viewStats, reviewCounts, lastActive, examTabHTML, setCardHTML, planHTML, planTypes, onClick, onChange, onInput, onKey, stop, blockResults };
 };
