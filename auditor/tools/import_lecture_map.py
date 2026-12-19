@@ -7,7 +7,8 @@ Reads the lecture map made outside the repo (GI: projects/GI/lecture/_build_mcq_
 Writes
   data/blocks/<B>/topics.json › lectures[<question id>] = [{lecture, pages}]   (topics/questions kept)
   data/blocks/<B>/block.json  › lectures = [{id, title, pages, drive_file_id?, spec}]
-then run  node tools/apply_topics.cjs <B>  to put the refs into the exam files.
+then run  node tools/apply_topics.cjs <B>  to put the refs into the exam files (lecture_pages_from_map: refs
+  the map no longer gives are removed).
 Questions not on the site are skipped with a warning; questions with no refs are skipped.
 --drive-ids: {"<lecture id>": "<drive file id>"}; ids already in block.json are kept.
 --offsets: {"<file name in map.files>": n} (GI/lecture-toc/_offsets.json): the PDFs on Drive have n
@@ -33,7 +34,7 @@ LECTURES = {
         ("L12", "Ascitic fluid analysis", {"mcq": 4, "kf": 0, "low": 0}),
         ("L13", "Antiemetics and prokinetics", {"mcq": 2, "kf": 6, "low": 2}),
         ("L14", "Food toxicology", {"mcq": 2, "kf": 0, "low": 2}),
-        ("L15R", "Viral infection (revised)", {"mcq": 4, "kf": 6, "low": 0}),
+        ("L15R", "Viral infection", {"mcq": 4, "kf": 6, "low": 0}),
         ("L16", "Bacterial infection", {"mcq": 6, "kf": 0, "low": 0}),
         ("L17", "Parasite I", {"mcq": 6, "kf": 0, "low": 0}),
         ("L18A", "Parasite II", {"mcq": 2, "kf": 0, "low": 2}),
@@ -124,6 +125,7 @@ def main(argv=None):
     write_like(bfile, nb)
     tj = load(tfile) if os.path.exists(tfile) else {"topics": [], "questions": {}}
     tj["lectures"] = lec_map
+    tj["lecture_pages_from_map"] = True  # every lecture page of this block comes from the map: a ref dropped here leaves the exams too
     write_like(tfile, tj)
     for w in warn: print("⚠", w)
     n_drive = sum(1 for l in lectures if l.get("drive_file_id"))
