@@ -542,6 +542,8 @@
     return b.lectures.map((l) => ({ l, r: readOf(b, l.id) })).filter((x) => x.r && x.r.page && !x.r.done).sort((x, y) => y.r.t - x.r.t)[0] || null;
   }
   const lecFilter = { q: "" };
+  const LECSIDE_KEY = "medlib.lecside";   // computer: lecture list hidden or shown (☰ button)
+  const lecSideHidden = () => { try { return localStorage.getItem(LECSIDE_KEY) === "hidden"; } catch (e) { return false; } };
   // "แผนอ่าน (MCQ)": the plan only counts exam types whose questions are linked to lecture pages
   const planLabel = (b) => { const t = QZ.planTypes(b); return "แผนอ่าน" + (t.length ? ` (${t.join(" · ")})` : ""); };
   function lecListHTML(b, lid) {
@@ -564,7 +566,7 @@
     if (main.dataset.lec !== b.id || !$("#lecside")) {
       RD.close();
       main.dataset.lec = b.id;
-      main.innerHTML = `<div class="lec" id="lec"><aside class="lecside" id="lecside"><div id="lechead"></div><div class="leclist" id="leclist"></div></aside><section class="lecmain" id="lecmain"></section><button class="lecscrim" data-act="drawer" aria-label="ปิดรายชื่อ"></button></div>`;
+      main.innerHTML = `<div class="lec${lecSideHidden() ? " collapsed" : ""}" id="lec"><aside class="lecside" id="lecside"><div id="lechead"></div><div class="leclist" id="leclist"></div></aside><section class="lecmain" id="lecmain"></section><button class="lecscrim" data-act="drawer" aria-label="ปิดรายชื่อ"></button></div>`;
     }
     $("#lechead").innerHTML = lecHeadHTML(b, lid);
     const list = $("#leclist"), st = list.scrollTop;
@@ -612,7 +614,7 @@
       const ix = b.lectures.indexOf(l), prev = b.lectures[ix - 1], next = b.lectures[ix + 1];
       const r = readOf(b, l.id) || {};
       $("#lecmain").innerHTML = `<div class="rdbar">
-          <button class="btn sm drawerbtn" data-act="drawer" title="รายชื่อ lecture">☰</button>
+          <button class="btn sm drawerbtn" data-act="drawer" title="ย่อ/ขยายรายชื่อ lecture" aria-label="ย่อ/ขยายรายชื่อ lecture">☰</button>
           ${prev ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(prev.id)}" title="lecture ก่อนหน้า: ${esc(prev.title)}">‹ ${esc(prev.id)}</a>` : ""}
           <span class="rdtitle"><b>${esc(l.id)}</b> ${esc(l.title)}</span>
           ${next ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(next.id)}" title="lecture ถัดไป: ${esc(next.title)}">${esc(next.id)} ›</a>` : ""}
@@ -1332,7 +1334,13 @@
     if (act === "theme") { const nx = themeIds[(Math.max(0, themeIds.indexOf(S().theme || "auto")) + 1) % themeIds.length]; if (nx === (APP.defaults.settings.theme || "auto")) delete USER.settings.theme; else USER.settings.theme = nx; saveUser(); applyTheme(); return side(parseHash()[0], parseHash().slice(1)); }
     if (act === "closehits") { $("#pdfhits").innerHTML = ""; return; }
     if (act === "rdsearch") { const x = t.closest(".rdbar"); x.classList.toggle("showsearch"); if (x.classList.contains("showsearch")) $("#pdfq").focus(); return; }
-    if (act === "drawer") { const l = $("#lec"); if (l) l.classList.toggle("drawer"); return; }
+    if (act === "drawer") {   // phone: slide-in drawer · computer: hide/show the lecture list (remembered)
+      const l = $("#lec"); if (!l) return;
+      if (matchMedia("(max-width: 760px)").matches) { l.classList.toggle("drawer"); return; }
+      const hide = l.classList.toggle("collapsed"); try { localStorage.setItem(LECSIDE_KEY, hide ? "hidden" : "shown"); } catch (e) {}
+      window.dispatchEvent(new Event("resize"));   // the PDF re-fits to the new width
+      return;
+    }
     if (act === "toc") { const el = $("#toc"); el.innerHTML = el.innerHTML ? "" : tocHTML(RD.b, RD.l); return; }
     if (act === "install" && PWA.prompt) { PWA.prompt.prompt(); const c = await PWA.prompt.userChoice.catch(() => null); PWA.prompt = null; if (c && c.outcome === "accepted") toast("ติดตั้งแล้ว เปิดได้จากหน้าจอหลัก"); return route(); }
     if (act === "cacheimg") {

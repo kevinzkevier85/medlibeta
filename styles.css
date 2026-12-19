@@ -616,7 +616,9 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
 .rdtitle { flex: 1; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rdtitle b { font-family: var(--mono); color: var(--artery); margin-right: 4px; }
 .zoom { display: inline-flex; gap: 2px; }
-.drawerbtn, .srchbtn { display: none; }
+.srchbtn { display: none; }
+.drawerbtn { white-space: nowrap; flex: none; }
+@media (min-width: 761px) { .lec.collapsed { grid-template-columns: minmax(0, 1fr); } .lec.collapsed .lecside { display: none; } }   /* computer: ☰ hides the lecture list */
 .lecmain .hotpages { padding: 0 14px; margin: 6px 0 0; }
 .lecmain #examnote, .lecmain #toc, .lecmain #pdfhits { padding: 0 14px; }
 .lecmain #toc .tocs { max-height: 40vh; overflow-y: auto; margin: 8px 0; }
