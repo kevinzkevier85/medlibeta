@@ -128,7 +128,10 @@ mark { background: #FFE58A; color: #18202E; border-radius: 3px; padding: 0 2px; 
 .nav small { margin-left: auto; color: var(--muted); font-family: var(--mono); font-size: .75rem; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--blk, var(--artery)); flex: none; }
 .main { padding: 22px 28px 90px; max-width: 1000px; width: 100%; min-width: 0; }
-.credit { grid-column: 2; padding: 0 28px 24px; font-size: .78rem; color: var(--muted); }
+.credit { display: none; }   /* computer: contact + credit live at the bottom of the side menu */
+.sidefoot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; }
+.sidefoot .ic { width: 18px; height: 18px; flex: none; }
+.sidecredit { padding: 2px 10px 0; color: var(--muted); font-size: .75rem; }
 
 /* ---------- common blocks ---------- */
 .head { margin-bottom: 14px; }
@@ -419,10 +422,8 @@ ul.kc li, ol.kc li { margin: 3px 0; }
 .repkey { padding: 2px 0 0; }
 .repkey[hidden], .btn.repkey[hidden] { display: none; }
 /* floating contact pop-up (bottom right, above the set notepad when that is there) */
-.contact { position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
+.contact { position: fixed; left: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
 body:has(.notepad) .contact { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
-.cfab { display: inline-flex; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 10px 16px 10px 12px; background: var(--ink); color: var(--paper); font-weight: 600; box-shadow: var(--shadow); cursor: pointer; }
-.cfab svg { width: 20px; height: 20px; }
 .cpanel { width: 340px; max-width: calc(100vw - 36px); max-height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); overflow: hidden; }
 .cpanel header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
 .cbody { flex: 1; overflow-y: auto; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -559,11 +560,11 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
   .brand { font-size: 1rem; }
   .side { position: static; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 6px 10px; gap: 4px; }
   .side .lbl { display: none; }
-  .cfab { display: none; }   /* phones: contact is in the ▾ menu (ติดต่อผู้ดูแล) */
   .nav { width: auto; white-space: nowrap; padding: 6px 10px; }
   .nav small { display: none; }
   .main { padding: 14px 16px 90px; }
-  .credit { grid-column: 1; padding: 0 16px 20px; }
+  .credit { display: block; grid-column: 1; padding: 0 16px 20px; font-size: .78rem; color: var(--muted); }
+  .sidefoot { display: none; }
   .tabs, .qrow, .side { scrollbar-width: none; }
   .toolbar select { flex: 1 1 140px; }
   .qhdr, .pdfbar { top: 53px; }
@@ -628,7 +629,6 @@ pre { background: var(--surface); border: 1px solid var(--line); border-radius: 
 .lecpages .drivepreview { height: 100%; min-height: 70vh; }
 .pgbox { position: relative; flex: none; background: #fff; box-shadow: var(--shadow); max-width: none; }
 .pgbox canvas { display: block; }
-.pgbox.examined { outline: 3px solid var(--artery); outline-offset: 2px; }
 .pgnum { position: absolute; right: 6px; bottom: 4px; font-size: .72rem; color: #8A93A3; font-family: var(--mono); }
 .pgtag { position: absolute; left: -3px; top: -3px; z-index: 1; background: var(--artery); color: #fff; font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 0 0 6px 0; }
 .lecscrim { display: none; border: 0; padding: 0; }
@@ -811,3 +811,21 @@ body.modal-open { overflow: hidden; }
 .bar > .search { min-width: 0; flex: 1 1 auto; }
 @media (max-width: 480px) { .gbtn.fsbtn { display: none; } .bgroup:has(> .gbtn.fsbtn) > .gbtn:not(.fsbtn) { border-left: 0; } }
 .bar > .brand { flex: none; }
+
+/* ---------- v0.69: reading mode (📖) — one thin bar, only the lecture pages ---------- */
+.readbtn { border-color: var(--artery); color: var(--artery); font-weight: 600; }
+.readbar { display: none; align-items: center; gap: 10px; margin: 6px 8px 0; padding: 5px 6px 5px 12px; background: var(--artery-soft); color: var(--ink); border: 2px solid var(--artery); border-radius: 10px; font-size: .9rem; }
+.readbar .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.readbar .t b { color: var(--artery); }
+.readbar .pg { color: var(--muted); white-space: nowrap; }
+.readexit { background: var(--surface); color: var(--artery); border: 1px solid var(--artery); border-radius: 999px; padding: 3px 12px; font-weight: 600; font-size: .85rem; white-space: nowrap; flex: none; }
+body.reading .bar, body.reading .lecside, body.reading .lecscrim, body.reading .lecmain .rdbar, body.reading .lecmain .hotpages,
+body.reading #examnote, body.reading #toc, body.reading #pdfhits, body.reading .pgtag { display: none; }
+body.reading .readbar { display: flex; }
+body.reading .lec { grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; }
+body.reading .lecpages { padding-top: 6px; }
+@media (max-width: 480px) {
+  .readbtn .rmlbl { display: none; }
+  .readbar { gap: 6px; padding-left: 8px; font-size: .84rem; }
+  .readbar .t b { margin-right: 0; }
+}
