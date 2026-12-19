@@ -371,7 +371,7 @@
       <div class="msep" role="separator"></div>
       <div class="mgroup">${item('data-act="contactmenu"', MICONS.chat, "ติดต่อผู้ดูแล")}${item('href="#/info"', MICONS.info, "เวอร์ชันและสิ่งที่เปลี่ยน", `<small>v${esc(APP.version.version)}</small>`)}</div>
       <div class="msep" role="separator"></div>
-      <div class="mgroup">${item('href="#/settings/local"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
+      <div class="mgroup">${item('href="#/settings/data"', MICONS.trash, "ลบข้อมูลในเครื่อง…")}</div>`;
   }
   function drawMenu() {
     let m = document.getElementById("ddmenu");
@@ -1084,6 +1084,7 @@
   }
   async function viewSettings(section) {
     if (section === "about") { location.replace("#/info"); return; }   // old link
+    if (section === "local") { location.replace("#/settings/data"); return; }   // old link: that section is now part of "data"
     const s = S(); const d = APP.defaults.settings; const mine = USER.settings;
     const own = (k) => (k in mine ? `<span class="own">ค่าส่วนตัว</span>` : "");
     const opt = (v, cur, label) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(label)}</option>`;
@@ -1127,14 +1128,15 @@
         ${setsRows}</div>` : ""}
 
       ${syncHTML()}
-      <div class="section" id="data"><h3>ย้ายข้อมูลไปเครื่องอื่น / สำรองข้อมูล</h3>
+      <div class="section" id="data"><h3>ย้ายข้อมูล / สำรองข้อมูล</h3>
         <p class="hint">ในเครื่องนี้มี: ${nRounds} รอบที่ทำข้อสอบ · ปักธง ${Object.keys(PROG.marks.flag).length} ข้อ · โน้ต ${Object.keys(PROG.marks.notes).length} ข้อ · เฉลยของฉัน ${Object.keys(PROG.marks.keyOverride).length} ข้อ · อ่าน lecture ${Object.keys(PROG.read).length} บท · ข้อสอบที่เพิ่มเอง ${USER.questions.length} ข้อ</p>
+        <p class="hint">เว็บนี้เก็บข้อมูลไว้ในเบราว์เซอร์นี้ประมาณ <b>${fmtBytes(local.total)}</b></p>
         <p class="hint">ส่งออกเป็นไฟล์ แล้วนำเข้าที่อีกเครื่อง (มือถือ ↔ คอม) ข้อมูลจะรวมกันรายข้อ ไม่ทับของเดิม</p>
         <div class="btns">
-          <button class="btn primary" data-act="export">ส่งออกไฟล์ความคืบหน้า</button>
-          <label class="btn" for="importfile">นำเข้าไฟล์</label><input id="importfile" type="file" accept="application/json,.json" hidden>
+          <button class="btn primary" data-act="export">ส่งออกไฟล์</button>
+          <label class="btn" for="importfile">นำเข้า</label><input id="importfile" type="file" accept="application/json,.json" hidden>
           <button class="btn danger" data-act="clearprog" ${nRounds || Object.keys(PROG.read).length ? "" : "disabled"}>ลบความคืบหน้าทั้งหมดในเครื่องนี้</button>
-          <button class="btn danger" data-act="clearq" ${USER.questions.length ? "" : "disabled"}>ลบข้อสอบที่เพิ่มเอง</button>
+          <button class="btn danger" data-act="wipeall">ลบข้อมูลทั้งหมดในเครื่อง</button>
         </div></div>
 
       <div class="section" id="app"><h3>ติดตั้งเป็นแอป / ใช้ตอนไม่มีเน็ต</h3>
@@ -1145,12 +1147,8 @@
 
       <div class="section"><h3>ไฟล์ PDF ในเครื่อง</h3>
         <p class="hint">เก็บไว้ ${pdfCount} ไฟล์ ไฟล์ที่เคยเปิดแล้วจะเปิดได้แม้ไม่มีเน็ต · ดึงไฟล์จาก Google Drive: ${APP.config.drive_proxy_url ? "ผ่าน Cloudflare Worker" : APP.config.drive_api_key ? "ใช้ API key ในเครื่อง (config.json)" : "ยังไม่ได้ตั้งค่า"} · แจ้งเฉลย: ${APP.config.report_url || APP.config.drive_proxy_url ? "ส่งผ่าน Worker" : "ยังไม่ได้ตั้งค่า (ใช้วิธีคัดลอกข้อความ)"}</p>
-        <div class="btns"><button class="btn danger" data-act="clearpdf" ${pdfCount ? "" : "disabled"}>ลบไฟล์ PDF ที่เก็บไว้</button></div></div>
+        <div class="btns"><button class="btn danger" data-act="clearpdf" ${pdfCount ? "" : "disabled"}>ลบไฟล์ PDF ที่เก็บไว้</button><button class="btn danger" data-act="clearq" ${USER.questions.length ? "" : "disabled"}>ลบข้อสอบที่เพิ่มเอง</button></div></div>
 
-      <div class="section" id="local"><h3>ข้อมูลในเครื่อง</h3>
-        <p class="hint">เว็บนี้เก็บข้อมูลไว้ในเบราว์เซอร์นี้ประมาณ <b>${fmtBytes(local.total)}</b>: ความคืบหน้า การตั้งค่า และข้อสอบที่เพิ่มเอง ${fmtBytes(local.ls)} · ไฟล์ PDF ${pdfCount} ไฟล์ · ไฟล์ข้อสอบและรูปที่เก็บไว้ให้เปิดเร็วและใช้ออฟไลน์ · ไม่มีข้อมูลส่งไปที่อื่น นอกจากที่เปิดซิงก์ไว้เอง</p>
-        <p class="hint">ลบทั้งหมดแล้วเว็บจะกลับเป็นเหมือนเปิดครั้งแรก ความคืบหน้าที่ไม่ได้ส่งออกหรือซิงก์ไว้จะหายถาวร${syncState() ? " · รหัสซิงก์ในเครื่องนี้จะถูกลบด้วย (ข้อมูลบนเซิร์ฟเวอร์ยังอยู่ ใส่รหัสเดิมเพื่อดึงกลับได้)" : ""}</p>
-        <div class="btns"><button class="btn" data-act="export">ส่งออกไฟล์ความคืบหน้าก่อน</button><button class="btn danger" data-act="wipeall">ลบข้อมูลทั้งหมดในเครื่อง</button></div></div>
       ${toastMsg ? `<p class="toast ${toastMsg.err ? "err" : ""}">${esc(toastMsg.text)}</p>` : ""}
 
       <div class="section" id="about"><h3>เวอร์ชัน</h3>
