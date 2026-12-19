@@ -829,3 +829,18 @@ body.reading .lecpages { padding-top: 6px; }
   .readbar { gap: 6px; padding-left: 8px; font-size: .84rem; }
   .readbar .t b { margin-right: 0; }
 }
+
+/* ---------- v0.70: fold the exam page (ย่อ) — one thin bar above the question ---------- */
+.foldbtn { border-color: var(--artery); color: var(--artery); font-weight: 600; }
+.qfoldbar { margin: 0 0 12px; }
+body.examfold .bar, body.examfold .side, body.examfold .crumbs, body.examfold .sethead, body.examfold .tabs,
+body.examfold .qhdr, body.examfold .toolbar { display: none; }
+body.examfold .shell { grid-template-columns: minmax(0, 1fr); }
+body.examfold .main { margin: 0 auto; padding-top: 8px; }
+body.examfold .qfoldbar { display: flex; position: sticky; top: 8px; z-index: 10; }
+.qfoldbar #ztimer2:empty { display: none; }
+
+/* #/info: change log, one fold per version */
+.logitem { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.logitem > summary { cursor: pointer; padding: 4px 0; }
+.logitem > ul { margin: 4px 0 8px; }
