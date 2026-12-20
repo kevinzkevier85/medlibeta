@@ -654,7 +654,7 @@
             pane.innerHTML = `<iframe class="drivepreview" src="https://drive.google.com/file/d/${enc(l.drive_file_id)}/preview" title="PDF จาก Google Drive"></iframe>`; return;
           }
           if (!src.url) throw new Error("ยังไม่ได้ตั้งค่าการดึงไฟล์จาก Google Drive");
-          blob = await download(src, (pct) => status(`กำลังดาวน์โหลดจาก ${src.from}… ${pct}%`));
+          blob = await download(src, (pct) => status(`กำลังดาวน์โหลดจาก ${src.from}… ${pct}`));
           await idbPut({ id: src.id, blob, saved: Date.now() }).catch(() => {});
           cached = true;
         }
@@ -848,12 +848,15 @@
           : "เปิดไฟล์จาก Google Drive ไม่ได้ ตรวจว่าไฟล์แชร์เป็น \"ทุกคนที่มีลิงก์\" และ API key ใน config.json ถูกต้อง");
       throw new Error(`ดาวน์โหลดไฟล์ไม่ได้ (HTTP ${r.status})`);
     }
+    // Always read the body in parts: r.blob() on a large reply with no Content-Length (Worker cache hits are chunked)
+    // fails with "Failed to fetch" in normal Chrome profiles (works in incognito) — seen 2026-12-20, v0.70.4
     const total = +r.headers.get("content-length") || 0;
-    if (!r.body || !total) return r.blob();
+    if (!r.body) return r.blob();
+    const done = (got) => total ? `${Math.min(99, Math.round((got / total) * 100))}%` : `${(got / 1048576).toFixed(1)} MB`;
     const reader = r.body.getReader(); const parts = []; let got = 0;
     try {
-      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(Math.min(99, Math.round((got / total) * 100))); }
-    } catch (e) { throw new Error(`ดาวน์โหลดขาดกลางทาง (ได้ ${Math.round((got / total) * 100)}%) เน็ตอาจหลุด ลองเปิดใหม่อีกครั้ง`); }
+      for (;;) { const { done: end, value } = await reader.read(); if (end) break; parts.push(value); got += value.length; onProgress(done(got)); }
+    } catch (e) { throw new Error(`ดาวน์โหลดขาดกลางทาง (ได้ ${done(got)}) เน็ตอาจหลุด ลองเปิดใหม่อีกครั้ง`); }
     return new Blob(parts, { type: "application/pdf" });
   }
 
@@ -903,7 +906,7 @@
         if (!blob) {
           if (!src.url && l.drive_file_id) return drivePreview(l.drive_file_id, page, token); // no key/Worker: Google's own viewer
           if (!src.url) throw new Error("ยังไม่ได้ตั้งค่าการดึงไฟล์จาก Google Drive (ใส่ drive_proxy_url ใน site.json หรือ API key ใน config.json)");
-          blob = await download(src, (pct) => { if (token === P.token) pdfStatus(`กำลังดาวน์โหลดจาก ${src.from}… ${pct}%`); });
+          blob = await download(src, (pct) => { if (token === P.token) pdfStatus(`กำลังดาวน์โหลดจาก ${src.from}… ${pct}`); });
           await idbPut({ id: src.id, blob, saved: Date.now() }).catch(() => {});
           P.cached = true;
         }
@@ -1024,7 +1027,7 @@
             el.classList.add("iframe"); return;
           }
           if (!src.url) throw new Error("ยังไม่ได้ตั้งค่าการดึงไฟล์");
-          blob = await download(src, (pct) => { if (token === POP.token) stage.innerHTML = `<p class="status">กำลังดาวน์โหลด… ${pct}%</p>`; });
+          blob = await download(src, (pct) => { if (token === POP.token) stage.innerHTML = `<p class="status">กำลังดาวน์โหลด… ${pct}</p>`; });
           await idbPut({ id: src.id, blob, saved: Date.now() }).catch(() => {});
         }
         if (token !== POP.token) return;
