@@ -825,7 +825,7 @@ body.reading .readbar { display: flex; }
 body.reading .lec { grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; }
 body.reading .lecpages { padding-top: 6px; }
 @media (max-width: 480px) {
-  .readbtn .rmlbl { display: none; }
+  .readbtn .rmlbl, .dlbtn .rmlbl { display: none; }
   .readbar { gap: 6px; padding-left: 8px; font-size: .84rem; }
   .readbar .t b { margin-right: 0; }
 }
