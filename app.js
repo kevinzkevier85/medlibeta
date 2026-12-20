@@ -824,8 +824,23 @@
   }
   const pdfStatus = (msg, err) => { const el = $("#pdfstage"); if (el) el.innerHTML = `<p class="status ${err ? "err" : ""}">${esc(msg)}</p>`; };
 
+  // fetch() threw (browser shows only "Failed to fetch"): work out why and say it in plain Thai
+  async function netReason(src) {
+    if (navigator.onLine === false) return "ไม่มีอินเทอร์เน็ต ต่อเน็ตแล้วลองเปิดใหม่ (ไฟล์ที่เคยเปิดแล้วยังเปิดได้)";
+    let host = "", reachable = false;
+    try {
+      const u = new URL(src.url, location.href); host = u.host;
+      await fetch(u.origin + "/", { mode: "no-cors", cache: "no-store" }); reachable = true;   // opaque reply = server is reachable
+    } catch (e) { /* not reachable */ }
+    const name = APP.config.drive_proxy_url && src.from === "Google Drive" ? `ระบบดึงไฟล์ (${host})` : host || "ต้นทางไฟล์";
+    return reachable
+      ? `เบราว์เซอร์รับไฟล์จาก ${name} ไม่ได้ มักเกิดจากส่วนเสริมเบราว์เซอร์ที่ดักไฟล์ PDF (เช่น IDM ตัวช่วยดาวน์โหลด) หรือตัวบล็อกโฆษณา ลองเปิดในหน้าต่างไม่ระบุตัวตน (Ctrl+Shift+N) ถ้าเปิดได้ให้ปิดส่วนเสริมนั้นสำหรับเว็บนี้ · ถ้ายังไม่ได้ ระบบดึงไฟล์อาจเกินโควตารายวัน ลองใหม่ภายหลัง`
+      : `ติดต่อ ${name} ไม่ได้ เครือข่ายนี้ (เช่น Wi-Fi มหาวิทยาลัย/โรงพยาบาล) หรือส่วนเสริมเบราว์เซอร์ (เช่น ตัวบล็อกโฆษณา) อาจบล็อกไว้ ลองปิดตัวบล็อกโฆษณา หรือเปลี่ยนเน็ต (เช่น hotspot มือถือ)`;
+  }
+
   async function download(src, onProgress) {
-    const r = await fetch(src.url);
+    let r;
+    try { r = await fetch(src.url); } catch (e) { throw new Error(await netReason(src)); }
     if (!r.ok) {
       if (src.from === "Google Drive" && (r.status === 403 || r.status === 404))
         throw new Error(APP.config.drive_proxy_url
@@ -836,7 +851,9 @@
     const total = +r.headers.get("content-length") || 0;
     if (!r.body || !total) return r.blob();
     const reader = r.body.getReader(); const parts = []; let got = 0;
-    for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(Math.min(99, Math.round((got / total) * 100))); }
+    try {
+      for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; onProgress(Math.min(99, Math.round((got / total) * 100))); }
+    } catch (e) { throw new Error(`ดาวน์โหลดขาดกลางทาง (ได้ ${Math.round((got / total) * 100)}%) เน็ตอาจหลุด ลองเปิดใหม่อีกครั้ง`); }
     return new Blob(parts, { type: "application/pdf" });
   }
 
