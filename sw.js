@@ -1,6 +1,6 @@
 // MedLib service worker: install as an app + open offline.
 // Bump VERSION with every release (same number as version.json) so old caches are cleared.
-const VERSION = "0.70.3";
+const VERSION = "0.70.4";
 const CACHE = "medlib-" + VERSION;
 const SHELL = [
   "./", "./index.html", "./manifest.webmanifest",
