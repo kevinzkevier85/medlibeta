@@ -624,6 +624,7 @@
           ${prev ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(prev.id)}" title="lecture ก่อนหน้า: ${esc(prev.title)}">‹ ${esc(prev.id)}</a>` : ""}
           <span class="rdtitle"><b>${esc(l.id)}</b> ${esc(l.title)}</span>
           <button class="btn sm readbtn" data-act="readmode" title="โหมดอ่าน: ซ่อนแถบด้านบน เหลือแค่หน้า lecture (Esc ออก)">📖<span class="rmlbl"> โหมดอ่าน</span></button>
+          <button class="btn sm dlbtn" data-act="dllec" title="ดาวน์โหลดไฟล์ PDF ของ lecture นี้" aria-label="ดาวน์โหลด PDF">⬇<span class="rmlbl"> ดาวน์โหลด</span></button>
           ${next ? `<a class="btn sm" href="#/lec/${enc(b.id)}/${enc(next.id)}" title="lecture ถัดไป: ${esc(next.title)}">${esc(next.id)} ›</a>` : ""}
           <button class="btn sm" data-read="${esc(l.id)}" aria-pressed="${!!r.done}">${r.done ? "✓ อ่านจบแล้ว" : "อ่านจบแล้ว"}</button>
         </div>
@@ -1188,12 +1189,35 @@
     const data = { format: "medlib-personal", schema: V.SCHEMA_VERSION, app_version: APP.version.version, exported: new Date().toISOString(), settings: USER.settings, questions: USER.questions, progress: PROG };
     const json = JSON.stringify(data);
     const name = `medlib-personal-${new Date().toISOString().slice(0, 10)}.json`;
-    const file = new File([json], name, { type: "application/json" });
-    try { if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ files: [file], title: name }); return `ส่งออกแล้ว: ${name}`; } } catch (e) { if (e && e.name === "AbortError") return "ยกเลิกการส่งออก"; }
+    return (await saveFile(new File([json], name, { type: "application/json" }), 1000)) ? `ส่งออกแล้ว: ${name}` : "ยกเลิกการส่งออก";
+  }
+  // Phones: share sheet (save to Files / Drive) · computers: normal download. false = the user cancelled.
+  async function saveFile(file, keepMs) {
+    try { if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ files: [file], title: file.name }); return true; } } catch (e) { if (e && e.name === "AbortError") return false; }
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(file); a.download = name;
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    return `ส่งออกแล้ว: ${name}`;
+    a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), keepMs);
+    return true;
+  }
+  // Save one lecture PDF to the device: uses the copy kept for offline reading, else downloads it first
+  async function saveLecture(b, l, btn) {
+    const src = b && l && pdfSource(b, l);
+    if (!src) return toast("บทนี้ยังไม่มีไฟล์ PDF");
+    if (btn.disabled) return;
+    const name = (`${l.id} ${l.title}`.replace(/[\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) || "lecture") + ".pdf";
+    const label = btn.innerHTML; btn.disabled = true;
+    try {
+      const rec = await idbGet(src.id).catch(() => null);
+      let blob = rec && rec.blob;
+      if (!blob) {
+        if (!src.url && l.drive_file_id) { window.open(`https://drive.google.com/uc?export=download&id=${enc(l.drive_file_id)}`, "_blank", "noopener"); return; }
+        if (!src.url) throw new Error("ยังไม่ได้ตั้งค่าการดึงไฟล์จาก Google Drive");
+        blob = await download(src, (pct) => { btn.textContent = `⬇ ${pct}`; });
+        await idbPut({ id: src.id, blob, saved: Date.now() }).catch(() => {});
+      }
+      if (await saveFile(new File([blob], name, { type: "application/pdf" }), 60000)) toast(`ดาวน์โหลดแล้ว: ${name}`);
+    } catch (e) { toast(e.message || "ดาวน์โหลดไม่ได้"); }
+    finally { btn.disabled = false; btn.innerHTML = label; }
   }
   async function importUser(file) {
     let d;
@@ -1377,6 +1401,7 @@
       window.dispatchEvent(new Event("resize"));   // the PDF re-fits to the new width
       return;
     }
+    if (act === "dllec") return saveLecture(RD.b, RD.l, t);
     if (act === "readmode") {
       const on = !document.body.classList.contains("reading"); setReading(on);
       const f = $(on ? ".readexit" : ".readbtn"); if (f) f.focus();
