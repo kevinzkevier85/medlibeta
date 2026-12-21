@@ -149,6 +149,54 @@ window.MedLibQuizUI = function (ML) {
     const ls = lecRefs(q), ids = Object.keys(ls);
     return ids.length ? `<div class="readfirst"><b>ควรอ่าน:</b> ${ids.map((l) => lecLink(b, l, ls[l])).join(" · ")}</div>` : "";
   }
+  // Shared knowledge card (block concepts.json) — shown instead of key_concept when the question has one.
+  // Rows this question uses are marked "ข้อนี้"; rows used by ≥2 questions show "ออก n ข้อ" (high yield).
+  // Abbreviations are written out the first time they appear, then dotted-underlined; all are listed at the end.
+  const cardOf = (b, q) => { const c = b._concepts, id = c && c.questions && c.questions[q.id]; return id ? c.cards.find((x) => x.id === id) : null; };
+  function abbrer(c) {
+    const A = c.abbr || {}, words = Object.keys(A).filter((k) => k.length > 1).sort((x, y) => y.length - x.length);
+    const levels = Object.keys(A).filter((k) => k.length === 1).join("");
+    const re = words.length ? new RegExp(`(^|[^A-Za-z0-9-])(${words.map((w) => w.replace(/[-]/g, "\\-")).join("|")})(?![A-Za-z0-9-])`, "g") : null;
+    const seen = new Set();
+    const f = (t) => {
+      let h = esc(t);
+      if (re) h = h.replace(re, (m, pre, w) => { if (seen.has(w)) return `${pre}<abbr title="${esc(A[w])}">${w}</abbr>`; seen.add(w); return `${pre}${w} (${esc(A[w].split(" (")[0])})`; });
+      if (levels) h.replace(new RegExp(`\\b([${levels}])\\d{1,2}\\b`, "g"), (m, k) => { seen.add(k); return m; });
+      return h;
+    };
+    // text shown outside the card (answer line, option reasons): only list its abbreviations in the glossary
+    f.scan = (t) => { const x = String(t || ""); if (re) x.replace(re, (m, pre, w) => { seen.add(w); return m; }); if (levels) x.replace(new RegExp(`\\b([${levels}])\\d{1,2}\\b`, "g"), (m, k) => { seen.add(k); return m; }); };
+    f.gloss = () => Object.keys(A).filter((k) => seen.has(k)).map((k) => `<span><b>${esc(k)}</b> = ${esc(A[k])}</span>`).join("");
+    return f;
+  }
+  function conceptHTML(b, q) {
+    const card = cardOf(b, q);
+    if (!card) return "";
+    const ab = abbrer(b._concepts), mine = (r) => (r.q || []).includes(q.id);
+    [q.stem, q.explanation, ...Object.values(q.option_why || {}), ...Object.values(q.options || {})].forEach(ab.scan);
+    const tags = (r) => ((r.q || []).length >= 2 ? `<span class="kctag hy">ออก ${r.q.length} ข้อ</span>` : "") + (mine(r) ? `<span class="kctag me">ข้อนี้</span>` : "");
+    const lec = (s) => {
+      if (!s.lec) return "";
+      const L = s.lec, pages = L.pages.map((p) => `<a href="${pdfHref(b, L.lecture, p)}">${p}</a>`).join(", ");
+      return `<div class="kclec ${L.complete ? "ok" : "part"}"><b>${L.complete ? "อ่านใน lecture (ครบ)" : "lecture ไม่ครบ"}</b> · ${esc(L.lecture)} หน้า ${pages} — ${esc(L.note)}</div>`;
+    };
+    let h = `<h4>ความรู้รวม · ${esc(card.title)}</h4><div class="kcard">`;
+    for (const s of card.sections) {
+      h += `<div class="kcsec${s.trap ? " trap" : ""}"><h5>${esc(s.h)}</h5>${lec(s)}`;
+      if (s.cols) {
+        h += `<div class="tablewrap"><table class="kctbl"><thead><tr>${s.cols.map((x) => `<th>${ab(x)}</th>`).join("")}<th></th></tr></thead><tbody>`;
+        h += s.rows.map((r) => `<tr class="${mine(r) ? "me" : ""}">${r.c.map((x, i) => `<td>${i ? ab(x) : `<b>${ab(x)}</b>`}</td>`).join("")}<td class="kctags">${tags(r)}</td></tr>`).join("");
+        h += `</tbody></table></div>`;
+      } else if (s.layout === "grid") {
+        h += `<div class="kcgrid">${s.rows.map((r) => `<div class="kccell${mine(r) ? " me" : ""}"><div class="nm"><span>${ab(r.k)}</span><span>${tags(r)}</span></div>${ab(r.v)}</div>`).join("")}</div>`;
+      } else {
+        h += `<div class="kcrows">${s.rows.map((r) => `<div class="kcrow${mine(r) ? " me" : ""}${r.base ? " base" : ""}"><span class="k">${ab(r.k)}</span><span class="v">${ab(r.v)}</span>${r.base ? "" : `<span class="kctags">${tags(r)}</span>`}</div>`).join("")}</div>`;
+      }
+      h += `</div>`;
+    }
+    const g = ab.gloss();
+    return h + (g ? `<div class="kcgloss"><span class="hint">ตัวย่อ</span>${g}</div>` : "") + `</div>`;
+  }
   function explainHTML(b, q, extra, tone, wrong) {
     const mine = kov()[q.id];
     let h = `<div class="explain"><h3>คำอธิบาย${badgeHTML(q)}</h3>`;
@@ -157,7 +205,9 @@ window.MedLibQuizUI = function (ML) {
     if (q.source_answer || q.source_answer_text) h += `<div class="keyrow src"><span class="kl">เฉลยต้นฉบับ: ${esc(q.source_answer || q.source_answer_text)}${q.type === "MCQ" ? " (ไม่ใช้ให้คะแนน)" : ""}</span>${q.source_answer_note ? kcHTML(q.source_answer_note) : ""}</div>`;
     else if (q.source_answer_note && q.answer_status !== "verified") h += `<div class="keyrow src"><span class="kl">หมายเหตุจากต้นฉบับ</span>${kcHTML(q.source_answer_note)}</div>`;
     if (q.mechanism && q.mechanism.length) h += `<h4>ลำดับกลไก</h4>${chainHTML(q.mechanism)}`;
-    if (q.key_concept) h += `<h4>หลักการ</h4>${kcHTML(q.key_concept)}`;
+    const kc = conceptHTML(b, q);
+    if (kc) h += kc;
+    else if (q.key_concept) h += `<h4>หลักการ</h4>${kcHTML(q.key_concept)}`;
     if (q.audit_note) h += `<p class="auditnote">หมายเหตุการตรวจเฉลย: ${txt(q.audit_note)}</p>`;
     h += refsHTML(b, q);
     h += disputeHTML(q, mine);

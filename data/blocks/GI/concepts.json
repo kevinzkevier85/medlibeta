@@ -1,0 +1,2425 @@
+{
+  "note": "การ์ดความรู้รวมของบล็อก GI — ข้อแนวเดียวกันใช้การ์ดเดียวกัน แถวที่มี q = ข้อที่ใช้แถวนั้น · lec.complete = ตรวจหน้า lecture แล้วว่าครบ · รูปแบบ: docs/FORMAT.md › concepts.json",
+  "abbr": {
+    "SMA": "Superior mesenteric artery",
+    "IMA": "Inferior mesenteric artery",
+    "GDA": "Gastroduodenal artery",
+    "MCL": "Midclavicular line (เส้นกลางไหปลาร้า)",
+    "RLQ": "Right lower quadrant (ท้องขวาล่าง)",
+    "ASIS": "Anterior superior iliac spine (ปุ่มกระดูกเชิงกรานด้านหน้า)",
+    "LES": "Lower esophageal sphincter (หูรูดหลอดอาหารส่วนล่าง)",
+    "EGJ": "Esophagogastric junction (รอยต่อหลอดอาหาร–กระเพาะ)",
+    "GERD": "Gastroesophageal reflux disease (กรดไหลย้อน)",
+    "SCC": "Squamous cell carcinoma",
+    "PPI": "Proton pump inhibitor",
+    "ZES": "Zollinger-Ellison syndrome",
+    "ECL": "Enterochromaffin-like cell",
+    "ACh": "Acetylcholine",
+    "MALT": "Mucosa-associated lymphoid tissue",
+    "ICC": "Interstitial cells of Cajal (เซลล์คุมจังหวะ)",
+    "MMC": "Migrating motor complex",
+    "SIBO": "Small intestinal bacterial overgrowth (แบคทีเรียในลำไส้เล็กมากเกิน)",
+    "CCK": "Cholecystokinin",
+    "ALT": "Alanine aminotransferase",
+    "AST": "Aspartate aminotransferase",
+    "ALP": "Alkaline phosphatase",
+    "GGT": "Gamma-glutamyl transferase",
+    "ULN": "Upper limit of normal (ค่าบนสุดของค่าปกติ)",
+    "PT": "Prothrombin time",
+    "SAAG": "Serum-ascites albumin gradient",
+    "LDH": "Lactate dehydrogenase",
+    "CHF": "Congestive heart failure",
+    "SBP": "Spontaneous bacterial peritonitis",
+    "TB": "Tuberculosis",
+    "gFOBT": "Guaiac fecal occult blood test (ตรวจเลือดแฝงในอุจจาระ)",
+    "FIT": "Fecal immunochemical test",
+    "HFMD": "Hand, foot and mouth disease (โรคมือ เท้า ปาก)",
+    "EV71": "Enterovirus A71",
+    "IPV": "Inactivated polio vaccine (Salk, เชื้อตาย ฉีด)",
+    "OPV": "Oral polio vaccine (Sabin, เชื้อเป็นอ่อนฤทธิ์ หยอด)",
+    "PPMA": "Progressive post-poliomyelitis muscle atrophy",
+    "HEV": "Hepatitis E virus",
+    "HBV": "Hepatitis B virus",
+    "EPEC": "Enteropathogenic E. coli",
+    "EHEC": "Enterohemorrhagic E. coli",
+    "HUS": "Hemolytic uremic syndrome",
+    "TSI": "Triple sugar iron agar",
+    "PSP": "Paralytic shellfish poisoning",
+    "NMJ": "Neuromuscular junction (รอยต่อประสาท–กล้ามเนื้อ)",
+    "BBB": "Blood-brain barrier",
+    "IBS": "Irritable bowel syndrome (ลำไส้แปรปรวน)",
+    "BMI": "Body mass index",
+    "TG": "Triglyceride",
+    "GH": "Growth hormone",
+    "HT": "Hypertension (ความดันสูง)",
+    "NSAIDs": "Non-steroidal anti-inflammatory drugs (ยาแก้อักเสบกลุ่มไม่ใช่สเตียรอยด์)",
+    "CBD": "Common bile duct (ท่อน้ำดีร่วม)",
+    "SOS": "Sinusoidal obstruction syndrome",
+    "HTLV-1": "Human T-lymphotropic virus 1",
+    "IBS-D": "IBS ชนิดท้องเสียเด่น",
+    "BW": "Body weight (น้ำหนักตัว)",
+    "Dx": "Diagnosis (การวินิจฉัย)",
+    "IF": "Intrinsic factor",
+    "T": "Thoracic — ระดับอก (เช่น T10 = ระดับอกข้อที่ 10)",
+    "L": "Lumbar — ระดับเอว (เช่น L1 = ระดับเอวข้อที่ 1)",
+    "C": "Cervical — ระดับคอ (เช่น C3–C5)",
+    "S": "Sacral — ระดับกระเบนเหน็บ (เช่น S2–S4)"
+  },
+  "cards": [
+    {
+      "id": "referred-pain",
+      "title": "ปวดร้าว · Referred pain",
+      "sections": [
+        {
+          "h": "หลักคิด",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              62
+            ],
+            "complete": true,
+            "note": "รูปตำแหน่งปวดร้าวของแต่ละอวัยวะ ด้านหน้า + หลัง ครบ"
+          },
+          "rows": [
+            {
+              "k": "ทำไมปวดร้าว",
+              "v": "เส้นประสาทรับความรู้สึกของอวัยวะ (visceral afferent) วิ่งไปกับ sympathetic เข้าไขสันหลังระดับเดียวกับผิวหนังบริเวณหนึ่ง สมองแยกไม่ออก → รู้สึกปวดที่ผิวหนังระดับนั้น (dermatome)",
+              "base": true
+            },
+            {
+              "k": "จำแบบลัด",
+              "v": "foregut ปวดลิ้นปี่ · midgut ปวดรอบสะดือ · hindgut ปวดใต้สะดือ",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "ลำไส้ตัวอ่อน → ปวดที่ไหน",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              6,
+              14
+            ],
+            "complete": true,
+            "note": "ขอบเขตแต่ละส่วน (หน้า 6) + เส้นประสาท (หน้า 14) ครบ"
+          },
+          "cols": [
+            "กลุ่ม",
+            "ขอบเขต",
+            "ปวดที่",
+            "ระดับ",
+            "เส้นประสาท"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Foregut",
+                "ถึงกลาง duodenum ส่วนที่ 2 (+ ตับ ถุงน้ำดี ตับอ่อน)",
+                "ลิ้นปี่",
+                "T6–T9",
+                "greater splanchnic (T5–T9)"
+              ],
+              "q": [
+                "GI-43-MCQ-301"
+              ]
+            },
+            {
+              "c": [
+                "Midgut",
+                "กลาง duodenum ส่วนที่ 2 → transverse colon 2/3 ต้น (รวมไส้ติ่ง)",
+                "รอบสะดือ",
+                "T10",
+                "lesser splanchnic (T10–T11)"
+              ],
+              "q": [
+                "GI-51-MCQ-001"
+              ]
+            },
+            {
+              "c": [
+                "Hindgut",
+                "transverse colon 1/3 ปลาย → ครึ่งบนของ anus",
+                "ใต้สะดือ",
+                "T11–L1",
+                "least splanchnic (T12) + pelvic splanchnic (S2–S4)"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Dermatome หน้าท้อง",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              18,
+              21
+            ],
+            "complete": true,
+            "note": "รูป dermatome ครบ"
+          },
+          "rows": [
+            {
+              "k": "จุดจำ (ไว้ตัดตัวเลือก)",
+              "v": "T4 หัวนม · T6 xiphoid · T10 สะดือ · L1 ขาหนีบ",
+              "q": [
+                "GI-51-MCQ-001"
+              ]
+            },
+            {
+              "k": "ไส้ติ่ง 2 ระยะ",
+              "v": "แรก: ปวดรอบสะดือ (visceral, T10) → ต่อมา: ย้ายไป RLQ ชี้จุดได้ (parietal peritoneum = somatic) · McBurney point = 1/3 ของระยะจาก ASIS ไปสะดือ",
+              "q": [
+                "GI-51-MCQ-001"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ปวดร้าวไกล (ไหล่ / หลัง)",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              62
+            ],
+            "complete": false,
+            "note": "รูปมีไหล่ขวาจาก ตับ/ถุงน้ำดี/duodenum (ระคายกระบังลม) · Boas และ Kehr sign ไม่มีใน lecture → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "ถุงน้ำดี / ท่อน้ำดี",
+              "v": "ระคายกระบังลม → ปวดร้าวไหล่ขวา (phrenic nerve C3–C5)",
+              "q": [
+                "GI-50-MCQ-002",
+                "GI-43-MCQ-101"
+              ]
+            },
+            {
+              "k": "Boas sign",
+              "v": "ผิวหลังขวาใต้สะบักไวต่อสัมผัส · ถุงน้ำดีอักเสบ",
+              "q": [
+                "GI-50-MCQ-002"
+              ]
+            },
+            {
+              "k": "Kehr sign",
+              "v": "ปวดไหล่ซ้าย · เลือดจากม้ามแตกระคายกระบังลมซ้าย",
+              "q": [
+                "GI-50-MCQ-002"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "กับดัก",
+          "trap": true,
+          "rows": [
+            {
+              "k": "นิ่วท่อน้ำดีปวดร้าวไปไหน",
+              "v": "ตำรา + ข้อ 50-2 + รูปใน L1B หน้า 62 = ไหล่ขวา/หลังขวา · แต่เฉลยต้นฉบับข้อ 43-101 = left lumbar → ขัดกัน ยังไม่ตัดสิน",
+              "q": [
+                "GI-43-MCQ-101"
+              ]
+            },
+            {
+              "k": "\"ไปทาง greater splanchnic\"",
+              "v": "= foregut → ตอบส่วนที่อยู่ก่อนกลาง duodenum ส่วนที่ 2 (เช่น descending duodenum ส่วนต้น) ไม่ใช่ jejunum/ileum",
+              "q": [
+                "GI-43-MCQ-301"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abdominal-regions",
+      "title": "ตำแหน่งอวัยวะในท้อง · 9 regions",
+      "sections": [
+        {
+          "h": "หลักคิด",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              22
+            ],
+            "complete": true,
+            "note": "เส้นแบ่ง + ชื่อ 9 ช่อง ครบในรูปเดียว"
+          },
+          "rows": [
+            {
+              "k": "แบ่ง 9 ช่อง",
+              "v": "เส้นตั้ง: MCL ซ้าย-ขวา · เส้นนอนบน: transpyloric plane (L1) · เส้นนอนล่าง: transtubercular plane (L4) → ดูรูปใน lecture",
+              "base": true
+            },
+            {
+              "k": "วิธีตอบข้อแทง",
+              "v": "ดูช่องที่แทง → ตอบอวัยวะที่ใหญ่สุด/อยู่ตื้นสุดในช่องนั้น · ถ้าโจทย์ระบุจุดแม่น (เช่น ตัดขอบซี่โครงที่ 9) ตอบอวัยวะของจุดนั้น",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "อวัยวะหลักในแต่ละช่อง",
+          "layout": "grid",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              23
+            ],
+            "complete": false,
+            "note": "lecture มีแค่ 4 quadrants กับอวัยวะบางตัว ไม่ได้บอกทุกช่อง → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "Right hypochondrium",
+              "v": "ตับ (ใหญ่สุด) · ถุงน้ำดี",
+              "q": [
+                "GI-51-MCQ-006",
+                "GI-52-MCQ-004",
+                "GI-52-MCQ-001",
+                "GI-50-MCQ-005",
+                "GI-47-MCQ-008"
+              ]
+            },
+            {
+              "k": "Epigastric",
+              "v": "กระเพาะ · ตับกลีบซ้าย · ตับอ่อน · duodenum ส่วนต้น",
+              "q": [
+                "GI-51-MCQ-009",
+                "GI-46-MCQ-002"
+              ]
+            },
+            {
+              "k": "Left hypochondrium",
+              "v": "ม้าม · fundus กระเพาะ"
+            },
+            {
+              "k": "Right lumbar",
+              "v": "ascending colon · ไตขวา"
+            },
+            {
+              "k": "Umbilical",
+              "v": "transverse colon · ลำไส้เล็ก"
+            },
+            {
+              "k": "Left lumbar",
+              "v": "descending colon · ไตซ้าย"
+            },
+            {
+              "k": "Right iliac",
+              "v": "cecum · ไส้ติ่ง"
+            },
+            {
+              "k": "Hypogastric",
+              "v": "กระเพาะปัสสาวะ · มดลูก"
+            },
+            {
+              "k": "Left iliac",
+              "v": "sigmoid colon"
+            }
+          ]
+        },
+        {
+          "h": "แทงตรงนี้ → โดนอะไร (แบบที่ออกสอบ)",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              17
+            ],
+            "complete": false,
+            "note": "lecture มีเส้น linea semilunaris แต่ไม่ได้บอกจุดของถุงน้ำดี → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "Right hypochondrium (ไม่ระบุจุด)",
+              "v": "ตับ — ใหญ่สุดในช่องนี้",
+              "q": [
+                "GI-51-MCQ-006",
+                "GI-52-MCQ-004"
+              ]
+            },
+            {
+              "k": "ใต้ขอบซี่โครงขวาที่ MCL",
+              "v": "ถุงน้ำดี (fundus อยู่ใต้ผิวล่างของตับ ตรงปลาย 9th costal cartilage)",
+              "q": [
+                "GI-52-MCQ-001"
+              ]
+            },
+            {
+              "k": "linea semilunaris × 9th costal cartilage",
+              "v": "จุดเดียวกับแถวบน → ถุงน้ำดี (Murphy point)",
+              "q": [
+                "GI-50-MCQ-005",
+                "GI-47-MCQ-008"
+              ]
+            },
+            {
+              "k": "เหนือสะดือ + celiac trunk ขาด",
+              "v": "ถามอวัยวะที่ \"ได้ผลน้อยสุด\" → ตับอ่อน",
+              "q": [
+                "GI-51-MCQ-009",
+                "GI-46-MCQ-002"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "เลือดเลี้ยง",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              6,
+              8,
+              9
+            ],
+            "complete": true,
+            "note": "celiac / SMA / IMA เลี้ยงช่วงไหน (หน้า 6) + แขนงของ celiac ทุกเส้น (หน้า 8–9) ครบ"
+          },
+          "rows": [
+            {
+              "k": "Celiac trunk (T12)",
+              "v": "3 แขนง: left gastric · splenic · common hepatic → เลี้ยงกระเพาะ ตับ ม้าม ถุงน้ำดี duodenum ส่วนต้น",
+              "q": [
+                "GI-51-MCQ-009",
+                "GI-46-MCQ-002"
+              ]
+            },
+            {
+              "k": "ตับอ่อนได้เลือด 2 ทาง",
+              "v": "superior pancreaticoduodenal ← GDA ← celiac · inferior pancreaticoduodenal ← SMA → celiac ขาด ยังได้เลือดจาก SMA",
+              "q": [
+                "GI-51-MCQ-009",
+                "GI-46-MCQ-002"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ระดับกระดูกสันหลัง",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              4
+            ],
+            "complete": true,
+            "note": "แขนงของ aorta ครบในรูปเดียว"
+          },
+          "rows": [
+            {
+              "k": "แขนงจาก aorta",
+              "v": "celiac T12 · SMA L1 · IMA L3 · aorta แยก L4",
+              "q": [
+                "GI-43-MCQ-104"
+              ]
+            },
+            {
+              "k": "Transpyloric plane = L1",
+              "v": "ผ่าน pylorus · fundus ถุงน้ำดี · คอตับอ่อน · ต้น SMA · hilum ไต (lecture บอกแค่ \"= L1\")",
+              "q": [
+                "GI-47-MCQ-008",
+                "GI-43-MCQ-104"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Umbilical folds",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              25
+            ],
+            "complete": true,
+            "note": "ครบทั้ง 4 folds · การ์ดเก็บแค่จุดที่ออกสอบ"
+          },
+          "rows": [
+            {
+              "k": "Medial umbilical ligament",
+              "v": "umbilical artery ที่ปิดแล้ว — ส่วนต้นยังเปิดเป็น superior vesical artery จึงเลือดออกได้ (ส่วนนี้ไม่มีใน lecture)",
+              "q": [
+                "GI-52-MCQ-006"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "portal-hypertension",
+      "title": "Portal hypertension · ทางลัดเลือดดำ",
+      "sections": [
+        {
+          "h": "หลักคิด",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              17
+            ],
+            "complete": true,
+            "note": "จุดเชื่อม portal–systemic 4 จุด + อาการ ครบ"
+          },
+          "rows": [
+            {
+              "k": "ทำไมเส้นเลือดโป่ง",
+              "v": "ตับแข็ง → เลือดจาก portal vein เข้าตับไม่ได้ → ไหลย้อนไปทางลัดที่เชื่อมกับเส้นเลือดดำทั่วร่าง (systemic) → เส้นเลือดตรงจุดเชื่อมขยาย",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "จุดเชื่อม portal ↔ systemic",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              58
+            ],
+            "complete": true,
+            "note": "รูปเส้นเลือดดำผนังท้องของ caput medusae ครบ"
+          },
+          "cols": [
+            "ตำแหน่ง",
+            "ฝั่ง portal",
+            "ฝั่ง systemic",
+            "อาการที่เห็น"
+          ],
+          "rows": [
+            {
+              "c": [
+                "หลอดอาหารส่วนล่าง",
+                "left gastric vein",
+                "esophageal vein → azygos",
+                "esophageal varices → อาเจียนเลือดสดจำนวนมาก"
+              ],
+              "q": [
+                "GI-51-MCQ-033"
+              ]
+            },
+            {
+              "c": [
+                "สะดือ",
+                "paraumbilical vein",
+                "superficial epigastric vein (ผนังท้อง)",
+                "caput medusae"
+              ],
+              "q": [
+                "GI-51-MCQ-002"
+              ]
+            },
+            {
+              "c": [
+                "ทวารหนัก",
+                "superior rectal vein",
+                "middle / inferior rectal vein",
+                "ริดสีดวง (hemorrhoid)"
+              ]
+            },
+            {
+              "c": [
+                "หลังช่องท้อง (retroperitoneum)",
+                "colic vein",
+                "retroperitoneal vein",
+                "ไม่มีชื่อเรียกทางคลินิก"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ผลของตับแข็ง",
+          "lec": {
+            "lecture": "L8A",
+            "pages": [
+              45
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "3 กลุ่มอาการ",
+              "v": "ascites · portal hypertension (shunt, ม้ามโต) · ตับวาย (hepatic encephalopathy, เลือดออกง่าย, hepatorenal syndrome = ไตวายเพราะตับ)",
+              "q": [
+                "GI-51-MCQ-033",
+                "GI-51-MCQ-083"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Esophageal varices",
+          "lec": {
+            "lecture": "L6",
+            "pages": [
+              19
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ความรุนแรง",
+              "v": "ภาวะฉุกเฉิน ตาย 15–20% · มากกว่าครึ่งเลือดออกซ้ำใน 1 ปี",
+              "q": [
+                "GI-51-MCQ-033"
+              ]
+            },
+            {
+              "k": "รักษา / ป้องกัน",
+              "v": "ยาหดหลอดเลือด · ฉีดยาให้ตีบ (sclerotherapy) · balloon tamponade · รัดยาง (band ligation) · ป้องกันด้วย β-blocker",
+              "q": [
+                "GI-51-MCQ-033"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ยารักษา hepatic encephalopathy",
+          "lec": {
+            "lecture": "L23",
+            "pages": [
+              32
+            ],
+            "complete": true,
+            "note": "กลไก lactulose ครบ"
+          },
+          "rows": [
+            {
+              "k": "Lactulose",
+              "v": "แบคทีเรียใน colon ย่อยเป็นกรด → ลำไส้เป็นกรด NH₃ กลายเป็น NH₄⁺ (ดูดซึมไม่ได้) + ลดแบคทีเรียที่สร้างแอมโมเนีย + ดึงน้ำ ทำให้ระบาย",
+              "q": [
+                "GI-51-MCQ-083"
+              ]
+            },
+            {
+              "k": "ตัวกระตุ้นอาการ",
+              "v": "เลือดออกในทางเดินอาหาร · ติดเชื้อ · ท้องผูก (ไม่มีใน lecture)",
+              "q": [
+                "GI-51-MCQ-083"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abdominal-wall",
+      "title": "ผนังท้อง · น้ำเหลือง · ช่องในเยื่อบุช่องท้อง",
+      "sections": [
+        {
+          "h": "น้ำเหลืองผนังหน้าท้อง",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              60
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ผิวตื้น เหนือสะดือ",
+              "v": "→ axillary lymph nodes (หลัก) + parasternal nodes (เล็กน้อย) · เส้นแบ่ง = transumbilical plane"
+            },
+            {
+              "k": "ผิวตื้น ใต้สะดือ",
+              "v": "→ superficial inguinal lymph nodes",
+              "q": [
+                "GI-51-MCQ-004"
+              ]
+            },
+            {
+              "k": "ชั้นลึก",
+              "v": "วิ่งตามเส้นเลือดดำ → external iliac, common iliac, lumbar lymph nodes"
+            }
+          ]
+        },
+        {
+          "h": "ช่องในเยื่อบุช่องท้อง (ของเหลวไปขังที่ไหน)",
+          "lec": {
+            "lecture": "L1B",
+            "pages": [
+              51
+            ],
+            "complete": false,
+            "note": "มี subphrenic space + paracolic gutters แต่ไม่มี hepatorenal pouch (Morison) → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "Hepatorenal pouch (Morison)",
+              "v": "ระหว่างตับกับไตขวา = จุดต่ำสุดของช่องท้องในท่านอนหงาย",
+              "q": [
+                "GI-51-MCQ-003"
+              ]
+            },
+            {
+              "k": "ทางไหลจากแผลทะลุผนังหลังกระเพาะ",
+              "v": "lesser sac → epiploic foramen (ช่องเชื่อม) → hepatorenal pouch",
+              "q": [
+                "GI-51-MCQ-003"
+              ]
+            },
+            {
+              "k": "ท่ายืน/นั่ง",
+              "v": "จุดต่ำสุด = rectouterine pouch (Douglas) ในหญิง · rectovesical pouch ในชาย"
+            },
+            {
+              "k": "Paracolic gutters",
+              "v": "ร่องข้าง colon = ทางไหลของหนอง/น้ำในช่องท้อง ขึ้น subphrenic space หรือลง pelvis"
+            }
+          ]
+        },
+        {
+          "h": "กล้ามเนื้อ",
+          "lec": {
+            "lecture": "L1A",
+            "pages": [
+              43
+            ],
+            "complete": false,
+            "note": "บอกหน้าที่กล้ามเนื้อหน้าท้อง (หายใจออกแรง เบ่ง อาเจียน) แต่ไม่ได้บอก sit up และ psoas → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "Sit up",
+              "v": "rectus abdominis งอลำตัว + iliopsoas (psoas major + iliacus) งอสะโพก → ในตัวเลือกตอบ psoas major",
+              "q": [
+                "GI-51-MCQ-010"
+              ]
+            },
+            {
+              "k": "Psoas major",
+              "v": "อยู่ผนังหลังช่องท้อง ติดด้านหลังไต (L1B หน้า 55) · psoas sign = ไส้ติ่งอักเสบที่อยู่ด้านหลัง",
+              "q": [
+                "GI-51-MCQ-010"
+              ]
+            },
+            {
+              "k": "กล้ามเนื้อหน้าท้องด้านข้าง",
+              "v": "external oblique · internal oblique · transversus → กดอวัยวะในท้อง ช่วยหายใจออกแรง ถ่าย ปัสสาวะ คลอด อาเจียน"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "esophagus",
+      "title": "หลอดอาหาร · GERD → Barrett → มะเร็ง",
+      "sections": [
+        {
+          "h": "หลักคิด",
+          "rows": [
+            {
+              "k": "ลำดับโรค",
+              "v": "LES คลายตัวชั่วคราว → กรดไหลย้อน → เยื่อบุ squamous ไม่ทนกรด อักเสบ (reflux esophagitis) → เปลี่ยนเป็นเยื่อบุแบบลำไส้ (Barrett) → adenocarcinoma",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "GERD / reflux esophagitis",
+          "lec": {
+            "lecture": "L6",
+            "pages": [
+              21
+            ],
+            "complete": true,
+            "note": "สาเหตุ ปัจจัย อาการ ครบ · อาการนอกหลอดอาหาร (เสียงแหบ) ไม่มีใน lecture → อยู่ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "กลไก",
+              "v": "LES คลายตัวชั่วคราว (transient LES relaxation)",
+              "q": [
+                "GI-51-MCQ-034"
+              ]
+            },
+            {
+              "k": "ปัจจัยเสี่ยง",
+              "v": "อ้วน · ตั้งครรภ์ · hiatal hernia · alcohol · บุหรี่ · ยากด CNS · กระเพาะว่างช้า",
+              "q": [
+                "GI-51-MCQ-034"
+              ]
+            },
+            {
+              "k": "อาการ",
+              "v": "แสบร้อนกลางอก (heartburn) · กลืนลำบาก · เรอเปรี้ยว · แย่ลงเมื่อก้ม/นอน",
+              "q": [
+                "GI-51-MCQ-008",
+                "GI-51-MCQ-080"
+              ]
+            },
+            {
+              "k": "อาการนอกหลอดอาหาร",
+              "v": "เสียงแหบตอนเช้า · เจ็บคอ · ไอเรื้อรัง (กรดขึ้นถึงกล่องเสียง)",
+              "q": [
+                "GI-51-MCQ-008"
+              ]
+            },
+            {
+              "k": "Endoscopy",
+              "v": "แดง + แผลถลอก (erosion) ที่หลอดอาหารส่วนล่าง = reflux esophagitis",
+              "q": [
+                "GI-51-MCQ-034"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "หลอดอาหารล้างกรดเอง",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              38
+            ],
+            "complete": true,
+            "note": "primary / secondary peristalsis ครบ"
+          },
+          "rows": [
+            {
+              "k": "Primary peristalsis",
+              "v": "เริ่มจากการกลืน (กระตุ้นที่คอหอย)"
+            },
+            {
+              "k": "Secondary peristalsis",
+              "v": "กระตุ้นโดยหลอดอาหารยืด + กรด (pH ต่ำ) → ล้างกรดที่ย้อนกลับลงกระเพาะ",
+              "q": [
+                "GI-51-MCQ-018"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Barrett และมะเร็งหลอดอาหาร",
+          "lec": {
+            "lecture": "L6",
+            "pages": [
+              23,
+              24,
+              27,
+              29
+            ],
+            "complete": true,
+            "note": "Barrett + adenocarcinoma + SCC ครบ"
+          },
+          "cols": [
+            "ชนิด",
+            "ตำแหน่ง",
+            "ปัจจัยเสี่ยง",
+            "จุดจำ"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Barrett esophagus",
+                "เหนือ EGJ",
+                "GERD เรื้อรัง (~10%)",
+                "intestinal metaplasia มี goblet cell · endoscopy เห็นลิ้นสีแดงกำมะหยี่ขึ้นจาก EGJ"
+              ],
+              "q": [
+                "GI-51-MCQ-035"
+              ]
+            },
+            {
+              "c": [
+                "Adenocarcinoma",
+                "ส่วนล่าง 1/3",
+                "GERD → Barrett · บุหรี่ · รังสี · คนผิวขาว ชาย:หญิง 7:1",
+                "เกิดตามลำดับ Barrett → dysplasia → มะเร็ง"
+              ],
+              "q": [
+                "GI-51-MCQ-035"
+              ]
+            },
+            {
+              "c": [
+                "SCC",
+                "ส่วนกลาง 1/3",
+                "alcohol · บุหรี่ · ความยากจน · achalasia · Plummer-Vinson · เครื่องดื่มร้อนจัด · nitrosamine",
+                "กลืนลำบากมากขึ้นเรื่อย ๆ + กลืนเจ็บ + น้ำหนักลด + เลือดออก"
+              ],
+              "q": [
+                "GI-51-MCQ-007"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "อาเจียนแรงจนฉีก",
+          "lec": {
+            "lecture": "L6",
+            "pages": [
+              18
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "Mallory-Weiss tear",
+              "v": "ฉีกเฉพาะเยื่อบุตามยาวใกล้ EGJ · หลังอาเจียนแรง/เมาเหล้า · มักไม่ต้องผ่าตัด"
+            },
+            {
+              "k": "Boerhaave syndrome",
+              "v": "ทะลุทั้งชั้นที่หลอดอาหารส่วนปลาย → mediastinitis ปวดอกรุนแรง ช็อก · ต้องผ่าตัด"
+            }
+          ]
+        },
+        {
+          "h": "ยา: PPI",
+          "lec": {
+            "lecture": "L23",
+            "pages": [
+              35,
+              36
+            ],
+            "complete": true,
+            "note": "กลไก + วิธีกิน + ข้อบ่งใช้ ครบ"
+          },
+          "rows": [
+            {
+              "k": "กลไก",
+              "v": "omeprazole ฯลฯ เป็น prodrug ทำงานในเซลล์ parietal → ยับยั้ง H⁺/K⁺ ATPase (proton pump) แบบถาวร",
+              "q": [
+                "GI-51-MCQ-080"
+              ]
+            },
+            {
+              "k": "วิธีกิน",
+              "v": "ก่อนอาหาร 30–60 นาที (อาหารลดการดูดซึม ~50%) · กดกรดเต็มที่ใน 2–5 วัน",
+              "q": [
+                "GI-51-MCQ-080"
+              ]
+            },
+            {
+              "k": "ใช้เมื่อ",
+              "v": "GERD · peptic ulcer · ZES · แผลจาก NSAIDs · ร่วมกับยาฆ่าเชื้อ 2 ตัวกำจัด H. pylori (triple therapy)",
+              "q": [
+                "GI-51-MCQ-080"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gastric-acid",
+      "title": "กระเพาะ · กรด ฮอร์โมน H. pylori",
+      "sections": [
+        {
+          "h": "หลักคิด: อะไรสั่งให้หลั่งกรด",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              62,
+              63
+            ],
+            "complete": true,
+            "note": "ตัวกระตุ้น 3 ตัว + ตัวยับยั้ง ครบ"
+          },
+          "rows": [
+            {
+              "k": "กระตุ้น (เสริมกัน)",
+              "v": "ACh จาก vagus · histamine จาก ECL cell · gastrin จาก G cell → parietal cell หลั่ง H⁺",
+              "base": true
+            },
+            {
+              "k": "ยับยั้ง",
+              "v": "somatostatin · prostaglandin E₂ · ยา PPI",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "Phase ของการหลั่ง",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              45
+            ],
+            "complete": true,
+            "note": "cephalic phase ครบ"
+          },
+          "rows": [
+            {
+              "k": "Cephalic",
+              "v": "ก่อนอาหารถึงกระเพาะ (คิด เห็น ได้กลิ่น ได้ยิน) → vagus → ตัด vagus (vagotomy) = ตัด phase นี้ทั้งหมด",
+              "q": [
+                "GI-51-MCQ-020"
+              ]
+            },
+            {
+              "k": "Gastric",
+              "v": "อาหารยืดกระเพาะ + โปรตีน → gastrin (มากที่สุด)"
+            },
+            {
+              "k": "Intestinal",
+              "v": "อาหารถึง duodenum → ส่วนใหญ่ยับยั้งกรด"
+            }
+          ]
+        },
+        {
+          "h": "Gastrin สูง",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              66
+            ],
+            "complete": true,
+            "note": "รูป ZES ครบ: gastrinoma → parietal cell/mucosa หนา → แผล + ท้องเสีย"
+          },
+          "rows": [
+            {
+              "k": "ผลของ gastrin",
+              "v": "กระตุ้นกรด + ทำให้เยื่อบุกระเพาะหนาขึ้น (gastric mucosal hypertrophy)",
+              "q": [
+                "GI-51-MCQ-015"
+              ]
+            },
+            {
+              "k": "ZES",
+              "v": "เนื้องอกหลั่ง gastrin (gastrinoma) ในตับอ่อน/duodenum → กรดมาก แผลหลายที่ ท้องเสีย · ดีขึ้นด้วยยาลดกรด",
+              "q": [
+                "GI-51-MCQ-015"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "กระเพาะอักเสบเรื้อรัง 2 แบบ",
+          "lec": {
+            "lecture": "L6",
+            "pages": [
+              39,
+              41
+            ],
+            "complete": true,
+            "note": "H. pylori + autoimmune ครบ"
+          },
+          "cols": [
+            "ชนิด",
+            "ตำแหน่ง",
+            "กลไก",
+            "ผล"
+          ],
+          "rows": [
+            {
+              "c": [
+                "H. pylori",
+                "antrum",
+                "แบคทีเรียแท่งโค้ง ติดทางปาก · กรดเฉพาะที่ลด → gastrin ↑ → กรด ↑ → แผล · ตรวจ rapid urease test",
+                "เรื้อรัง → atrophic gastritis + intestinal metaplasia → มะเร็ง · MALT lymphoma · parietal cell เสีย → IF ↓ → ขาด B12"
+              ],
+              "q": [
+                "GI-51-MCQ-037"
+              ]
+            },
+            {
+              "c": [
+                "Autoimmune",
+                "body + fundus (ไม่แตะ antrum)",
+                "antibody ทำลาย parietal cell",
+                "กรด ↓ → gastrin ↑ · IF ↓ → ขาด B12 (pernicious anemia)"
+              ],
+              "q": [
+                "GI-51-MCQ-037"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gi-motility",
+      "title": "การเคลื่อนไหวของทางเดินอาหาร",
+      "sections": [
+        {
+          "h": "ไฟฟ้าของกล้ามเนื้อเรียบ",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              11,
+              12
+            ],
+            "complete": true,
+            "note": "slow wave + spike potential ครบ"
+          },
+          "rows": [
+            {
+              "k": "Slow wave",
+              "v": "คลื่นไฟฟ้าพื้นฐาน (จาก ICC) กำหนดความถี่สูงสุดที่หดได้ · เองไม่ทำให้หด",
+              "q": [
+                "GI-51-MCQ-013"
+              ]
+            },
+            {
+              "k": "Spike potential",
+              "v": "เกิดบนยอด slow wave → ทำให้หดจริง · ยิ่งมาก ยิ่งหดแรง"
+            }
+          ]
+        },
+        {
+          "h": "เส้นประสาทนอกลำไส้",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              16
+            ],
+            "complete": false,
+            "note": "รูปเส้นทางประสาท แต่ไม่ได้บอกผลต่อ membrane → เก็บไว้ในการ์ด"
+          },
+          "rows": [
+            {
+              "k": "Parasympathetic (ACh)",
+              "v": "depolarize → บีบตัวมากขึ้น"
+            },
+            {
+              "k": "Sympathetic (epinephrine / norepinephrine)",
+              "v": "hyperpolarize → คลาย หดน้อยลง (ยกเว้นหูรูด: หดแน่น)",
+              "q": [
+                "GI-51-MCQ-013"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "รูปแบบการเคลื่อนไหว",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              9
+            ],
+            "complete": true,
+            "note": "4 แบบครบ"
+          },
+          "rows": [
+            {
+              "k": "Tonic",
+              "v": "หดค้าง เก็บของ · กระเพาะส่วนต้น หูรูด"
+            },
+            {
+              "k": "Segmentation",
+              "v": "หดเป็นปล้อง คลุกเคล้า · ลำไส้เล็ก/ใหญ่"
+            },
+            {
+              "k": "Peristalsis",
+              "v": "บีบไล่ไปข้างหน้า"
+            },
+            {
+              "k": "MMC",
+              "v": "เฉพาะตอนอดอาหาร กระเพาะ → ileum · กวาดของค้าง ไม่ให้แบคทีเรียหมักหมม",
+              "q": [
+                "GI-51-MCQ-031"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "MMC (ตอนท้องว่าง)",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              95,
+              97
+            ],
+            "complete": true,
+            "note": "ระยะเวลา 3 phase ตัวกระตุ้น ครบ"
+          },
+          "rows": [
+            {
+              "k": "ทำงานอย่างไร",
+              "v": "รอบละ 80–120 นาที · phase I เงียบ → II หดไม่สม่ำเสมอ → III หดแรงสม่ำเสมอ (ท้องร้องตอนหิว)",
+              "q": [
+                "GI-51-MCQ-031"
+              ]
+            },
+            {
+              "k": "ใครคุม",
+              "v": "motilin + ENS กระตุ้น · อาหาร (CCK, gastrin) หยุด MMC · erythromycin ออกฤทธิ์เหมือน motilin (ไม่มีใน lecture)"
+            },
+            {
+              "k": "ไม่มี MMC",
+              "v": "เศษอาหารและแบคทีเรียค้าง → SIBO",
+              "q": [
+                "GI-51-MCQ-031"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Reflex หลังกินอาหาร",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              103
+            ],
+            "complete": true,
+            "note": "mass movement + gastrocolic/duodenocolic reflex ครบ"
+          },
+          "rows": [
+            {
+              "k": "Gastrocolic / duodenocolic reflex",
+              "v": "กระเพาะ/duodenum ยืดหลังกิน → colon เกิด mass movement → อยากถ่าย",
+              "q": [
+                "GI-51-MCQ-030"
+              ]
+            },
+            {
+              "k": "Mass movement",
+              "v": "บีบแรงไล่อุจจาระ เริ่มกลาง transverse colon · ยาระบายกระตุ้น (castor oil, senna) ก็ทำให้เกิด"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "small-bowel-pancreas",
+      "title": "ลำไส้เล็ก · ตับอ่อน · น้ำดี",
+      "sections": [
+        {
+          "h": "ฮอร์โมนจาก duodenum",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              90,
+              127
+            ],
+            "complete": true,
+            "note": "secretin + การคุมตับอ่อน 3 phase ครบ"
+          },
+          "cols": [
+            "ฮอร์โมน",
+            "เซลล์",
+            "ถูกกระตุ้นโดย",
+            "ผล"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Secretin",
+                "S cell",
+                "กรดใน duodenum (pH < 4.5)",
+                "ท่อตับอ่อน + ท่อน้ำดีหลั่งน้ำด่าง HCO₃⁻ ไปกลางกรด"
+              ],
+              "q": [
+                "GI-51-MCQ-026"
+              ]
+            },
+            {
+              "c": [
+                "CCK",
+                "I cell",
+                "ไขมัน + โปรตีน",
+                "ตับอ่อนหลั่ง enzyme · ถุงน้ำดีบีบ"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "น้ำดีวนกลับ (enterohepatic circulation)",
+          "lec": {
+            "lecture": "L4",
+            "pages": [
+              87
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ปกติ",
+              "v": "ดูด bile acid กลับ ~95% มากสุดที่ terminal ileum",
+              "q": [
+                "GI-51-MCQ-024"
+              ]
+            },
+            {
+              "k": "Terminal ileum ยังดูด",
+              "v": "vitamin B12 (ต้องจับกับ IF) (ไม่มีใน lecture หน้านี้)"
+            }
+          ]
+        },
+        {
+          "h": "ตัด terminal ileum",
+          "lec": {
+            "lecture": "L23",
+            "pages": [
+              15,
+              16
+            ],
+            "complete": true,
+            "note": "bile acid diarrhea + steatorrhea + cholestyramine ครบ"
+          },
+          "rows": [
+            {
+              "k": "ตัดสั้น",
+              "v": "bile acid หลุดเข้า colon → กระตุ้นหลั่งน้ำและเกลือแร่ → น้ำในอุจจาระเพิ่ม ท้องเสีย",
+              "q": [
+                "GI-51-MCQ-024"
+              ]
+            },
+            {
+              "k": "ตัดยาว (> 100 cm)",
+              "v": "bile acid หมด → micelle ไม่พอ → ดูดไขมันไม่ได้ (steatorrhea)"
+            },
+            {
+              "k": "ยา",
+              "v": "cholestyramine จับ bile acid ทิ้งทางอุจจาระ · ผลข้างเคียง: ท้องอืด ท้องผูก ดูดวิตามินละลายในไขมันลด"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jaundice-lft",
+      "title": "ดีซ่าน · bilirubin · LFT",
+      "sections": [
+        {
+          "h": "หลักคิด",
+          "rows": [
+            {
+              "k": "Direct (conjugated)",
+              "v": "ตับจับแล้ว ละลายน้ำ → ล้นออกปัสสาวะได้ (ปัสสาวะเข้ม)",
+              "base": true
+            },
+            {
+              "k": "Urobilinogen",
+              "v": "แบคทีเรียในลำไส้สร้างจาก bilirubin → ท่อน้ำดีตัน bilirubin ไม่ถึงลำไส้ → urobilinogen ↓ อุจจาระซีด",
+              "base": true
+            }
+          ]
+        },
+        {
+          "h": "แยกดีซ่าน 3 แบบ",
+          "lec": {
+            "lecture": "L9",
+            "pages": [
+              15,
+              16
+            ],
+            "complete": true,
+            "note": "ตารางสรุปครบ"
+          },
+          "cols": [
+            "แบบ",
+            "Indirect",
+            "Direct",
+            "ปัสสาวะ bilirubin",
+            "ปัสสาวะ urobilinogen",
+            "อุจจาระ",
+            "เอนไซม์"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Hemolytic",
+                "↑",
+                "ปกติ",
+                "ลบ",
+                "↑",
+                "ปกติ",
+                "ปกติ"
+              ]
+            },
+            {
+              "c": [
+                "Hepatocellular",
+                "↑",
+                "↑",
+                "มักบวก",
+                "แปรผัน",
+                "ปกติ–จาง",
+                "AST/ALT สูง"
+              ],
+              "q": [
+                "GI-51-MCQ-038"
+              ]
+            },
+            {
+              "c": [
+                "Obstructive (ท่อตัน)",
+                "ปกติ",
+                "↑",
+                "บวก",
+                "↓ / ไม่มี",
+                "ซีด",
+                "ALP/GGT สูง"
+              ],
+              "q": [
+                "GI-51-MCQ-022",
+                "GI-51-MCQ-040"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "อ่านค่าเอนไซม์",
+          "lec": {
+            "lecture": "L9",
+            "pages": [
+              22,
+              24,
+              25,
+              26,
+              27
+            ],
+            "complete": true,
+            "note": "ALP/GGT, R ratio, ระดับการขึ้น, AST/ALT ratio ครบ"
+          },
+          "rows": [
+            {
+              "k": "ALP + GGT สูง",
+              "v": "= ท่อน้ำดีตัน/cholestasis",
+              "q": [
+                "GI-51-MCQ-040"
+              ]
+            },
+            {
+              "k": "R ratio",
+              "v": "R = (ALT ÷ ULN) ÷ (ALP ÷ ULN) · > 5 hepatocellular · < 2 cholestatic · 2–5 mixed",
+              "q": [
+                "GI-51-MCQ-038"
+              ]
+            },
+            {
+              "k": "ขึ้นกี่เท่า",
+              "v": "> 10 เท่า = acute hepatitis · < 5 เท่า = chronic · > 1000 = ไวรัส, ขาดเลือด, ยา/สารพิษ",
+              "q": [
+                "GI-51-MCQ-038"
+              ]
+            },
+            {
+              "k": "AST ÷ ALT",
+              "v": "< 1 = ส่วนใหญ่ เช่น viral hepatitis · > 2 = alcohol",
+              "q": [
+                "GI-51-MCQ-038"
+              ]
+            },
+            {
+              "k": "PT + albumin ปกติ",
+              "v": "ตับยังสังเคราะห์ได้ (ไม่ใช่ตับวาย) (ไม่มีใน lecture หน้านี้)",
+              "q": [
+                "GI-51-MCQ-038"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ascites",
+      "title": "น้ำในช่องท้อง · SAAG",
+      "sections": [
+        {
+          "h": "Transudate vs exudate",
+          "lec": {
+            "lecture": "L12",
+            "pages": [
+              10
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "Exudate",
+              "v": "ขุ่น · เซลล์มาก · protein, albumin, LDH สูง → ติดเชื้อ อักเสบ มะเร็ง",
+              "q": [
+                "GI-51-MCQ-047"
+              ]
+            },
+            {
+              "k": "Transudate",
+              "v": "ใส เหลืองอ่อน · เซลล์น้อย · protein, albumin, LDH ต่ำ"
+            }
+          ]
+        },
+        {
+          "h": "กลไกเกิดน้ำ",
+          "lec": {
+            "lecture": "L12",
+            "pages": [
+              11
+            ],
+            "complete": true,
+            "note": "4 กลไก + ตัวอย่างโรค ครบ"
+          },
+          "rows": [
+            {
+              "k": "แรงดันในเส้นเลือดฝอยสูง",
+              "v": "CHF · ตับแข็ง · Budd-Chiari (หลอดเลือดดำตับตัน)",
+              "q": [
+                "GI-51-MCQ-048"
+              ]
+            },
+            {
+              "k": "แรงดึงน้ำ (oncotic) ต่ำ",
+              "v": "albumin ต่ำ: nephrotic syndrome · ตับแข็ง · ขาดอาหาร · เสียโปรตีนทางลำไส้",
+              "q": [
+                "GI-51-MCQ-049"
+              ]
+            },
+            {
+              "k": "ผนังเส้นเลือดรั่ว",
+              "v": "ติดเชื้อ · อักเสบ · มะเร็ง → exudate"
+            },
+            {
+              "k": "ท่อน้ำเหลืองอุด",
+              "v": "มะเร็ง lymphoma · ติดเชื้อ · thoracic duct บาดเจ็บ"
+            }
+          ]
+        },
+        {
+          "h": "SAAG + protein ในน้ำ",
+          "lec": {
+            "lecture": "L12",
+            "pages": [
+              27,
+              28
+            ],
+            "complete": true,
+            "note": "สูตร + ตาราง 4 ช่อง ครบ"
+          },
+          "cols": [
+            "",
+            "Protein < 2.5",
+            "Protein ≥ 2.5"
+          ],
+          "rows": [
+            {
+              "c": [
+                "SAAG ≥ 1.1 (portal hypertension)",
+                "ตับแข็ง · Budd-Chiari ระยะท้าย · มะเร็งกระจายตับ",
+                "หัวใจ (CHF, constrictive pericarditis) · Budd-Chiari ระยะแรก"
+              ],
+              "q": [
+                "GI-51-MCQ-050",
+                "GI-51-MCQ-048"
+              ]
+            },
+            {
+              "c": [
+                "SAAG < 1.1",
+                "albumin ต่ำ: nephrotic · ขาดอาหาร · เสียโปรตีนทางลำไส้",
+                "เยื่อบุช่องท้องเป็นโรค: TB · ตับอ่อนอักเสบ · มะเร็ง"
+              ],
+              "q": [
+                "GI-51-MCQ-049"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "คำนวณ",
+          "rows": [
+            {
+              "k": "SAAG",
+              "v": "= serum albumin − ascites albumin (ตรวจวันเดียวกัน) · เช่น 2.5 − 1.2 = 1.3 → portal hypertension",
+              "q": [
+                "GI-51-MCQ-050"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ค่าอื่นในน้ำ",
+          "lec": {
+            "lecture": "L12",
+            "pages": [
+              29
+            ],
+            "complete": true,
+            "note": "glucose, LDH ratio, amylase ครบ"
+          },
+          "rows": [
+            {
+              "k": "LDH (น้ำ ÷ เลือด)",
+              "v": "~0.4 ตับแข็งธรรมดา · ~1 SBP/ติดเชื้อ · > 1 มะเร็ง",
+              "q": [
+                "GI-51-MCQ-047"
+              ]
+            },
+            {
+              "k": "Glucose ต่ำ",
+              "v": "TB · มะเร็ง · SBP"
+            },
+            {
+              "k": "Amylase สูง (ratio ≥ 6)",
+              "v": "pancreatic ascites"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hemorrhoid-fobt",
+      "title": "ริดสีดวง · เลือดแฝงในอุจจาระ",
+      "sections": [
+        {
+          "h": "Hemorrhoid",
+          "lec": {
+            "lecture": "L11",
+            "pages": [
+              65,
+              66
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "Internal",
+              "v": "เหนือ dentate line · เยื่อบุ columnar · มักไม่เจ็บ เลือดสดติดกระดาษ",
+              "q": [
+                "GI-51-MCQ-045"
+              ]
+            },
+            {
+              "k": "External",
+              "v": "ใต้ dentate line · เยื่อบุ squamous · เจ็บ (โดยเฉพาะเมื่อมีลิ่มเลือด)",
+              "q": [
+                "GI-51-MCQ-045"
+              ]
+            },
+            {
+              "k": "ปัจจัย",
+              "v": "เบ่งถ่าย · ตั้งครรภ์ (เลือดดำคั่ง) · portal hypertension จากตับแข็ง",
+              "q": [
+                "GI-51-MCQ-045"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "gFOBT",
+          "lec": {
+            "lecture": "L24A",
+            "pages": [
+              30
+            ],
+            "complete": true,
+            "note": "หลักการ + ผลบวก/ลบปลอม ครบ"
+          },
+          "rows": [
+            {
+              "k": "หลักการ",
+              "v": "heme ทำงานคล้าย peroxidase → สารสีเปลี่ยนเป็นสีฟ้า"
+            },
+            {
+              "k": "บวกปลอม: อาหาร",
+              "v": "เนื้อแดง · ผักผลไม้ที่มี peroxidase (turnip, broccoli, cauliflower, horseradish, เห็ด, ส้ม, กล้วย)",
+              "q": [
+                "GI-51-MCQ-074"
+              ]
+            },
+            {
+              "k": "บวกโดยไม่มีมะเร็ง",
+              "v": "เลือดจากที่อื่น เช่น ริดสีดวง (ไม่มีใน lecture หน้านี้)",
+              "q": [
+                "GI-51-MCQ-073"
+              ]
+            },
+            {
+              "k": "ลบปลอม",
+              "v": "vitamin C > 250 mg/วัน · งด 3 วันก่อนตรวจ"
+            },
+            {
+              "k": "FIT",
+              "v": "ตรวจ hemoglobin ของคนโดยตรง ไม่ต้องงดอาหาร (ไม่มีใน lecture หน้านี้)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helminths",
+      "title": "พยาธิตัวกลม (nematode)",
+      "sections": [
+        {
+          "h": "พยาธิที่ออกสอบ",
+          "lec": {
+            "lecture": "L17",
+            "pages": [
+              25,
+              26,
+              27,
+              28,
+              30,
+              37,
+              38,
+              42,
+              43
+            ],
+            "complete": true,
+            "note": "วงจร อาการ วินิจฉัย ครบทุกตัว"
+          },
+          "cols": [
+            "พยาธิ",
+            "ติดจาก",
+            "จุดเด่น",
+            "วินิจฉัย"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Enterobius vermicularis (เข็มหมุด)",
+                "กลืนไข่",
+                "คันก้นกลางคืน · ติดซ้ำเองได้ (retroinfection) · ช่องคลอดอักเสบ",
+                "scotch tape technique"
+              ],
+              "q": [
+                "GI-51-MCQ-051"
+              ]
+            },
+            {
+              "c": [
+                "Strongyloides stercoralis",
+                "ตัวอ่อน filariform ไชผิว",
+                "autoinfection → hyperinfection ในคนภูมิต่ำ (เช่น ได้ steroid)",
+                "rhabditiform larva ในอุจจาระ · เพาะได้ filariform"
+              ],
+              "q": [
+                "GI-51-MCQ-053"
+              ]
+            },
+            {
+              "c": [
+                "Trichinella spiralis",
+                "หมูดิบ",
+                "ท้องเสีย 12 ชม.–2 วัน → 1 สัปดาห์ตัวอ่อนเข้ากล้ามเนื้อ: ปวดกล้าม หนังตาบวม eosinophil สูง → encyst ใน striated muscle",
+                "muscle biopsy · serology"
+              ],
+              "q": [
+                "GI-51-MCQ-054"
+              ]
+            },
+            {
+              "c": [
+                "Capillaria philippinensis",
+                "ปลาน้ำจืดดิบ",
+                "ท้องเสียรุนแรง น้ำหนักลด (autoinfection)",
+                "ไข่รูปโคมญี่ปุ่น เปลือกหนาเป็นรู มี plug แบน"
+              ],
+              "q": [
+                "GI-51-MCQ-056"
+              ]
+            },
+            {
+              "c": [
+                "Toxocara canis / cati (visceral larva migrans)",
+                "ไข่จากหมา/แมว · เด็ก < 4 ปี",
+                "ไข้ ไอ หอบ คัน eosinophil สูงมาก",
+                "อาการ + eosinophil (lecture L20 หน้า 10)"
+              ],
+              "q": [
+                "GI-51-MCQ-086"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ยากลุ่ม benzimidazole",
+          "lec": {
+            "lecture": "L20",
+            "pages": [
+              10
+            ],
+            "complete": true,
+            "note": "ยาแต่ละตัวใช้กับพยาธิอะไร ครบ"
+          },
+          "rows": [
+            {
+              "k": "Mebendazole",
+              "v": "Enterobius · Ascaris · Trichuris · hookworm",
+              "q": [
+                "GI-51-MCQ-051"
+              ]
+            },
+            {
+              "k": "Albendazole",
+              "v": "ตัวข้างบน + neurocysticercosis · Strongyloides · visceral larva migrans",
+              "q": [
+                "GI-51-MCQ-053",
+                "GI-51-MCQ-086"
+              ]
+            },
+            {
+              "k": "Thiabendazole",
+              "v": "visceral larva migrans · Strongyloides · cutaneous larva migrans",
+              "q": [
+                "GI-51-MCQ-086"
+              ]
+            },
+            {
+              "k": "Triclabendazole",
+              "v": "Fasciola hepatica"
+            },
+            {
+              "k": "อื่น ๆ",
+              "v": "Strongyloides ใช้ ivermectin ได้ · Trichinella ให้ albendazole/mebendazole + steroid",
+              "q": [
+                "GI-51-MCQ-053",
+                "GI-51-MCQ-054"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intestinal-protozoa",
+      "title": "โปรโตซัวในลำไส้",
+      "sections": [
+        {
+          "h": "Cryptosporidium parvum",
+          "lec": {
+            "lecture": "L18B",
+            "pages": [
+              50,
+              53
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ใครเป็น",
+              "v": "opportunistic · คนภูมิต่ำ ท้องเสียเป็นน้ำเรื้อรัง ดูดซึมผิดปกติรุนแรง",
+              "q": [
+                "GI-51-MCQ-057"
+              ]
+            },
+            {
+              "k": "วินิจฉัย",
+              "v": "oocyst กลมเล็ก 2–4 µm ติดสี modified acid-fast · แม่นสุด: immunofluorescence",
+              "q": [
+                "GI-51-MCQ-057"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Entamoeba histolytica: รักษา 2 ขั้น",
+          "lec": {
+            "lecture": "L18B",
+            "pages": [
+              21
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ขั้น 1: ในเนื้อเยื่อ",
+              "v": "metronidazole (nitroimidazole) ฆ่า trophozoite · ลำไส้อักเสบรุกล้ำ + ฝีตับ",
+              "q": [
+                "GI-51-MCQ-089"
+              ]
+            },
+            {
+              "k": "ขั้น 2: ในโพรงลำไส้",
+              "v": "ต้องตามด้วย luminal agent: paromomycin (สำรอง: diiodohydroxyquin, diloxanide) กำจัด cyst กันกลับเป็นซ้ำ",
+              "q": [
+                "GI-51-MCQ-089"
+              ]
+            },
+            {
+              "k": "ทำไมต้อง 2 ขั้น",
+              "v": "ให้ metronidazole อย่างเดียว ยังเหลือเชื้อในลำไส้ 40–60%",
+              "q": [
+                "GI-51-MCQ-089"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gi-viruses",
+      "title": "ไวรัสทางเดินอาหาร",
+      "sections": [
+        {
+          "h": "Polio",
+          "lec": {
+            "lecture": "L15R",
+            "pages": [
+              12,
+              14
+            ],
+            "complete": true,
+            "note": "PPMA + วัคซีน 2 แบบ ครบ"
+          },
+          "rows": [
+            {
+              "k": "Post-polio (PPMA)",
+              "v": "ไม่ใช่เชื้อค้าง · motor neuron ที่เหลือเสื่อมตามอายุ (เคยแตกแขนงชดเชยไว้) · มักเกิดหลังอายุ 60",
+              "q": [
+                "GI-51-MCQ-060"
+              ]
+            },
+            {
+              "k": "วัคซีน IPV (Salk)",
+              "v": "เชื้อตาย ฉีด · ไม่กลายพันธุ์",
+              "q": [
+                "GI-51-MCQ-062"
+              ]
+            },
+            {
+              "k": "วัคซีน OPV (Sabin)",
+              "v": "เชื้อเป็นอ่อนฤทธิ์ หยอด · ดีกว่าด้านคุมการระบาด · ข้อเสีย: กลายพันธุ์กลับ (back mutation) เป็นเชื้อก่อโรค → พื้นที่แทบไม่มี polio แล้วควรใช้ IPV",
+              "q": [
+                "GI-51-MCQ-062"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "HFMD",
+          "lec": {
+            "lecture": "L15R",
+            "pages": [
+              23,
+              24
+            ],
+            "complete": true,
+            "note": "เชื้อ อาการ และเหตุที่ EV71 รุนแรง ครบ"
+          },
+          "rows": [
+            {
+              "k": "เชื้อ",
+              "v": "Coxsackievirus A16 (พบบ่อย) หรือ EV71",
+              "q": [
+                "GI-51-MCQ-061"
+              ]
+            },
+            {
+              "k": "อาการ",
+              "v": "แผลในปาก (กระพุ้งแก้ม) นำ → ผื่น/ตุ่มน้ำที่มือ เท้า",
+              "q": [
+                "GI-51-MCQ-061"
+              ]
+            },
+            {
+              "k": "EV71 รุนแรงกว่า",
+              "v": "ก่อโรคระบบประสาท (5′UTR มี IRES ทำให้แปลรหัสในเซลล์ประสาทได้ดี)"
+            }
+          ]
+        },
+        {
+          "h": "Hepatitis E",
+          "lec": {
+            "lecture": "L15R",
+            "pages": [
+              59,
+              60
+            ],
+            "complete": true,
+            "note": "genotype + คนท้อง + วินิจฉัย ครบ"
+          },
+          "rows": [
+            {
+              "k": "Genotype 1–2",
+              "v": "ติดคนสู่คน · น้ำดื่ม/อาหารปนอุจจาระ",
+              "q": [
+                "GI-51-MCQ-063"
+              ]
+            },
+            {
+              "k": "Genotype 3–4",
+              "v": "zoonotic: หมู หมูป่า กวาง (ไทยพบ genotype 3 เป็นหลัก) · 3 ทำ chronic hepatitis E ในคนภูมิต่ำ",
+              "q": [
+                "GI-51-MCQ-063"
+              ]
+            },
+            {
+              "k": "คนท้อง",
+              "v": "รุนแรงมาก · ทารกตายในครรภ์ แม่ตาย ~20%",
+              "q": [
+                "GI-51-MCQ-063"
+              ]
+            },
+            {
+              "k": "วินิจฉัย",
+              "v": "anti-HEV IgM (อยู่ ~3 เดือน) · ยืนยัน HEV RNA",
+              "q": [
+                "GI-51-MCQ-063"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enteric-bacteria",
+      "title": "แบคทีเรียลำไส้ · แยกเชื้อจากอุจจาระ",
+      "sections": [
+        {
+          "h": "E. coli ที่ติดผิวลำไส้",
+          "lec": {
+            "lecture": "L16",
+            "pages": [
+              17,
+              20
+            ],
+            "complete": true,
+            "note": "EPEC: intimin, A/E lesion, pedestal ครบ"
+          },
+          "rows": [
+            {
+              "k": "EPEC",
+              "v": "intimin → attaching & effacing (A/E) lesion + pedestal (ฐานยกใต้เชื้อ) · ทารกท้องเสีย",
+              "q": [
+                "GI-51-MCQ-065"
+              ]
+            },
+            {
+              "k": "กับดัก",
+              "v": "EHEC ก็มี A/E lesion ได้ แต่ถ่ายเป็นเลือด + HUS (ไม่มีใน lecture หน้านี้)",
+              "q": [
+                "GI-51-MCQ-065"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Campylobacter jejuni",
+          "lec": {
+            "lecture": "L16",
+            "pages": [
+              49,
+              52
+            ],
+            "complete": true,
+            "note": "รูปร่าง แหล่ง อุณหภูมิ ภาวะแทรกซ้อน ครบ"
+          },
+          "rows": [
+            {
+              "k": "ลักษณะ",
+              "v": "Gram-negative แท่งโค้ง (รูปปีกนกนางนวล) · เคลื่อนที่ได้ · ชอบออกซิเจนน้อย (microaerophilic) · โตดีที่ 42°C",
+              "q": [
+                "GI-51-MCQ-070"
+              ]
+            },
+            {
+              "k": "แหล่ง",
+              "v": "ไก่ เป็ด วัว (ไก่ดิบ)",
+              "q": [
+                "GI-51-MCQ-070"
+              ]
+            },
+            {
+              "k": "ภาวะแทรกซ้อน",
+              "v": "Guillain-Barré syndrome (antibody ข้ามไปจับเส้นประสาท) · reactive arthritis (Reiter)",
+              "q": [
+                "GI-51-MCQ-070"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "แยก Shigella vs Salmonella",
+          "lec": {
+            "lecture": "L24B",
+            "pages": [
+              25,
+              27
+            ],
+            "complete": false,
+            "note": "ขั้นตอนเพาะเชื้อ + slide agglutination มี · ตารางแยกด้วย H₂S ไม่เห็นชัด → เก็บไว้ในการ์ด"
+          },
+          "cols": [
+            "เชื้อ",
+            "Lactose",
+            "H₂S (TSI / SS agar)",
+            "อื่น ๆ"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Shigella",
+                "ไม่หมัก",
+                "ลบ",
+                "ไม่เคลื่อนที่ · ถ่ายเป็นมูกเลือด + เบ่งแต่ไม่ออก (tenesmus) · ยืนยันด้วย serotyping (slide agglutination) · กลุ่ม A dysenteriae, B flexneri, C boydii, D sonnei"
+              ],
+              "q": [
+                "GI-51-MCQ-071"
+              ]
+            },
+            {
+              "c": [
+                "Salmonella",
+                "ไม่หมัก",
+                "บวก (โคโลนีดำ)",
+                "เคลื่อนที่ได้ · ไข่ ไก่"
+              ],
+              "q": [
+                "GI-51-MCQ-072"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food-toxins",
+      "title": "สารพิษในอาหาร · กลไก",
+      "sections": [
+        {
+          "h": "สารพิษต่อเส้นประสาท",
+          "lec": {
+            "lecture": "L14",
+            "pages": [
+              19,
+              21,
+              26,
+              27
+            ],
+            "complete": true,
+            "note": "แหล่ง กลไก อาการ รักษา ครบ"
+          },
+          "cols": [
+            "สาร",
+            "แหล่ง",
+            "กลไก",
+            "อาการเด่น",
+            "รักษา"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Tetrodotoxin",
+                "ปลาปักเป้า (รังไข่ ตับ ผิว) · หมึกสายวงฟ้า",
+                "ปิด voltage-gated Na⁺ channel",
+                "ชารอบปาก → อัมพาต → หายใจล้มเหลว",
+                "ประคับประคอง (ต้มไม่สลาย)"
+              ],
+              "q": [
+                "GI-51-MCQ-093"
+              ]
+            },
+            {
+              "c": [
+                "Saxitoxin (PSP)",
+                "หอยที่กิน dinoflagellate",
+                "ปิด voltage-gated Na⁺ channel (เหมือน tetrodotoxin)",
+                "ชาจากปากลามหน้า คอ แขนขา ใน 30–60 นาที",
+                "ประคับประคอง"
+              ]
+            },
+            {
+              "c": [
+                "Botulinum toxin",
+                "Clostridium botulinum ในอาหารกระป๋อง/ปิดสนิท (หน่อไม้ปี๊บ)",
+                "ยับยั้งการหลั่ง ACh ที่ NMJ",
+                "ปากแห้ง ตามัว ท้องผูก + อัมพาตอ่อนปวกเปียกไล่จากบนลงล่าง",
+                "antitoxin + เครื่องช่วยหายใจ"
+              ],
+              "q": [
+                "GI-51-MCQ-099"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gi-symptom-drugs",
+      "title": "ยาตามอาการ · คลื่นไส้ ท้องเสีย IBS",
+      "sections": [
+        {
+          "h": "เมารถ / คลื่นไส้",
+          "lec": {
+            "lecture": "L13",
+            "pages": [
+              24,
+              38
+            ],
+            "complete": true,
+            "note": "กลไก + เลือกยาตามสาเหตุ ครบ"
+          },
+          "rows": [
+            {
+              "k": "Antihistamine H₁",
+              "v": "dimenhydrinate · diphenhydramine · cyclizine · meclizine (ง่วงน้อย) → ปิด H₁ + M₁ · ใช้เมารถ เวียนหัว",
+              "q": [
+                "GI-51-MCQ-078"
+              ]
+            },
+            {
+              "k": "Scopolamine",
+              "v": "antimuscarinic · เมารถ",
+              "q": [
+                "GI-51-MCQ-078"
+              ]
+            },
+            {
+              "k": "แพ้ท้อง",
+              "v": "เบา: vitamin B6 + doxylamine, ขิง · หนัก: promethazine, metoclopramide, ondansetron"
+            }
+          ]
+        },
+        {
+          "h": "ยาหยุดถ่าย",
+          "lec": {
+            "lecture": "L23",
+            "pages": [
+              9
+            ],
+            "complete": true,
+            "note": "กลไก ขนาดยา ผลข้างเคียง ครบ"
+          },
+          "rows": [
+            {
+              "k": "Loperamide",
+              "v": "จับ μ-opioid receptor ในลำไส้ · ไม่ผ่าน BBB (ไม่แก้ปวด ไม่ติด) → ลำไส้เคลื่อนช้า ดูดน้ำมากขึ้น",
+              "q": [
+                "GI-51-MCQ-085"
+              ]
+            },
+            {
+              "k": "ผลข้างเคียง",
+              "v": "ท้องผูก ท้องอืด · toxic megacolon · paralytic ileus"
+            }
+          ]
+        },
+        {
+          "h": "IBS",
+          "lec": {
+            "lecture": "L23",
+            "pages": [
+              17
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "IBS ท้องเสียเด่น",
+              "v": "loperamide · ยาลดเกร็ง (antispasmodic)",
+              "q": [
+                "GI-51-MCQ-085"
+              ]
+            },
+            {
+              "k": "IBS ท้องผูกเด่น",
+              "v": "ใยอาหาร · ยาระบายดึงน้ำ (PEG, milk of magnesia)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nutrition",
+      "title": "โภชนาการ · BMI ขาดอาหาร ความเครียดของร่างกาย",
+      "sections": [
+        {
+          "h": "BMI (เกณฑ์คนเอเชีย)",
+          "lec": {
+            "lecture": "L22",
+            "pages": [
+              10
+            ],
+            "complete": true,
+            "note": "ตารางเกณฑ์ + ตัวอย่าง 70 กก. 170 ซม. ครบ"
+          },
+          "rows": [
+            {
+              "k": "สูตร",
+              "v": "น้ำหนัก (kg) ÷ ส่วนสูง² (m²) · เช่น 70 ÷ 1.7² = 24.2",
+              "q": [
+                "GI-51-MCQ-094"
+              ]
+            },
+            {
+              "k": "เกณฑ์",
+              "v": "< 18.5 ผอม · 18.5–22.9 ปกติ · 23–24.9 น้ำหนักเกิน · 25–29.9 อ้วนระดับ 1 · ≥ 30 อ้วนระดับ 2 (ต่ำกว่าเกณฑ์ WHO)",
+              "q": [
+                "GI-51-MCQ-094"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "ขาดโปรตีน-พลังงาน",
+          "lec": {
+            "lecture": "L22",
+            "pages": [
+              15,
+              17,
+              18
+            ],
+            "complete": true,
+            "note": "marasmus vs kwashiorkor + refeeding ครบ"
+          },
+          "cols": [
+            "ภาวะ",
+            "ขาดอะไร",
+            "ลักษณะ"
+          ],
+          "rows": [
+            {
+              "c": [
+                "Marasmus",
+                "พลังงานรวม",
+                "ผอมแห้ง ไขมันใต้ผิวหาย ผิวหย่อน · ไม่บวม"
+              ]
+            },
+            {
+              "c": [
+                "Kwashiorkor",
+                "โปรตีน (แต่ได้คาร์บพอ เช่น นมข้นหวาน)",
+                "บวม · ตับโตไขมันพอก (TG สะสม) · ผมบาง หลุดง่าย flag sign · ผิวลอกเป็นแผ่น (flaky paint)"
+              ],
+              "q": [
+                "GI-51-MCQ-095"
+              ]
+            },
+            {
+              "c": [
+                "Marasmic kwashiorkor",
+                "ทั้งสอง",
+                "ผอม + บวม"
+              ]
+            }
+          ]
+        },
+        {
+          "h": "Refeeding syndrome",
+          "lec": {
+            "lecture": "L22",
+            "pages": [
+              18
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "ระวัง",
+              "v": "ขาดอาหารนานแล้วให้อาหารเร็ว → K, P, Mg ในเลือดตก · ตรวจทุกวัน"
+            }
+          ]
+        },
+        {
+          "h": "เครียด (บาดเจ็บ ผ่าตัด sepsis) vs อดอาหาร",
+          "lec": {
+            "lecture": "L22",
+            "pages": [
+              19,
+              20
+            ],
+            "complete": true,
+            "note": "ตารางเทียบ stress กับ starvation ครบ"
+          },
+          "rows": [
+            {
+              "k": "Stress",
+              "v": "metabolic rate ↑ · น้ำหนักลดเร็ว · พลังงานจากไขมัน 80% ที่เหลือสลายโปรตีน → เสีย nitrogen มาก (negative nitrogen balance) · catecholamine, glucagon, GH, cortisol สูง · insulin สูงแต่ดื้อ (insulin sensitivity ↓) → น้ำตาลสูง",
+              "q": [
+                "GI-51-MCQ-097"
+              ]
+            },
+            {
+              "k": "Starvation",
+              "v": "metabolic rate ↓ · น้ำหนักลดช้า · พลังงานเกือบทั้งหมดจากไขมัน · insulin ต่ำ"
+            }
+          ]
+        },
+        {
+          "h": "สมดุลพลังงาน",
+          "lec": {
+            "lecture": "L22",
+            "pages": [
+              22
+            ],
+            "complete": true,
+            "note": "ครบ"
+          },
+          "rows": [
+            {
+              "k": "พลังงานที่ใช้",
+              "v": "พลังงานพื้นฐาน (มากสุด) + การย่อยอาหาร (thermic effect) + กิจกรรม",
+              "q": [
+                "GI-51-MCQ-098"
+              ]
+            },
+            {
+              "k": "ส่วนที่ปรับเพิ่มได้มากสุด",
+              "v": "กิจกรรม (physical activity) → ลดน้ำหนักเด็กอ้วน: เพิ่มกิจกรรม ลดเวลานั่ง ลดหวาน มัน แป้งขัดขาว",
+              "q": [
+                "GI-51-MCQ-098"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": {
+    "GI-43-MCQ-101": "referred-pain",
+    "GI-43-MCQ-104": "abdominal-regions",
+    "GI-43-MCQ-301": "referred-pain",
+    "GI-46-MCQ-002": "abdominal-regions",
+    "GI-47-MCQ-008": "abdominal-regions",
+    "GI-50-MCQ-002": "referred-pain",
+    "GI-50-MCQ-005": "abdominal-regions",
+    "GI-51-MCQ-001": "referred-pain",
+    "GI-51-MCQ-002": "portal-hypertension",
+    "GI-51-MCQ-003": "abdominal-wall",
+    "GI-51-MCQ-004": "abdominal-wall",
+    "GI-51-MCQ-006": "abdominal-regions",
+    "GI-51-MCQ-007": "esophagus",
+    "GI-51-MCQ-008": "esophagus",
+    "GI-51-MCQ-009": "abdominal-regions",
+    "GI-51-MCQ-010": "abdominal-wall",
+    "GI-51-MCQ-013": "gi-motility",
+    "GI-51-MCQ-015": "gastric-acid",
+    "GI-51-MCQ-018": "esophagus",
+    "GI-51-MCQ-020": "gastric-acid",
+    "GI-51-MCQ-022": "jaundice-lft",
+    "GI-51-MCQ-024": "small-bowel-pancreas",
+    "GI-51-MCQ-026": "small-bowel-pancreas",
+    "GI-51-MCQ-030": "gi-motility",
+    "GI-51-MCQ-031": "gi-motility",
+    "GI-51-MCQ-033": "portal-hypertension",
+    "GI-51-MCQ-034": "esophagus",
+    "GI-51-MCQ-035": "esophagus",
+    "GI-51-MCQ-037": "gastric-acid",
+    "GI-51-MCQ-038": "jaundice-lft",
+    "GI-51-MCQ-040": "jaundice-lft",
+    "GI-51-MCQ-045": "hemorrhoid-fobt",
+    "GI-51-MCQ-047": "ascites",
+    "GI-51-MCQ-048": "ascites",
+    "GI-51-MCQ-049": "ascites",
+    "GI-51-MCQ-050": "ascites",
+    "GI-51-MCQ-051": "helminths",
+    "GI-51-MCQ-053": "helminths",
+    "GI-51-MCQ-054": "helminths",
+    "GI-51-MCQ-056": "helminths",
+    "GI-51-MCQ-057": "intestinal-protozoa",
+    "GI-51-MCQ-060": "gi-viruses",
+    "GI-51-MCQ-061": "gi-viruses",
+    "GI-51-MCQ-062": "gi-viruses",
+    "GI-51-MCQ-063": "gi-viruses",
+    "GI-51-MCQ-065": "enteric-bacteria",
+    "GI-51-MCQ-070": "enteric-bacteria",
+    "GI-51-MCQ-071": "enteric-bacteria",
+    "GI-51-MCQ-072": "enteric-bacteria",
+    "GI-51-MCQ-073": "hemorrhoid-fobt",
+    "GI-51-MCQ-074": "hemorrhoid-fobt",
+    "GI-51-MCQ-078": "gi-symptom-drugs",
+    "GI-51-MCQ-080": "esophagus",
+    "GI-51-MCQ-083": "portal-hypertension",
+    "GI-51-MCQ-085": "gi-symptom-drugs",
+    "GI-51-MCQ-086": "helminths",
+    "GI-51-MCQ-089": "intestinal-protozoa",
+    "GI-51-MCQ-093": "food-toxins",
+    "GI-51-MCQ-094": "nutrition",
+    "GI-51-MCQ-095": "nutrition",
+    "GI-51-MCQ-097": "nutrition",
+    "GI-51-MCQ-098": "nutrition",
+    "GI-51-MCQ-099": "food-toxins",
+    "GI-52-MCQ-001": "abdominal-regions",
+    "GI-52-MCQ-004": "abdominal-regions",
+    "GI-52-MCQ-006": "abdominal-regions"
+  }
+}

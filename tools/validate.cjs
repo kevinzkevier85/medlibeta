@@ -25,8 +25,10 @@ for (const base of ["data/blocks", "samples/blocks"]) {
         console.log(`✗ ${base}/${id}: ไม่พบไฟล์ ${l.file}`); problems++;
       }
     }
+    const qids = new Set();
     for (const sid of b.exam_sets || []) {
       const set = read(`${base}/${id}/exams/${sid}.json`);
+      set.questions.forEach((q) => qids.add(q.id));
       const se = V.validateExamSet(set, b);
       se.forEach((m) => console.log(`✗ ${base}/${id}/exams/${sid}.json: ${m}`));
       problems += se.length;
@@ -43,6 +45,15 @@ for (const base of ["data/blocks", "samples/blocks"]) {
       }
       const ut = V.untagged(set, b);
       if (ut.length) { noTopic += ut.length; console.log(`⚠ ${base}/${id}/exams/${sid}.json: ยังไม่มีหัวข้อ ${ut.length} ข้อ (${ut.slice(0, 3).join(", ")}${ut.length > 3 ? " …" : ""}) — เพิ่มใน ${base}/${id}/topics.json แล้วรัน node tools/apply_topics.cjs ${id}`); }
+    }
+    if (b.concepts) {
+      const f = `${base}/${id}/${b.concepts}`;
+      if (!fs.existsSync(path.join(ROOT, f))) { console.log(`✗ ${f}: ไม่พบไฟล์`); problems++; }
+      else {
+        const ce = V.validateConcepts(read(f), b, qids);
+        ce.forEach((m) => console.log(`✗ ${f}: ${m}`));
+        problems += ce.length;
+      }
     }
   }
 }

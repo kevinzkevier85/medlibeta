@@ -168,8 +168,18 @@
       Object.assign(b, { _base: `${base}/${id}`, _sample: !!sample, exams: [], sets: [], papers: b.papers || [] });
       APP.blocks.push(b);
       pending.push(loadSets(b, id));
+      if (b.concepts) pending.push(loadConcepts(b));
     }
     return pending;
+  }
+  // shared knowledge cards (concepts.json): checked with the same rule file, a bad file is skipped (questions fall back to key_concept)
+  async function loadConcepts(b) {
+    try {
+      const c = await getJSON(`${b._base}/${b.concepts}`);
+      const ce = V.validateConcepts(c, b);
+      if (ce.length) { APP.problems.push(`${b.id}/${b.concepts}: ${ce.slice(0, 3).join(" · ")}`); return; }
+      b._concepts = c;
+    } catch (e) { APP.problems.push(e.message); }
   }
   async function loadSets(b, id) {
     const sets = await Promise.all(b.exam_sets.map((sid) => getJSON(`${b._base}/exams/${sid}.json`).catch((e) => { APP.problems.push(e.message); return null; })));

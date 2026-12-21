@@ -25,6 +25,7 @@ samples/blocks/...              same layout, DEMO data only — never put real d
 | `exam_sets[]` | ✓ | file names in `exams/` without `.json` |
 | `papers[]` | | original exam / answer-key PDFs (NOT lectures), see below |
 | `topics[]` | | approved topic list `{ "id": "thyroid", "name": "Thyroid" }` (id: a-z 0-9 -, 2–30 chars, unique). Written by `tools/apply_topics.cjs` from `topics.json` |
+| `concepts` | | file name of the block's knowledge cards, e.g. `concepts.json` (see below) |
 
 Lecture: `id` (unique in the block, e.g. `L02`), `title`, `pages` (page count), `lecturer?`,
 and where the PDF is: `drive_file_id` (Google Drive file, shared "anyone with the link") or `file`
@@ -35,6 +36,17 @@ Optional `spec` = how many questions this lecture gets in the current table of s
 `topics.json` (next to block.json) is the hand-edited source that `tools/apply_topics.cjs` writes into the generated exam files:
 `topics`, `questions` (question id → topic id) and `lectures` (question id → list of `"L06"` or `{ "lecture": "L06", "pages": [14, 17] }`).
 `"lecture_pages_from_map": true` = every lecture page in this block comes from here, so removing one here removes it from the exams.
+
+`concepts.json` (next to block.json, named by `block.json › concepts`) = shared knowledge cards ("ความรู้รวม").
+Questions of one topic point at one card, so the card grows each time another question of that topic is written.
+The answer box shows the card instead of `key_concept` (a question with no card keeps its `key_concept`). Checked by `validateConcepts` in `lib/validate.js`.
+- `abbr`: `{ "SMA": "Superior mesenteric artery", … }` — written out the first time it appears, listed at the end of the card. One-letter keys (`T`, `L`, `C`, `S`) mark spinal levels such as `T10`.
+- `cards[]`: `{ id, title, sections[] }` · id: a-z 0-9 -, 2–40 chars.
+- section: `{ h, lec?, layout?, trap?, rows }` or a table `{ h, lec?, cols: [...], rows: [{ c: [...], q? }] }` (each `c` has as many cells as `cols`).
+  - row: `{ k, v, q?, base? }` — `q` = ids of the questions this row answers (the row is marked "ข้อนี้" for them; 2 or more ids show "ออก n ข้อ" = high yield). `base: true` = "หลักคิด" line with no question.
+  - `layout: "grid"` = rows drawn as a 3-column grid (e.g. the 9 abdominal regions) · `trap: true` = red "กับดัก" rows.
+  - `lec`: `{ lecture, pages, complete, note }` — **`complete: true` only after the pages were read and really hold this section's content**; then the card keeps only the exam points. `false` = the lecture lacks part of it, so the card keeps what is missing; `note` says which.
+- `questions`: `{ "GI-51-MCQ-001": "referred-pain", … }` (question id → card id).
 
 Paper (original exam or answer-key PDF — shown in the ข้อสอบ tab next to its set, never in the Lecture tab):
 `id` (unique across lectures and papers, e.g. `MCQ52`, `MCQ52-KEY`), `title`, `pages`, `cohort`, `type` (`MCQ` / `KF` / `OSPE`),
