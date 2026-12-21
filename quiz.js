@@ -203,7 +203,9 @@ window.MedLibQuizUI = function (ML) {
     if (q.type === "MCQ") {
       const chosen = r.ans[q.id], key = C.keyOf(q, kov()), oks = C.okKeys(q, kov()), right = oks.includes(chosen);
       const order = (r.choiceOrder && r.choiceOrder[q.id]) || Object.keys(q.options);
-      let h = `<div class="stem">${txt(q.stem)}</div>${figureHTML(b, q)}<ul class="opts">`;
+      // key words turn red only once the key is shown (never a hint before answering)
+      const stemH = C.stemMarks(q.stem, reveal ? q.key_phrases : null).map((p) => (p.k ? `<b class="kw">${txt(p.t)}</b>` : txt(p.t))).join("");
+      let h = `<div class="stem">${stemH}</div>${figureHTML(b, q)}<ul class="opts">`;
       order.forEach((k, i) => {
         let cls = "";
         if (reveal) { if (oks.includes(k)) cls = "correct"; else if (k === chosen) cls = "wrong"; }

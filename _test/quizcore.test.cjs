@@ -192,4 +192,17 @@ t("retryIds: wrong, partial and not-checked questions, in round order", () => {
   const r = { qids: ["d", "c", "b", "a"], ans: { a: "A", b: "B", d: "A" }, chk: { a: true, b: true }, ov: {} };
   assert.deepStrictEqual(Q.retryIds(r, qmap, {}), ["d", "c", "b"]);
 });
+t("stemMarks: every occurrence of a key phrase is marked", () => {
+  assert.deepStrictEqual(Q.stemMarks("a chemo b chemo", ["chemo"]),
+    [{ t: "a ", k: false }, { t: "chemo", k: true }, { t: " b ", k: false }, { t: "chemo", k: true }]);
+});
+t("stemMarks: overlapping phrases — the longest wins, no nesting", () => {
+  assert.deepStrictEqual(Q.stemMarks("ลดคลื่นไส้ อาเจียน", ["คลื่นไส้", "คลื่นไส้ อาเจียน"]),
+    [{ t: "ลด", k: false }, { t: "คลื่นไส้ อาเจียน", k: true }]);
+});
+t("stemMarks: no phrases or empty phrase → stem unchanged", () => {
+  assert.deepStrictEqual(Q.stemMarks("abc"), [{ t: "abc", k: false }]);
+  assert.deepStrictEqual(Q.stemMarks("abc", ["", null]), [{ t: "abc", k: false }]);
+  assert.deepStrictEqual(Q.stemMarks("", ["x"]), []);
+});
 console.log(`\n${pass} ผ่าน`);

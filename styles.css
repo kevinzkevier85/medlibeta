@@ -340,6 +340,7 @@ button[data-read][aria-pressed="true"]:not(.readchk) { color: var(--ok); border-
 .flagbtn { background: none; border: 1px solid var(--line); border-radius: var(--r-sm); padding: 4px 10px; font-size: .85rem; color: var(--muted); }
 .flagbtn[aria-pressed="true"] { border-color: var(--vein); color: var(--vein); background: var(--vein-soft); }
 .stem { margin: 10px 0 16px; font-size: 1.04rem; line-height: 1.7; }
+.stem .kw { color: var(--bad); font-weight: 700; }   /* key words of the stem, shown once the key is revealed */
 .case { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--vein); border-radius: var(--r-sm); padding: 12px 14px; margin: 10px 0 16px; }
 .case .lbl { font-size: .82rem; color: var(--vein); font-weight: 600; }
 figure { margin: 12px 0 16px; }
