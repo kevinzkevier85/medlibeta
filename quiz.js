@@ -198,6 +198,9 @@ window.MedLibQuizUI = function (ML) {
     return `<details class="qnote" ${n && n.text ? "open" : ""}><summary>โน้ตของฉัน${n && n.text ? " ·" : ""}</summary><textarea data-qnote="${esc(q.id)}" rows="3" placeholder="จดสิ่งที่อยากจำของข้อนี้ (เก็บในเครื่องนี้ ส่งออกได้)">${esc(n ? n.text : "")}</textarea></details>`;
   }
 
+  // the answer that was scored is shown under the box only once the box says something else
+  const firstAnsHidden = (a) => a.after == null || a.after === (a.text || "");
+
   // One question body. r = round (answers), reveal = show key
   function questionHTML(b, q, r, reveal, instant) {
     if (q.type === "MCQ") {
@@ -239,6 +242,10 @@ window.MedLibQuizUI = function (ML) {
           h += `<label class="${cls}"><input type="checkbox" data-item="${esc(it.id)}" value="${esc(o.key)}" ${on ? "checked" : ""} ${reveal ? "disabled" : ""}><span>${txt(o.text)}</span></label>`;
         });
         h += `</div>`;
+      } else if (reveal && q.type === "OSPE") {
+        // OSPE: the box stays open after the key is shown. That text is kept apart (a.after), so scoring still reads a.text.
+        h += `<textarea data-item="${esc(it.id)}" data-after="1" placeholder="พิมพ์ทวนหรือจดเพิ่มได้ (ไม่เปลี่ยนคะแนน)">${esc(a.after != null ? a.after : a.text || "")}</textarea>`
+          + `<div class="hint firstans" ${firstAnsHidden(a) ? "hidden" : ""}>คำตอบตอนตรวจ: ${esc(a.text && a.text.trim() ? a.text : "ไม่ได้ตอบ")}</div>`;
       } else h += `<textarea data-item="${esc(it.id)}" placeholder="พิมพ์คำตอบ" ${reveal ? "readonly" : ""}>${esc(a.text || "")}</textarea>`;
       if (reveal) {
         const sc = C.itemScore(it, a, ov[it.id]), cls = sc >= 0.999 ? "ok" : sc <= 0.001 ? "bad" : "part";
@@ -1023,8 +1030,12 @@ window.MedLibQuizUI = function (ML) {
     const c = ctx();
     if (t.dataset.item && t.tagName === "TEXTAREA" && c.r) {
       const q = curQ(c); const A = c.r.ans[q.id] = c.r.ans[q.id] || {};
-      (A[t.dataset.item] = A[t.dataset.item] || {}).text = t.value;
-      clearTimeout(typing); if (!c.single) typing = setTimeout(save, 400);
+      const a = A[t.dataset.item] = A[t.dataset.item] || {};
+      if (t.dataset.after) {   // typed after the key was shown: never touches the scored answer
+        a.after = t.value;
+        const f = t.parentElement.querySelector(".firstans"); if (f) f.hidden = firstAnsHidden(a);
+      } else a.text = t.value;
+      clearTimeout(typing); if (!c.single || c.sub === "rev") typing = setTimeout(save, 400);
       return true;
     }
     if (t.dataset.qnote) { const v = t.value; if (v.trim()) marks().notes[t.dataset.qnote] = { t: Date.now(), text: v }; else delete marks().notes[t.dataset.qnote]; C.touch(P(), "notes", t.dataset.qnote); clearTimeout(typing); typing = setTimeout(save, 400); return true; }
