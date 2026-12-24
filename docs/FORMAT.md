@@ -63,7 +63,7 @@ One file = one set; the website shows it as a whole set (cohort card → set run
 | `also_accept` | | other option keys that also score, e.g. `["C"]` (a question with more than one right choice; must not repeat `answer`) |
 | `answer_status` | ✓ | `verified` / `draft` / `disputed` |
 | `explanation` | | text |
-| `refs[]` | ✓ | `{ "lecture": "L02", "pages": [14, 15] }` or `{ "paper": "MCQ52", "pages": [6] }` — must exist in the block, pages within its page count |
+| `refs[]` | ✓ | `{ "lecture": "L02", "pages": [14, 15] }` or `{ "paper": "MCQ52", "pages": [6] }` — must exist in the block, pages within its page count. Lecture refs may add `focus` (words found on that page) and `near: true` (related page without the answer: shown as "หน้าใกล้เคียง", not counted in the reading plan) |
 | `tags[]` | ✓ | list of words (may be empty) |
 | `topic` | | a topic `id` from `block.json › topics`. Every exam question should have one once the block has `topics` (`node tools/validate.cjs` warns about missing ones; the set still shows). Questions added in the web form may leave it out |
 | `source` | ✓ | `manual` (web form) / `claude-mcp` (Claude) / `import` (bulk import) |

@@ -124,7 +124,8 @@ def main(argv=None):
         nb[k] = lectures if k == "lectures" else v
     write_like(bfile, nb)
     tj = load(tfile) if os.path.exists(tfile) else {"topics": [], "questions": {}}
-    tj["lectures"] = lec_map
+    # OSPE refs come from ospe_lecture_map.py, not from this MCQ map: keep them
+    tj["lectures"] = lec_map | {k: v for k, v in tj.get("lectures", {}).items() if "-OSPE-" in k}
     tj["lecture_pages_from_map"] = True  # every lecture page of this block comes from the map: a ref dropped here leaves the exams too
     write_like(tfile, tj)
     for w in warn: print("⚠", w)
