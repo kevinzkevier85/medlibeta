@@ -1337,6 +1337,13 @@
   window.addEventListener("pagehide", () => saveProg());
   window.addEventListener("resize", () => { if (DD.open) drawMenu(); });
 
+  /* ---------- zoomed picture: a click anywhere closes it ----------
+     The dark area is only the picture's shadow, so clicks there reach the page under it: stop them here first. */
+  const unzoom = () => { const z = $("img.zoom"); if (z) { z.classList.remove("zoom"); z.style.transform = ""; } return !!z; };
+  const offZoom = (ev) => { const z = $("img.zoom"); return !!z && ev.target !== z; };
+  document.addEventListener("mousedown", (ev) => { if (offZoom(ev)) ev.preventDefault(); }, true);   // no focus / keyboard for a box under it
+  document.addEventListener("click", (ev) => { if (offZoom(ev)) { ev.preventDefault(); ev.stopPropagation(); unzoom(); } }, true);
+
   /* ---------- events ---------- */
   document.addEventListener("click", async (ev) => {
     if (DD.open && !ev.target.closest("#ddmenu, #ddbtn")) closeMenu(false);   // click outside closes the menu
@@ -1522,7 +1529,7 @@
     if (ev.key === "Escape" && document.body.classList.contains("examfold") && !BM.id && !CT.open && !POP.open && !$("img.zoom")) { document.body.classList.remove("examfold"); const f = $(".foldbtn"); if (f) f.focus(); return; }
     if (ev.key === "Escape" && BM.id) { closeBlockModal(); return; }
     if (ev.key === "Escape" && CT.open) { CT.open = false; drawContact(); const f = $(".sidecontact"); if (f && f.offsetParent) f.focus(); return; }
-    if (ev.key === "Escape") { const z = $("img.zoom"); if (z) { z.classList.remove("zoom"); z.style.transform = ""; return; } if (POP.open) { history.back(); return; } }
+    if (ev.key === "Escape") { if (unzoom()) return; if (POP.open) { history.back(); return; } }
     if (POP.open) { if (ev.key === "ArrowRight") popAction("next"); if (ev.key === "ArrowLeft") popAction("prev"); return; }
     if (/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (QZ.onKey(ev)) return;
@@ -1566,6 +1573,7 @@
       if (!ev.touches.length) { TCH.n = 0; document.removeEventListener("touchmove", onZoomMove); }
       return;
     }
+    if ($("img.zoom")) return;   // a swipe on the dark area does not change the question
     if (TCH.n !== 1 || !/^#\/set\/[^/]+\/[^/]+\/run\//.test(location.hash)) return;
     if (!ev.target.closest || !ev.target.closest(".qcard") || ev.target.closest("input, textarea, select")) return;
     if ((window.visualViewport && window.visualViewport.scale > 1.05) || String(window.getSelection && window.getSelection()).trim()) return;   // page zoomed in, or selecting text
