@@ -68,6 +68,7 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--field);c
 .ph span{padding:6px 10px;font-size:15px;line-height:1.4;border-top:1px solid #e0d5ee;width:100%}
 .ph button[aria-expanded=true]{grid-column:1/-1}.ph button[aria-expanded=true] img{height:auto;max-height:80vh}
 .pr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
+.gh{font-size:18px;margin:22px 0 8px;padding:8px 14px;border-radius:9px;background:var(--sel)}.gh.n{background:var(--panel);font-weight:600;margin-top:30px}.gh+.pr{border-top:0}
 .pr>div:first-child{font-weight:600}.pr p{margin:0}
 .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--ok)}.tag.n{color:var(--soft);font-weight:400}
 .pa{font-size:18px}.pa p+p{margin-top:2px}.pa .muted{margin-top:6px}
@@ -233,14 +234,17 @@ const on=(k,f)=>{const e=document.getElementById(k);if(e)e.onclick=f};
 
 /* ---------- past-exam patterns */
 const PG={para:'พยาธิ',path:'ก้อน + พยาธิสภาพ',lab:'แล็บอุจจาระ + เชื้อ',gross:'Gross'};
+// asked rows first, most cohorts then most questions; "nokey" (no answer key) keeps its own order and stays last
+const nIt=t=>new Set(t.rows.flatMap(r=>r.it)).size;
+PAT.topics.forEach(t=>{if(t.id!=='nokey')t.rows.sort((a,b)=>b.c.length-a.c.length||b.it.length-a.it.length)});
 const PT=Object.fromEntries(PAT.topics.map(t=>[t.id,t]));
-const plist=g=>PAT.topics.filter(t=>t.g===g).sort((a,b)=>cohorts(b).length-cohorts(a).length);
+const plist=g=>PAT.topics.filter(t=>t.g===g).sort((a,b)=>(a.id==='nokey')-(b.id==='nokey')||cohorts(b).length-cohorts(a).length||nIt(b)-nIt(a));
 let open=new Set();
 const pattern=()=>{const s=S.pt;let l=plist(s.g);
  if(s.test){if(s.ord.length!==l.length||s.ord.some(i=>!PT[i]||PT[i].g!==s.g))s.ord=shuffle(l.map(t=>t.id));l=s.ord.map(i=>PT[i])}
  if(!l.some(t=>t.id===s.id))s.id=l[0].id;
  const tab=s.view==='table'&&(s.g==='para'||s.g==='path'),i=l.findIndex(t=>t.id===s.id),t=l[i];
- const hide=s.test&&(t.g==='para'||t.g==='path'),all=t.rows.every((_,k)=>open.has(k)),nm=(x,k)=>s.test&&(x.g==='para'||x.g==='path')?`เรื่องที่ ${k+1}`:x.name;
+ const hide=s.test&&(t.g==='para'||t.g==='path'),all=t.rows.every((_,k)=>open.has(k)),nq=t.rows.filter(r=>r.c.length).length,nm=(x,k)=>s.test&&(x.g==='para'||x.g==='path')?`เรื่องที่ ${k+1}`:x.name;
  const head=`<div class="row chips">${Object.entries(PG).map(([k,n])=>`<button data-pg="${k}" aria-pressed="${s.g===k}">${n} <small>${plist(k).length}</small></button>`).join('')}</div>
  <div class="row" style="margin-bottom:18px"><div class="row seg"><button id="p-read" aria-pressed="${!tab&&!s.test}">อ่าน</button><button id="p-test" aria-pressed="${!tab&&s.test}">ปิดเฉลย ลองตอบเอง</button>${s.g==='para'||s.g==='path'?`<button id="p-table" aria-pressed="${tab}">ตารางรวม</button>`:''}</div></div>`;
  if(tab){app.innerHTML=head+ptable(s.g);
@@ -249,7 +253,7 @@ const pattern=()=>{const s=S.pt;let l=plist(s.g);
  <h2>${hide&&!all?`เรื่องที่ ${i+1}: ดูรูปแล้วตอบให้ครบทุกข้อ`:esc(t.name)}</h2>${hide&&!all?'':`<p class="sub">${esc(t.sub)}${t.sub?' · ':''}ออกมาแล้วในรุ่น ${cohorts(t).map(c=>COH[c]).join(', ')}</p>`}
  ${pics(t.imgs,!s.test||all)}
  ${s.test?`<div class="row" style="margin-bottom:12px"><button id="p-all">${all?'ปิดเฉลยทั้งหมด':'เปิดเฉลยทั้งหมด'}</button></div>`:''}
- ${t.rows.map((r,k)=>`<div class="pr"><div>${esc(r.q)}<br>${r.c.length?`<span class="tag">เคยถามรุ่น ${r.c.map(c=>COH[c]).join(', ')}</span>`:'<span class="tag n">ยังไม่เคยถาม แต่ถามได้</span>'}</div><div class="pa">${!s.test||open.has(k)?lines(r.a)+(r.f?`<p class="warn">ระวัง: ${esc(r.f)}</p>`:'')+src(r)+asked(r):`<button data-o="${k}">ดูคำตอบ</button>`}</div></div>`).join('')}
+ ${t.rows.map((r,k)=>`${!k&&nq?`<h3 class="gh">เคยออกสอบ ${nq} หัวข้อ</h3>`:''}${k===nq&&nq<t.rows.length?`<h3 class="gh n">ยังไม่เคยออก แต่ถามได้ ${t.rows.length-nq} หัวข้อ</h3>`:''}<div class="pr"><div>${esc(r.q)}${r.c.length?`<br><span class="tag">เคยถามรุ่น ${r.c.map(c=>COH[c]).join(', ')}</span>`:''}</div><div class="pa">${!s.test||open.has(k)?lines(r.a)+(r.f?`<p class="warn">ระวัง: ${esc(r.f)}</p>`:'')+src(r)+asked(r):`<button data-o="${k}">ดูคำตอบ</button>`}</div></div>`).join('')}
  <div class="pn">${i?`<button id="p-prev">← เรื่องก่อนหน้า<small>${esc(nm(l[i-1],i-1))}</small></button>`:'<span></span>'}<button class="go" id="p-next">${i+1<l.length?`เรื่องต่อไป →<small>${esc(nm(l[i+1],i+1))}</small>`:`กลับไปเรื่องแรก<small>${esc(nm(l[0],0))}</small>`}</button></div></div></div>`}
  const to=id=>{s.id=id;open=new Set();render();scrollTo(0,0)},upd=()=>{const y=scrollY;render();scrollTo(0,y)};
  app.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{s.g=b.dataset.pg;s.id='';s.ord=[];open=new Set();render()});
