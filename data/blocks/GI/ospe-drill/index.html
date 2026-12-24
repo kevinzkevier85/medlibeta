@@ -66,7 +66,10 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--field);c
 .ph button{padding:0;overflow:hidden;background:#fff;color:#2f2149;display:flex;flex-direction:column;border-radius:12px;text-align:left}
 .ph img{width:100%;height:190px;object-fit:contain;display:block;background:#fff}
 .ph span{padding:6px 10px;font-size:15px;line-height:1.4;border-top:1px solid #e0d5ee;width:100%}
-.ph button[aria-expanded=true]{grid-column:1/-1}.ph button[aria-expanded=true] img{height:auto;max-height:80vh}
+.ph button{cursor:zoom-in}
+#lb{border:0;padding:0;margin:0;background:none;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;cursor:zoom-out}
+#lb[open]{display:grid;justify-items:center;align-content:center;gap:12px}#lb::backdrop{background:rgba(20,12,34,.88)}
+#lb img{width:min(96vw,1200px);height:82dvh;object-fit:contain}#lb p{margin:0;padding:0 16px;text-align:center}
 .pr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
 .gh{font-size:18px;margin:22px 0 8px;padding:8px 14px;border-radius:9px;background:var(--sel)}.gh.n{background:var(--panel);font-weight:600;margin-top:30px}.gh+.pr{border-top:0}
 .pr>div:first-child{font-weight:600}.pr p{margin:0}
@@ -103,6 +106,7 @@ ol.how{padding-left:1.4em;display:grid;gap:16px;max-width:820px;margin:0}ol.how 
 <header><div><a class="back" href="../../../../#/b/GI/OSPE">← กลับ MedLib</a><h1>OSPEแบบใด <small>Gastrointestinal</small></h1>
 <nav id="nav"><button data-m="pattern" id="tab-pattern">Pattern ข้อสอบเก่า</button><button data-m="learn" id="tab-learn">เรียน histology</button><button data-m="practice" id="tab-practice">ฝึกทีละข้อ</button><button data-m="exam" id="tab-exam">สอบจำลอง</button><button data-m="miss" id="tab-miss">ข้อที่ยังไม่ได้</button></nav></div></header>
 <main id="app"></main>
+<dialog id="lb" aria-label="ภาพขยาย"><img alt=""><p></p></dialog>
 <script src="data.js"></script>
 <script>
 {
@@ -118,7 +122,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- saved state: marks = {itemId: 1 correct | 0 not yet} */
 const KEY='gi-ospe-spot-v1';
-let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'eso',v:0,p:0},group:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
+let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'cmp',v:0,p:0},group:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -227,8 +231,9 @@ const src=r=>{const a=[r.r.length?R2(r.r):'',...r.w.map(([n,u])=>`<a href="${u}"
 /* the real questions behind a row, with the original key */
 const qlink=(id,t)=>`<a href="${ML}#/q/${id}" target="_blank" rel="noopener">${t}</a>`;
 const asked=r=>r.it.length?`<details class="qs"><summary>โจทย์จริงและเฉลย ${r.it.length} ข้อ</summary><ul>${r.it.map(k=>{const[id,lab,q,a,f]=PAT.items[k];return`<li>${qlink(id,esc(lab))} ${esc(q)}<br><strong>เฉลย:</strong> ${f==='none'?'<em>ต้นฉบับไม่มีเฉลย</em>':esc(a)}${f==='ai'?' <em>(ต้นฉบับไม่มีเฉลย AI ร่างไว้)</em>':''}</li>`}).join('')}</ul></details>`:'';
-const pics=(l,cap=true)=>`<div class="ph">${l.map(([i,lab,c])=>`<button type="button" data-pic aria-expanded="false"><img loading="lazy" src="${IMGS[i].src}" alt="ภาพข้อสอบ ${esc(lab)}"><span><strong>${esc(lab)}</strong>${c&&cap?`<br>${esc(c)}`:''}</span></button>`).join('')}</div>`;
-const bindPics=()=>app.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+const pics=(l,cap=true)=>`<div class="ph">${l.map(([i,lab,c])=>`<button type="button" data-pic aria-haspopup="dialog"><img loading="lazy" src="${IMGS[i].src}" alt="ภาพข้อสอบ ${esc(lab)}"><span><strong>${esc(lab)}</strong>${c&&cap?`<br>${esc(c)}`:''}</span></button>`).join('')}</div>`;
+const bindPics=()=>app.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),[im,p]=lb.children;im.src=i.src;im.alt=i.alt;p.innerHTML=b.querySelector('span').innerHTML;lb.showModal()});
+const lb=document.getElementById('lb');lb.onclick=()=>lb.close(); // a click anywhere closes the big picture, Esc too
 const cohorts=t=>[...new Set(t.rows.flatMap(r=>r.c))].sort((a,b)=>b-a);
 const on=(k,f)=>{const e=document.getElementById(k);if(e)e.onclick=f};
 
@@ -290,7 +295,7 @@ const drawAll=()=>app.querySelectorAll('[data-im]').forEach(e=>e._pts&&draw(e,e.
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});document.fonts?.ready.then(()=>drawAll());
 const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===null)names=innerWidth>820?'all':'one';
  if(!['how','cmp'].includes(s.view)&&!LX[s.view])s.view='eso';const cur=LX[s.view];
- const head=`<div class="row chips"><button data-l="how" aria-pressed="${s.view==='how'}">วิธีดูทีละขั้น</button>${Object.entries(LES.sets).map(([k,n])=>`<button data-l="${first(k)}" aria-pressed="${cur?.g===k}">${n}</button>`).join('')}<button data-l="cmp" aria-pressed="${s.view==='cmp'}">เทียบข้างกัน</button></div>`;
+ const head=`<div class="row chips"><button data-l="cmp" aria-pressed="${s.view==='cmp'}">Overall</button><button data-l="how" aria-pressed="${s.view==='how'}">วิธีดูทีละขั้น</button>${Object.entries(LES.sets).map(([k,n])=>`<button data-l="${first(k)}" aria-pressed="${cur?.g===k}">${n}</button>`).join('')}</div>`;
  const link=(id,t)=>`<button data-l="${id}">${t}</button>`;
  if(s.view==='how')app.innerHTML=head+`<h2>เห็นภาพแล้วถามตัวเองตามลำดับนี้</h2><ol class="how">
  <li><strong>มีช่องกลาง (lumen) หรือผิวเยื่อบุไหม</strong><br>ไม่มี เป็นเนื้อทึบ = ตับหรือต่อม<div class="row">${link('liver','แผ่นเซลล์ + central vein → Liver')}${link('panc','acini + islet → Pancreas')}${link('saliv','acini ไม่มี islet → Salivary gland')}</div></li>

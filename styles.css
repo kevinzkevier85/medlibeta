@@ -348,6 +348,10 @@ button[data-read][aria-pressed="true"]:not(.readchk) { color: var(--ok); border-
 figure { margin: 12px 0 16px; }
 figure img { display: block; width: 100%; max-width: 760px; height: auto; max-height: 75vh; object-fit: contain; object-position: left top; border-radius: var(--r-sm); border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
 figure img.zoom { position: fixed; inset: 0; margin: auto; width: auto; max-width: 96vw; max-height: 96vh; object-position: center; border: 0; background: transparent; z-index: 1000; cursor: zoom-out; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .82); }
+/* a click anywhere closes it: nothing under the dark area takes the click (a disabled button would swallow it) */
+body:has(img.zoom) { cursor: zoom-out; }
+body:has(img.zoom) * { pointer-events: none; }
+body:has(img.zoom) img.zoom { pointer-events: auto; }
 figcaption { font-size: .85rem; color: var(--muted); }
 .opts { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 10px 14px; }

@@ -77,6 +77,25 @@ await t("leaving the page while zoomed: the next picture starts fresh", async ()
   assert.strictEqual(await p.evaluate(() => document.querySelector("img.zoom").style.transform), "");
   assert.strictEqual(await tap("img.zoom"), true);
 });
+await t("zoomed picture: a click outside closes it and does not press what is under it; Esc closes too", async () => {
+  await go("#/q/END-51-MCQ-001"); await p.waitForSelector("img[data-zoom]");
+  await p.waitForFunction(() => !document.querySelector("img.zoom"));
+  const spot = async () => p.evaluate(() => {   // an answer button under the dark area
+    const r = document.querySelector("img.zoom").getBoundingClientRect();
+    for (const b of document.querySelectorAll(".opts button")) {
+      const q = b.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
+      if (y > 0 && y < innerHeight && (y < r.top - 5 || y > r.bottom + 5)) return { x, y };
+    }
+    return { x: 5, y: 5 };
+  });
+  const before = await p.evaluate(() => document.querySelector(".opts").outerHTML);
+  await p.click("img[data-zoom]"); await p.waitForSelector("img.zoom");
+  const s = await spot(); await p.touchscreen.tap(s.x, s.y);
+  await p.waitForFunction(() => !document.querySelector("img.zoom"));
+  assert.strictEqual(await p.evaluate(() => document.querySelector(".opts").outerHTML), before, "answer under the dark area was pressed");
+  await p.click("img[data-zoom]"); await p.waitForSelector("img.zoom"); await p.keyboard.press("Escape");
+  assert.strictEqual(await p.locator("img.zoom").count(), 0);
+});
 await t("two unfinished rounds of one set (after a sync): resume goes where the set page goes", async () => {
   const qids = Array.from({ length: 10 }, (_, i) => `END-52-MCQ-${String(i + 1).padStart(3, "0")}`);
   const mk = (id, idx, at) => ({ id, kind: "full", mode: "practice", qids, ans: {}, chk: {}, ov: {}, choiceOrder: {}, idx, started: at - 1000, at, elapsed: 0, done: false });
