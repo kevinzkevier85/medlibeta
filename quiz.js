@@ -672,9 +672,12 @@ window.MedLibQuizUI = function (ML) {
 
   /* ---------- block exam page: weak spots, quick random, MCQ | KF | OSPE | Lecture tabs ---------- */
   const TYPE_ORDER = ["MCQ", "KF", "OSPE"];
-  const examTab = { block: null, tab: "MCQ" };   // a block page opens on MCQ; the choice is kept while you stay in that block
+  const examTab = { block: null, tab: "MCQ" };   // a block page opens on MCQ (or on the type in #/b/<block>/<type>); the choice is kept while you stay in that block
+  // past OSPE merged by topic + histology lessons + spot test: a page of its own, beside the block's data
+  const OSPE_DRILL = { GI: "data/blocks/GI/ospe-drill/" };
   function tabOf(b, types, hasLec, hasTopic) {
-    if (examTab.block !== b.id) { examTab.block = b.id; examTab.tab = types[0] || (hasLec ? "lec" : "MCQ"); }
+    const want = ML.parseHash()[2];
+    if (examTab.block !== b.id) { examTab.block = b.id; examTab.tab = (types.includes(want) && want) || types[0] || (hasLec ? "lec" : "MCQ"); }
     if (examTab.tab !== "lec" && examTab.tab !== "topic" && !types.includes(examTab.tab)) examTab.tab = types[0] || "lec";
     if ((examTab.tab === "lec" && !hasLec) || (examTab.tab === "topic" && !hasTopic)) examTab.tab = types[0];
     return examTab.tab;
@@ -697,7 +700,7 @@ window.MedLibQuizUI = function (ML) {
     let h = "";
     if (wrongN + flagN + unsureN) h += `<button class="weakbar" data-z="mixweak"><span><b>ทบทวนจุดอ่อน</b><small>ผิดล่าสุด ${wrongN} ข้อ · ปักธง ${flagN} ข้อ${unsureN ? ` · ไม่นับคะแนน ${unsureN} ข้อ` : ""}</small></span><i aria-hidden="true">→</i></button>`;
     h += `<nav class="tabs etabs">${[...types.map((t) => [t, t]), ...(lecs.length ? [["lec", "Lecture"]] : []), ...(topics.length ? [["topic", "หัวข้อ"]] : [])].map(([k, l]) => `<button class="tab ${tab === k ? "on" : ""}" data-z="etab" data-t="${k}">${l}</button>`).join("")}</nav>`;
-    if (pool.length) h += `<div class="quickrow"><button class="btn primary" data-z="mixrand" data-t="${tab}">สุ่ม ${Math.min(30, pool.length)} ข้อ${whole ? "จากทั้งบล็อก" : ` ${tab} จากทุกชุด`}</button></div>`;
+    if (pool.length) h += `<div class="quickrow"><button class="btn primary" data-z="mixrand" data-t="${tab}">สุ่ม ${Math.min(30, pool.length)} ข้อ${whole ? "จากทั้งบล็อก" : ` ${tab} จากทุกชุด`}</button>${tab === "OSPE" && OSPE_DRILL[b.id] ? `<a class="btn drill" href="${OSPE_DRILL[b.id]}">OSPEแบบใด</a>` : ""}</div>`;
     const card = (attrs, title, n, pct, prog) => `<${attrs.startsWith("href") ? "a" : "button"} class="pcard" ${attrs}><span class="ptop"><b>${title}</b><span class="n">${n} ข้อ</span></span>${prog ? `<span class="sbar"><i style="width:${pct}%"></i></span><span class="prog">${prog}</span>` : ""}</${attrs.startsWith("href") ? "a" : "button"}>`;
     // one card per lecture or topic; progress counts only questions that count toward scores
     const groupCard = (attrs, title, lq, noneText) => {
