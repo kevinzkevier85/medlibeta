@@ -23,4 +23,12 @@ t("lecture refs: known lecture, page inside it", () => {
   assert(refs.length > 300, "refs found: " + refs.length);
   refs.forEach(([l, p]) => assert(pages[l] && p >= 1 && p <= pages[l], `${l} หน้า ${p}`));
 });
+t("past questions behind each row exist in the exam files", () => {
+  const ids = new Set(fs.readdirSync(path.join(gi, "exams")).filter((f) => f.endsWith(".json"))
+    .flatMap((f) => (JSON.parse(fs.readFileSync(path.join(gi, "exams", f), "utf8")).questions || []).map((q) => q.id)));
+  const all = Object.values(PAT.items);
+  assert(all.length > 300, "questions found: " + all.length);
+  all.forEach((x) => assert(ids.has(x[0]), "no question " + x[0]));
+  PAT.topics.forEach((p) => p.rows.forEach((r) => (r.it || []).forEach((k) => assert(PAT.items[k], `${p.id}: ${k}`))));
+});
 console.log(`${n} passed`);

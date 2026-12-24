@@ -221,8 +221,8 @@ th { color: var(--muted); font-weight: 600; }
 .weakbar i { font-style: normal; font-size: 1.3rem; color: var(--artery); }
 .weakbar:hover { filter: brightness(1.04); }
 .quickrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
-.btn.drill { border: 2px solid #7C3AED; border-color: light-dark(#7C3AED, #B794F6); color: #6D28D9; color: light-dark(#6D28D9, #CDB4FB); }
-.btn.drill:hover { background: #F3ECFF; background: light-dark(#F3ECFF, #2B2140); }
+.btn.drill { --d1: light-dark(#9B7FD4, #B79CE8); --d2: light-dark(#CF8FC0, #E3A9CF); border: 2px solid transparent; color: #6B4FA8; color: light-dark(#6B4FA8, #D9C7F5); background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(115deg, var(--d1), var(--d2)) border-box; }
+.btn.drill:hover { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(115deg, var(--d2), var(--d1)) border-box; filter: brightness(1.03); }
 .etabs { margin-top: 12px; }
 .etabs .tab { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 18px; }
