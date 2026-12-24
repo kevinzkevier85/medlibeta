@@ -55,6 +55,11 @@ t("question id no longer in the exams → listed as stale, the rest still tagged
   assert.deepStrictEqual(r.stale, ["X-1-MCQ-009"]); assert.strictEqual(r.tagged, 1);
   assert.strictEqual(JSON.parse(read(dir, "exams/1_MCQ.json")).questions[0].topic, "thyroid");
 });
+t("lectures: focus and near are carried into the exam refs", () => {
+  const dir = makeBlock({}, { own: true, lectures: { "X-1-MCQ-001": [{ lecture: "L1", pages: [2], focus: "Keratin pearl" }, { lecture: "L1", pages: [3], focus: "x", near: true }] } });
+  applyTopics(dir);
+  assert.deepStrictEqual(JSON.parse(read(dir, "exams/1_MCQ.json")).questions[0].refs.slice(1), [{ lecture: "L1", pages: [2], focus: "Keratin pearl" }, { lecture: "L1", pages: [3], focus: "x", near: true }]);
+});
 t("lectures: adds {lecture} refs after the paper refs, once; dropping one from the map removes it", () => {
   const dir = makeBlock({ "X-1-MCQ-001": "thyroid" }, { lectures: { "X-1-MCQ-001": ["L1", "L2"], "X-1-MCQ-002": ["L2"] } });
   applyTopics(dir); const a = snap(dir); applyTopics(dir); assert.deepStrictEqual(snap(dir), a);

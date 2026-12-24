@@ -293,7 +293,7 @@
   function examPages(b, docId) {
     const out = {};
     examsOf(b).forEach((q) => (q.refs || []).forEach((r) => {
-      if (refDoc(r) !== docId) return;
+      if (refDoc(r) !== docId || r.near) return;
       (r.pages || []).forEach((p) => { const o = out[p] = out[p] || { years: new Set(), qs: [] }; o.years.add(q.cohort); if (!o.qs.includes(q)) o.qs.push(q); });
     }));
     return out;

@@ -29,7 +29,7 @@ function withTopic(q, topic) {
   return out;
 }
 
-// topics.json › lectures[<question id>] = list of "L06" (read this lecture) or {"lecture":"L06","pages":[14,17]}
+// topics.json › lectures[<question id>] = list of "L06" (read this lecture) or {"lecture":"L06","pages":[14,17],"focus":"words on the page","near":true}
 const lecList = (ls) => (Array.isArray(ls) ? ls : ls ? [ls] : []).map((l) => (typeof l === "string" ? { lecture: l } : l));
 // Lecture refs written after the paper refs. Refs without pages always come from the map. Refs with pages that are already
 // in the exam file are kept (CVS has its own) unless the map gives pages for that lecture, or `own` says all of them come from the map.
@@ -41,7 +41,7 @@ function withLectures(q, ls, own) {
   for (const l of list) {
     const key = JSON.stringify([l.lecture, l.pages]);
     if (seen.has(key) || (!l.pages && (paged.has(l.lecture) || keep.some((r) => r && r.lecture === l.lecture)))) continue;
-    seen.add(key); add.push(l.pages ? { lecture: l.lecture, pages: l.pages } : { lecture: l.lecture });
+    seen.add(key); add.push({ lecture: l.lecture, ...(l.pages ? { pages: l.pages } : {}), ...(l.focus ? { focus: l.focus } : {}), ...(l.near ? { near: true } : {}) });
   }
   return { ...q, refs: [...keep, ...add] };
 }

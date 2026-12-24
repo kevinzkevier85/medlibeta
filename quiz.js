@@ -136,7 +136,7 @@ window.MedLibQuizUI = function (ML) {
         return `<div class="ref"><span class="hint">ต้นฉบับ:</span><a href="${pdfHref(b, r.paper, r.pages[0])}" data-pdfpop="${esc(b.id)}|${esc(r.paper)}|${r.pages[0] || 1}">${d && d.role === "key" ? "PDF เฉลย" : "PDF ข้อสอบ"} ${pgTxt(r.pages)}</a></div>`;
       }
       const hot = r.hotspot ? (r.hotspot.years.length >= 2 ? `<span class="hot">ออกซ้ำ ${r.hotspot.years.length} ปี</span>` : r.hotspot.years.length ? `<span class="tier">เคยออกปี ${r.hotspot.years.join(", ")}</span>` : "") + `<span class="tier">Tier ${r.hotspot.tier}</span>` : "";
-      return `<div class="ref"><span class="hint">อ่านเพิ่ม:</span><a href="${pdfHref(b, r.lecture, (r.pages || [])[0])}">${esc(lecName(b, r.lecture))} ${pgTxt(r.pages)}</a>${hot}${r.focus ? `<span class="hint">${esc(r.focus)}</span>` : ""}</div>`;
+      return `<div class="ref"><span class="hint">${r.near ? "หน้าใกล้เคียง (ไม่มีคำตอบตรง ๆ):" : "อ่านเพิ่ม:"}</span><a href="${pdfHref(b, r.lecture, (r.pages || [])[0])}">${esc(lecName(b, r.lecture))} ${pgTxt(r.pages)}</a>${hot}${r.focus ? `<span class="hint">${esc(r.focus)}</span>` : ""}</div>`;
     }).join("")}</div>`;
   }
   const figureHTML = (b, q) => (q.image ? `<figure><img src="${esc(b._base + "/" + q.image)}" alt="${esc(q.image_caption || "ภาพประกอบโจทย์")}" data-zoom="1" loading="lazy">${q.image_caption ? `<figcaption>${txt(q.image_caption)}</figcaption>` : ""}</figure>` : "");
@@ -445,7 +445,7 @@ window.MedLibQuizUI = function (ML) {
   }
   function rereadHTML(b, qs) {
     const g = {};
-    qs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages).forEach((x) => {
+    qs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages && !x.near).forEach((x) => {
       const k = x.lecture + "|" + x.pages[0];
       const o = g[k] = g[k] || { lec: x.lecture, pages: x.pages, focus: x.focus || "", tier: (x.hotspot || {}).tier || 3, qs: [] };
       if (!o.qs.includes(q)) o.qs.push(q);
@@ -570,8 +570,8 @@ window.MedLibQuizUI = function (ML) {
       if (own && !t.own.includes(q.id)) t.own.push(q.id);
       if (!t.all.includes(q.id)) t.all.push(q.id);
     };
-    qs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages).forEach((x) => add(q, x, true)));
-    if (allQs) allQs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages && T[x.lecture + "|" + x.pages[0]]).forEach((x) => add(q, x, false)));
+    qs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages && !x.near).forEach((x) => add(q, x, true)));
+    if (allQs) allQs.forEach((q) => (q.refs || []).filter((x) => x.lecture && x.pages && !x.near && T[x.lecture + "|" + x.pages[0]]).forEach((x) => add(q, x, false)));
     return Object.values(T).map((t) => {
       const years = [...t.years].sort();
       const tier = t.tiers.length ? Math.min(...t.tiers) : years.length >= 3 ? 1 : years.length === 2 ? 2 : 3;
@@ -643,7 +643,7 @@ window.MedLibQuizUI = function (ML) {
   }
   // which exam types the reading plan is built from (questions linked to lecture pages), e.g. ["MCQ"]
   function planTypes(b) {
-    const t = new Set(ML.examsOf(b).filter((q) => (q.refs || []).some((x) => x.lecture && x.pages)).map((q) => q.type).filter(Boolean));
+    const t = new Set(ML.examsOf(b).filter((q) => (q.refs || []).some((x) => x.lecture && x.pages && !x.near)).map((q) => q.type).filter(Boolean));
     return [...t].sort((x, y) => ((TYPE_ORDER.indexOf(x) + 1) || 99) - ((TYPE_ORDER.indexOf(y) + 1) || 99) || String(x).localeCompare(String(y)));
   }
   // Block tab "แผนอ่าน": every exam question of the block → pages to read, by tier
@@ -653,7 +653,7 @@ window.MedLibQuizUI = function (ML) {
     const linkQ = (id) => `#/q/${enc(id)}`;
     const tierF = (P().prefs || {}).planTier || 3;
     const lecs = guideLectures(b, topics.filter((t) => t.tier <= tierF));
-    const withLec = qs.filter((q) => (q.refs || []).some((x) => x.lecture && x.pages));   // the plan works on lecture pages; page-less "read this lecture" refs do not count
+    const withLec = qs.filter((q) => (q.refs || []).some((x) => x.lecture && x.pages && !x.near));   // the plan works on lecture pages; page-less "read this lecture" refs do not count
     const t1pages = topics.filter((t) => t.tier === 1).reduce((a, t) => a + t.pages[1] - t.pages[0] + 1, 0);
     const t1q = new Set(topics.filter((t) => t.tier === 1).flatMap((t) => t.own));
     const cohorts = [...new Set((withLec.length ? withLec : qs).map((q) => q.cohort))].sort();   // only the cohorts the plan really counts
