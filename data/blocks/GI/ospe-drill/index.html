@@ -48,6 +48,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .fig{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh}
 .fig .in{position:relative;margin:auto;width:min(100%,calc(76vh*var(--r)))}
 .fig.zoom .in{width:190%}
+.pin,.hit{cursor:pointer}.pin{outline:none;transition:transform .18s}.pin circle{fill:#24143a;fill-opacity:.8;stroke:#fff;transition:fill .18s}.pin:hover,.pin.act{transform:scale(1.15)}.pin.act circle{fill:#d81b60;fill-opacity:1}.pin:focus-visible circle{stroke:#ffd54a}
+.lb{opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .16s,transform .22s cubic-bezier(.2,.9,.3,1.15)}.lb.v{opacity:1;transform:none}.lb.v.on{pointer-events:auto;cursor:pointer}
+.lb rect{fill:#24143a;fill-opacity:.9}.lb path{stroke:#24143a}.lb.act rect{fill:#d81b60}.lb.act path{stroke:#d81b60}.lb text{fill:#fff;font-weight:600}
+@media(prefers-reduced-motion:reduce){.pin,.pin circle,.lb{transition:none}}
 .fig img{display:block;width:100%;height:auto}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 .ask{background:var(--panel);border-radius:12px;padding:18px}
 .q{font-size:20px;font-weight:600;line-height:1.45;margin:0 0 12px}
@@ -342,25 +346,35 @@ const ptable=g=>{const C=g==='para'?[['l','รู้ได้จากอะไ�
 
 /* ---------- histology lessons */
 const LX=Object.fromEntries(LES.list.map(l=>[l.id,l]));
-let names=null;
-const figL=(v,act,mode)=>{const im=IMGS[v.im];return`<div class="fig" style="--r:${(im.w/im.h).toFixed(3)}"><div class="in" data-im="${v.im}" data-act="${act}" data-mode="${mode}"><img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(v.t)}"><svg viewBox="0 0 ${im.w} ${im.h}"></svg></div></div>`};
-/* names are drawn at a fixed size on screen, so positions are worked out after layout */
-const cx=document.createElement('canvas').getContext('2d');
-const draw=(el,pts)=>{const im=IMGS[el.dataset.im],w=el.clientWidth||600,k=im.w/w,act=+el.dataset.act,mode=el.dataset.mode,r=13*k,fs=(w<520?13:15)*k,H=im.h,W=im.w;
- cx.font=`600 ${fs}px "IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif`;const P=pts.map(p=>[p[0]*W/100,p[1]*H/100]).map(([x,y])=>[Math.max(r+2,Math.min(W-r-2,x)),Math.max(r+2,Math.min(H-r-2,y))]);
- const box=P.map(([x,y])=>[x-r,y-r,x+r,y+r]),hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];let out='';
- const ord=[...pts.keys()].sort((a,b)=>(b===act)-(a===act));
- for(const i of ord){const[x,y]=P[i],on=i===act;let lab='';
-  if(mode==='all'||(mode==='one'&&on)){const tw=cx.measureText(pts[i][2]).width+12*k,h=fs*1.55;const c=[];for(const dy of[0,1.15,-1.15,2.3,-2.3,3.4,-3.4])for(const s of[1,-1])c.push([s>0?x+r+3*k:x-r-3*k-tw,y-h/2+dy*h]);
-   for(const dy of[1.5,-1.5,2.6,-2.6,3.7,-3.7,4.8,-4.8,5.9,-5.9])for(const o of[.5,.2,.8,0,1])c.push([Math.max(0,Math.min(W-tw,x-tw*o)),y-h/2+dy*h]);
-   const fit=c.map(([a,b])=>[a,b,a+tw,b+h]).find(b=>b[0]>=0&&b[2]<=W&&b[1]>=0&&b[3]<=H&&!box.some((q,j)=>j!==i&&hit(b,q)));
-   const b=fit||(()=>{const a=Math.max(0,Math.min(W-tw,x-tw/2)),q=y+r+3*k+h<H?y+r+3*k:y-r-3*k-h;return[a,q,a+tw,q+h]})();
-   if(fit||on){box.push(b);const lx=Math.max(b[0],Math.min(b[2],x)),ly=Math.max(b[1],Math.min(b[3],y));lab=(Math.hypot(lx-x,ly-y)>r+5*k?`<path d="M${x} ${y}L${lx} ${ly}" stroke="${on?'#d81b60':'#24143a'}" stroke-width="${3*k}"/>`:'')+`<rect x="${b[0]}" y="${b[1]}" width="${tw}" height="${h}" rx="${5*k}" fill="${on?'#d81b60':'#24143a'}" fill-opacity="${on?1:.86}"/><text x="${b[0]+6*k}" y="${b[1]+h/2}" dy=".35em" font-size="${fs}" font-weight="600" fill="#fff" font-family='"IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif'>${esc(pts[i][2])}</text>`}}
-  out+=`<g data-p="${i}" style="cursor:pointer">${lab}<circle cx="${x}" cy="${y}" r="${on?r*1.15:r}" fill="${on?'#d81b60':'#24143a'}" stroke="#fff" stroke-width="${2*k}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${15*k}" fill="#fff">${i+1}</text></g>`}
- el.querySelector('svg').innerHTML=out};
+/* names: 'tip' = shown when pointed at or clicked, 'all' = every name open, 'none' = quiz */
+let names='tip',names2=new Set(),openP=new Set();
+const figL=(v,act)=>{const im=IMGS[v.im];return`<div class="fig" style="--r:${(im.w/im.h).toFixed(3)}"><div class="in" data-im="${v.im}" data-act="${act}"><img src="${im.src}" width="${im.w}" height="${im.h}" alt="${esc(v.t)}"><svg viewBox="0 0 ${im.w} ${im.h}"></svg></div></div>`};
+/* a name has a fixed size on screen and gets its place when it opens: clear of every pin and of the names already open */
+const cx=document.createElement('canvas').getContext('2d'),FF='"IBM Plex Sans Thai","Leelawadee UI",Tahoma,sans-serif';
+const draw=(el,pts)=>{const im=IMGS[el.dataset.im],W=im.w,H=im.h,w=el.clientWidth||600,k=W/w,r=12*k,fs=(w<520?13:15)*k,svg=el.querySelector('svg'),live={};
+ const P=pts.map(p=>[p[0]*W/100,p[1]*H/100]).map(([x,y])=>[Math.max(r+2,Math.min(W-r-2,x)),Math.max(r+2,Math.min(H-r-2,y))]);
+ const pin=P.map(([x,y])=>[x-r,y-r,x+r,y+r]),hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],at=i=>`style="transform-origin:${P[i][0]}px ${P[i][1]}px"`;
+ svg.innerHTML=P.map(([x,y],i)=>`<circle class="hit" data-p="${i}" cx="${x}" cy="${y}" r="${20*k}" fill="transparent"/>`).join('')
+  +P.map(([x,y],i)=>`<g class="pin" data-p="${i}" tabindex="0" role="button" ${at(i)}><circle cx="${x}" cy="${y}" r="${r}" stroke-width="${2*k}"/><text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${14*k}" fill="#fff">${i+1}</text></g>`).join('')
+  +P.map((_,i)=>`<g class="lb" data-p="${i}" aria-hidden="true" ${at(i)}></g>`).join('');
+ const pins=[...svg.querySelectorAll('.pin')],L=[...svg.querySelectorAll('.lb')];
+ const show=(i,force)=>{if(live[i])return true;cx.font=`600 ${fs}px ${FF}`;
+  const[x,y]=P[i],tw=cx.measureText(pts[i][2]).width+12*k,h=fs*1.55,box=[...pin.filter((_,j)=>j!==i),...Object.values(live)],c=[];
+  for(const dy of[0,1.15,-1.15,2.3,-2.3,3.4,-3.4])for(const s of[1,-1])c.push([s>0?x+r+3*k:x-r-3*k-tw,y-h/2+dy*h]);
+  for(const dy of[1.5,-1.5,2.6,-2.6,3.7,-3.7,4.8,-4.8,5.9,-5.9])for(const o of[.5,.2,.8,0,1])c.push([Math.max(0,Math.min(W-tw,x-tw*o)),y-h/2+dy*h]);
+  const at=c.map(([a,b])=>[a,b,a+tw,b+h]).filter(b=>b[0]>=0&&b[2]<=W&&b[1]>=0&&b[3]<=H),fit=at.find(b=>!box.some(q=>hit(b,q)));if(!fit&&!force)return false;
+  const b=live[i]=fit||at.find(b=>!pin.some((q,j)=>j!==i&&hit(b,q)))||(()=>{const a=Math.max(0,Math.min(W-tw,x-tw/2)),q=y+r+3*k+h<H?y+r+3*k:y-r-3*k-h;return[a,q,a+tw,q+h]})();
+  const lx=Math.max(b[0],Math.min(b[2],x)),ly=Math.max(b[1],Math.min(b[3],y)),d=Math.hypot(lx-x,ly-y),g=L[i];
+  g.innerHTML=(d>r+5*k?`<path d="M${x+(lx-x)*r*1.15/d} ${y+(ly-y)*r*1.15/d}L${lx} ${ly}" stroke-width="${3*k}"/>`:'')+`<rect x="${b[0]}" y="${b[1]}" width="${tw}" height="${h}" rx="${5*k}"/><text x="${b[0]+6*k}" y="${b[1]+h/2}" dy=".35em" font-size="${fs}" font-family='${FF}'>${esc(pts[i][2])}</text>`;
+  svg.append(g);g.getBoundingClientRect();g.classList.add('v');return true};
+ const hide=i=>{delete live[i];L[i].classList.remove('v')};
+ const sync=()=>{const act=+el.dataset.act;P.forEach((_,i)=>{const on=openP.has(i);for(const g of[pins[i],L[i]]){g.classList.toggle('act',i===act);g.classList.toggle('on',on)}
+  pins[i].setAttribute('aria-pressed',on);pins[i].setAttribute('aria-label',names==='none'&&!names2.has(i)?`จุดที่ ${i+1}`:`${i+1} ${pts[i][2]}`)})};
+ const all=()=>P.forEach((_,i)=>{L[i].style.transitionDelay=i*20+'ms';if(show(i))openP.add(i);setTimeout(()=>L[i].style.transitionDelay='',400)});
+ el._n={show,hide,sync,all};if(names==='all'&&!openP.size)all();else openP.forEach(i=>show(i,names!=='all'));sync()};
 const drawAll=()=>app.querySelectorAll('[data-im]').forEach(e=>e._pts&&draw(e,e._pts));
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});document.fonts?.ready.then(()=>drawAll());
-const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===null)names=innerWidth>820?'all':'one';
+const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;
  if(!['how','cmp'].includes(s.view)&&!LX[s.view])s.view='eso';const cur=LX[s.view];
  const head=`<div class="row top">${combo('cb-l','บทเรียน','พิมพ์ค้นหาอวัยวะหรือจุดบนภาพ',[{v:'cmp',t:'Overall',n:'เทียบคู่ที่สับสน',k:'เทียบข้างกัน'},{v:'how',t:'วิธีดูทีละขั้น'},...Object.entries(LES.sets).map(([v,t])=>({v,t,n:LES.list.filter(l=>l.g===v).length+' บท'})),
   ...LES.list.map(l=>({v:'l:'+l.id,t:l.name,n:LES.sets[l.g],k:l.views.flatMap(v=>v.p.map(p=>p[2])).join(' '),deep:true}))],cur?cur.g:s.view,v=>goL(v.startsWith('l:')?v.slice(2):LES.sets[v]?first(v):v))}</div>`;
@@ -372,26 +386,42 @@ const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===n
  <li><strong>มี villi ไหม</strong><br>มี = ลำไส้เล็ก แล้วดู submucosa ต่อ<div class="row">${link('duo',"Brunner's gland → Duodenum")}${link('jej','ไม่มีอะไรพิเศษ → Jejunum')}${link('ile',"Peyer's patch → Ileum")}</div></li>
  <li><strong>ไม่มี villi แล้วมี goblet cell ไหม</strong><br>มี = ลำไส้ใหญ่ · ไม่มี = stomach หรือ gallbladder<div class="row">${link('colon','crypt ยาว + taenia coli → Colon')}${link('app','lymphoid รอบวง → Appendix')}${link('fundus','pit + gland → Stomach')}${link('gb','รอยพับลึก ไม่มี gland → Gallbladder')}</div></li></ol>`;
  else if(s.view==='cmp')app.innerHTML=head+`<h2>คู่ที่สับสนบ่อย</h2>`+LES.cmp.map(([t,q,l])=>`<section><h3 style="margin:0 0 4px;font-size:20px">${t}</h3><p class="muted" style="margin-bottom:10px">${q}</p><div class="cmp">${l.map(([id,v,c,p,n])=>`<figure>${figC(LX[id].views[v],p)}<figcaption><strong>${n||LX[id].name}</strong><br>${c}<br><button data-l="${id}" data-v="${v}" style="margin-top:6px">เปิดบทเรียน</button></figcaption></figure>`).join('')}</div></section>`).join('');
- else{if(s.v>=cur.views.length)s.v=0;const v=cur.views[s.v];if(s.p>=v.p.length)s.p=0;const p=v.p[s.p],sib=LES.list.filter(l=>l.g===cur.g),quiz=names==='none';
+ else{if(s.v>=cur.views.length)s.v=0;const v=cur.views[s.v];if(s.p>=v.p.length)s.p=0;const sib=LES.list.filter(l=>l.g===cur.g),quiz=names==='none';
   app.innerHTML=head+`<div class="row hs" style="margin-bottom:14px">${sib.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===cur.id}" ${l.id===cur.id?'style="border-color:var(--selline);border-width:2px;background:var(--sel);background-origin:border-box;font-weight:700"':''}>${esc(l.name)}</button>`).join('')}</div>
   <h2>${esc(cur.name)}</h2><p class="key">${esc(cur.key)}</p>
   ${cur.views.length>1?`<div class="row hs" style="margin-bottom:10px">${cur.views.map((x,i)=>`<button data-vw="${i}" aria-pressed="${i===s.v}" ${i===s.v?'style="background:var(--sel);border-color:var(--selline);font-weight:600"':''}>ภาพ ${i+1}: ${esc(x.t)}</button>`).join('')}</div>`:''}
-  <div class="st"><div>${figL(v,s.p,quiz?'none':names)}<div class="row" style="margin-top:8px"><button id="l-names">${names==='all'?'โชว์เฉพาะจุดที่กำลังเรียน':'โชว์ชื่อทุกจุดบนภาพ'}</button><button id="l-quiz">${quiz?'เปิดชื่อ':'ซ่อนชื่อ ลองทายเอง'}</button><span class="muted">${srcLink(v.src)}</span></div></div>
-  <div class="ask"><p class="muted">จุดที่ ${s.p+1} จาก ${v.p.length}</p>${quiz&&!names2.has(s.p)?`<p class="nm">จุดนี้คืออะไร</p><p>${esc(p[3])}</p><button id="l-show">ดูชื่อ</button>`:`<p class="nm">${esc(p[2])}</p><p><strong>ดูยังไง:</strong> ${esc(p[3])}</p>${p[4]?`<p><strong>จำไว้:</strong> ${esc(p[4])}</p>`:''}`}
-  <div class="row" style="margin-top:12px"><button id="l-prev" ${s.p||s.v?'':'disabled'}>ก่อนหน้า</button><button class="go" id="l-next">${s.p+1<v.p.length?'จุดต่อไป':s.v+1<cur.views.length?'ไปภาพต่อไป':'ไปอวัยวะต่อไป'}</button></div>
-  <div class="lp">${v.p.map((x,i)=>`<button data-pt="${i}" aria-current="${i===s.p}"><b>${i+1}</b>${quiz&&!names2.has(i)?'?':esc(x[2])}</button>`).join('')}</div></div></div>
+  <div class="st"><div>${figL(v,s.p)}<p class="muted" style="margin:8px 0">${quiz?'กดที่จุด แล้วทายชื่อก่อนดูเฉลย':matchMedia('(hover:hover)').matches?'ชี้ที่จุดเพื่อดูชื่อ กดเพื่อเปิดค้าง กดซ้ำเพื่อปิด':'แตะที่จุดเพื่อเปิดหรือปิดชื่อ'}</p><div class="row">${quiz?'':`<button id="l-names">${allTxt()}</button>`}<button id="l-quiz">${quiz?'เลิกทาย':'ลองทายชื่อเอง'}</button><span class="muted">${srcLink(v.src)}</span></div></div>
+  <div class="ask"></div></div>
   <div class="sec"><h3>แยกจากอะไร</h3>${cur.look.map(([a,b])=>`<div class="pr"><div>${esc(a)}</div><div class="pa">${lines(b)}</div></div>`).join('')}</div>
   <div class="sec"><h3>ข้อสอบเก่าที่ถามเรื่องนี้</h3>${cur.exam.map((x,i)=>`<div class="qx"><div>${x.im!==null?pics([[x.im,x.lab,'']]):`<p class="muted">${esc(x.lab)}</p>`}</div><div><p><strong>${esc(x.q)}</strong></p>${x.id?`<p class="muted">${qlink(x.id,'เปิดข้อนี้ใน MedLib')}</p>`:''}<div data-ea="${i}"><button data-ex="${i}">ดูคำตอบ</button></div></div></div>`).join('')}</div>`;
-  const sv=(vv,pp)=>{const y=scrollY;if(vv!==s.v)names2=new Set();s.v=vv;s.p=pp;render();scrollTo(0,y)};
-  app.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>sv(+b.dataset.vw,0));app.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>sv(s.v,+b.dataset.pt));
-  on('l-prev',()=>s.p?sv(s.v,s.p-1):sv(s.v-1,cur.views[s.v-1].p.length-1));
-  on('l-next',()=>{if(s.p+1<v.p.length)sv(s.v,s.p+1);else if(s.v+1<cur.views.length)sv(s.v+1,0);else{const i=LES.list.indexOf(cur);goL(LES.list[(i+1)%LES.list.length].id)}});
-  on('l-names',()=>{names=names==='all'?'one':'all';sv(s.v,s.p)});on('l-quiz',()=>{names=quiz?(innerWidth>820?'all':'one'):'none';names2=new Set();sv(s.v,s.p)});on('l-show',()=>{names2.add(s.p);sv(s.v,s.p)});
+  const el=app.querySelector('[data-im]'),svg=el.querySelector('svg'),ask=app.querySelector('.ask'),known=i=>!quiz||names2.has(i);el._pts=v.p;
+  const sv=vv=>{const y=scrollY;names2=new Set();openP=new Set();s.v=vv;render();scrollTo(0,y)};
+  /* moving between points only swaps the text panel, so the picture stays still and names can fade */
+  const move=i=>{const p=v.p[i],f=ask.contains(document.activeElement)&&document.activeElement;s.p=i;el.dataset.act=i;
+   ask.innerHTML=`<p class="muted">จุดที่ ${i+1} จาก ${v.p.length}</p>${known(i)?`<p class="nm">${esc(p[2])}</p><p><strong>ดูยังไง:</strong> ${esc(p[3])}</p>${p[4]?`<p><strong>จำไว้:</strong> ${esc(p[4])}</p>`:''}`:`<p class="nm">จุดนี้คืออะไร</p><p>${esc(p[3])}</p><button id="l-show">ดูชื่อ</button>`}
+  <div class="row" style="margin-top:12px"><button id="l-prev" ${i||s.v?'':'disabled'}>ก่อนหน้า</button><button class="go" id="l-next">${i+1<v.p.length?'จุดต่อไป':s.v+1<cur.views.length?'ไปภาพต่อไป':'ไปอวัยวะต่อไป'}</button></div>
+  <div class="lp">${v.p.map((x,j)=>`<button data-pt="${j}" aria-current="${j===i}"><b>${j+1}</b>${known(j)?esc(x[2]):'?'}</button>`).join('')}</div>`;
+   ask.querySelectorAll('[data-pt]').forEach(b=>{const j=+b.dataset.pt;b.onclick=()=>move(j);b.onpointerenter=e=>e.pointerType==='mouse'&&peek(j);b.onpointerleave=()=>peek(-1)});
+   on('l-prev',()=>{if(i)return move(i-1);s.p=cur.views[s.v-1].p.length-1;sv(s.v-1)});
+   on('l-next',()=>{if(i+1<v.p.length)return move(i+1);s.p=0;if(s.v+1<cur.views.length)sv(s.v+1);else goL(LES.list[(LES.list.indexOf(cur)+1)%LES.list.length].id)});
+   on('l-show',()=>{names2.add(i);openP.add(i);el._n.show(i,true);move(i)});
+   if(f)(document.getElementById(f.id)||ask.querySelector(`[data-pt="${f.dataset.pt}"]`))?.focus({preventScroll:true});
+   el._n?.sync();save()};
+  let over=-1;const peek=i=>{if(i===over)return;if(over>=0&&!openP.has(over))el._n.hide(over);over=i;if(i>=0&&known(i))el._n.show(i,true)};
+  const allBtn=()=>{const b=document.getElementById('l-names');if(b)b.textContent=allTxt()},shut=()=>{openP.forEach(i=>el._n.hide(i));openP.clear();if(!quiz)names='tip';allBtn();el._n.sync()};
+  const tap=i=>{if(openP.has(i)&&(names!=='all'||i===s.p)){openP.delete(i);el._n.hide(i);if(!openP.size&&!quiz)names='tip';allBtn();el._n.sync();return}
+   if(known(i)){openP.add(i);el._n.show(i,true)}move(i)};
+  const at=e=>{const g=e.target.closest('[data-p]');return g?+g.dataset.p:-1};
+  svg.onpointerover=e=>e.pointerType==='mouse'&&peek(at(e));svg.onpointerleave=()=>peek(-1);
+  svg.addEventListener('focusin',e=>e.target.matches(':focus-visible')&&peek(at(e)));svg.addEventListener('focusout',()=>peek(-1));
+  svg.onclick=e=>{const i=at(e);i<0?shut():tap(i)};svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(at(e))}};
+  app.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{s.p=0;sv(+b.dataset.vw)});
+  on('l-names',()=>{if(names==='all')return shut();shut();names='all';el._n.all();allBtn();el._n.sync()});on('l-quiz',()=>{names=quiz?'tip':'none';sv(s.v)});
   app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<div class="pa">${lines(cur.exam[b.dataset.ex].a)}</div>`});
-  const el=app.querySelector('[data-im]');el._pts=v.p;el.querySelector('svg').onclick=e=>{const g=e.target.closest('[data-p]');if(g)sv(s.v,+g.dataset.p)};bindPics()}
+  move(s.p);bindPics()}
  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>goL(b.dataset.l,+(b.dataset.v||0)));drawAll()};
-let names2=new Set();
-const goL=(id,v=0)=>{S.ln={view:id,v,p:0};names2=new Set();render();scrollTo(0,0)};
+const allTxt=()=>names==='all'?'ปิดชื่อทั้งหมด':'เปิดชื่อทุกจุด';
+const goL=(id,v=0)=>{S.ln={view:id,v,p:0};names2=new Set();openP=new Set();render();scrollTo(0,0)};
 /* comparison picture: whole image, one ring on the point that decides */
 const figC=(v,p)=>{const im=IMGS[v.im],q=v.p[p],x=q[0]*im.w/100,y=q[1]*im.h/100,r=Math.max(im.w,im.h)*.05;return`<div class="fig"><div class="in"><img src="${im.src}" alt="${esc(v.t)}" style="object-fit:contain"><svg viewBox="0 0 ${im.w} ${im.h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="${r*.3}"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#d81b60" stroke-width="${r*.17}"/></svg></div></div>`};
 
