@@ -220,7 +220,9 @@ th { color: var(--muted); font-weight: 600; }
 .weakbar small { color: var(--muted); }
 .weakbar i { font-style: normal; font-size: 1.3rem; color: var(--artery); }
 .weakbar:hover { filter: brightness(1.04); }
-.quickrow { margin-bottom: 8px; }
+.quickrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.btn.drill { border: 2px solid #7C3AED; border-color: light-dark(#7C3AED, #B794F6); color: #6D28D9; color: light-dark(#6D28D9, #CDB4FB); }
+.btn.drill:hover { background: #F3ECFF; background: light-dark(#F3ECFF, #2B2140); }
 .etabs { margin-top: 12px; }
 .etabs .tab { background: none; border-top: 0; border-left: 0; border-right: 0; cursor: pointer; }
 .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 14px 0 18px; }
