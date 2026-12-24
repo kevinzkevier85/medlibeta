@@ -28,8 +28,22 @@ button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background
 button.go{background:var(--grad);color:var(--btnink);border-color:transparent;background-origin:border-box;font-weight:600}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chips{margin-bottom:14px}.chips button[aria-pressed=true]{background:var(--sel);border-color:var(--selline);background-origin:border-box;font-weight:600}
-.chips small{opacity:.8}
+.top{margin-bottom:18px;gap:10px 14px}.set .cb{width:100%}
+.pg{flex:1 1 180px;max-width:320px;font-size:15px;color:var(--soft)}.pg i{display:block;height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}.pg i::after{content:"";display:block;height:100%;width:var(--w);background:var(--grad);border-radius:8px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin-bottom:6px}.sh button{padding:4px 16px;font-size:20px;line-height:1}
+.strip .ph{display:flex;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--selline) transparent}
+.strip .ph button{flex:0 0 calc((100% - 36px)/4);scroll-snap-align:start}.strip.many .ph button{flex-basis:calc((100% - 48px)/4.3)}
+.keys{font-size:14px;color:var(--soft);margin:12px 0 0}.keys kbd{font:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 7px;background:var(--field)}
+.cb{position:relative;width:min(100%,360px)}
+.cbt{width:100%;display:flex;align-items:center;gap:10px;text-align:left;font-weight:600;border-color:var(--selline)}
+.cbt span{flex:1}.cbt small,.cbp small{color:var(--soft);font-weight:400;white-space:nowrap}
+.cbt svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbp{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:max(100%,min(440px,92vw));background:var(--field);border:1px solid var(--selline);border-radius:12px;box-shadow:0 12px 34px rgba(47,33,73,.24);overflow:hidden}
+.cbp input[type=text]{width:100%;border:0;margin:0;font-size:17px;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 16px;border-radius:0}.cbp input[type=text]:focus-visible{outline:0;border-bottom-color:var(--pin)}
+.cbp ul{list-style:none;margin:0;padding:6px;max-height:min(340px,50vh);overflow:auto;overscroll-behavior:contain;position:relative}
+.cbp li[role=option]{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer;line-height:1.35}
+.cbp li[role=option]>span{flex:1}.cbp li.on{background:var(--sel)}.cbp li[aria-selected=true]{font-weight:600}
+.cbp li b{flex:none;width:1em;color:var(--ok)}.cbp li.none{padding:12px 10px;color:var(--soft)}
 .st{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:20px;align-items:start}
 .fig{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:78vh}
 .fig .in{position:relative;margin:auto;width:min(100%,calc(76vh*var(--r)))}
@@ -57,7 +71,7 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--field);c
 @media(max-width:820px){.st,.rev{grid-template-columns:minmax(0,1fr)}.fig{max-height:58vh}.fig .in{width:min(100%,calc(56vh*var(--r)))}h1{font-size:22px}nav button{padding:10px 11px}}
 
 .pt{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
-.tl{display:grid;gap:2px;position:sticky;top:8px;max-height:calc(100vh - 16px);overflow:auto}
+.tl{display:grid;gap:2px;position:sticky;top:76px;max-height:calc(100vh - 84px);overflow:auto}
 .tl button{text-align:left;border:0;border-radius:8px;padding:8px 12px;line-height:1.35;display:flex;justify-content:space-between;gap:8px;align-items:center;background:none}
 .tl button[aria-current=true]{background:var(--sel);font-weight:700}
 .tl small{color:var(--soft);white-space:nowrap}.tsel{display:none;margin-bottom:14px}
@@ -69,9 +83,10 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--field);c
 .ph button{cursor:zoom-in}
 #lb{border:0;padding:0;margin:0;background:none;color:#fff;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;cursor:zoom-out}
 #lb[open]{display:grid;justify-items:center;align-content:center;gap:12px}#lb::backdrop{background:rgba(20,12,34,.88)}
-#lb img{width:min(96vw,1200px);height:82dvh;object-fit:contain}#lb p{margin:0;padding:0 16px;text-align:center}
+#lb img{width:min(96vw,1200px);height:82dvh;object-fit:contain}#lb p{margin:0;padding:0 16px;text-align:center}#lb:focus{outline:0}
+#lb button{position:fixed;top:50%;translate:0 -50%;width:52px;height:72px;padding:0;font-size:30px;line-height:1;color:#fff;background:rgba(20,12,34,.62);border-color:rgba(255,255,255,.4)}#lb-p{left:max(8px,1.5vw)}#lb-n{right:max(8px,1.5vw)}
 .pr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
-.gh{font-size:18px;margin:22px 0 8px;padding:8px 14px;border-radius:9px;background:var(--sel)}.gh.n{background:var(--panel);font-weight:600;margin-top:30px}.gh+.pr{border-top:0}
+.gh{font-size:18px;margin:22px 0 8px;padding:8px 14px;border-radius:9px;background:var(--sel)}.gh.n{background:var(--panel);font-weight:600;margin-top:30px}.gh+.pr{border-top:0}.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px}.gh button{font-size:15px;font-weight:500;min-height:38px;padding:4px 14px}
 .pr>div:first-child{font-weight:600}.pr p{margin:0}
 .tag{display:inline-block;font-size:14px;font-weight:600;color:var(--ok)}.tag.n{color:var(--soft);font-weight:400}
 .pa{font-size:18px}.pa p+p{margin-top:2px}.pa .muted{margin-top:6px}
@@ -101,12 +116,18 @@ td p{margin:0}
 ol.how{padding-left:1.4em;display:grid;gap:16px;max-width:820px;margin:0}ol.how .row{margin-top:6px}
 .seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button:last-child{border-radius:0 10px 10px 0}.seg{gap:0}
 .seg button[aria-pressed=true]{background:var(--sel);border-color:var(--selline);background-origin:border-box;font-weight:600;position:relative;z-index:1}
-@media(max-width:820px){.pt{grid-template-columns:minmax(0,1fr)}.tl{display:none}.tsel{display:block}.pr,.qx{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ph img{height:130px}.st .ask{order:0}}
+@media(min-width:821px){.top{position:sticky;top:0;z-index:15;background:var(--bg);padding:10px 0;margin:-10px 0 8px}}
+@media(max-width:820px),(pointer:coarse){.keys{display:none}}
+@media(max-width:820px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:none;padding:10px 13px}
+.pn{position:sticky;bottom:0;z-index:10;background:var(--bg);padding:8px 0 max(8px,env(safe-area-inset-bottom))}.pn small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sh .row{display:none}#lb button{top:auto;bottom:max(20px,env(safe-area-inset-bottom));translate:none;width:64px;height:56px}#lb img{height:74dvh}
+.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(3vw,16px))}.hs button{flex:none}.pt{grid-template-columns:minmax(0,1fr)}.tl{display:none}.tsel{display:block}.pr,.qx{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ph img{height:130px}.st .ask{order:0}
+.strip .ph button,.strip.many .ph button{flex-basis:44%}.strip.one .ph button{flex-basis:70%}.strip.two .ph button{flex-basis:calc((100% - 8px)/2)}}
 </style></head><body>
 <header><div><a class="back" href="../../../../#/b/GI/OSPE">← กลับ MedLib</a><h1>OSPEแบบใด <small>Gastrointestinal</small></h1>
 <nav id="nav"><button data-m="pattern" id="tab-pattern">Pattern ข้อสอบเก่า</button><button data-m="learn" id="tab-learn">เรียน histology</button><button data-m="practice" id="tab-practice">ฝึกทีละข้อ</button><button data-m="exam" id="tab-exam">สอบจำลอง</button><button data-m="miss" id="tab-miss">ข้อที่ยังไม่ได้</button></nav></div></header>
 <main id="app"></main>
-<dialog id="lb" aria-label="ภาพขยาย"><img alt=""><p></p></dialog>
+<dialog id="lb" aria-label="ภาพขยาย" tabindex="-1" autofocus><img alt=""><p></p><button type="button" id="lb-p" aria-label="รูปก่อนหน้า">‹</button><button type="button" id="lb-n" aria-label="รูปถัดไป">›</button></dialog>
 <script src="data.js"></script>
 <script>
 {
@@ -122,7 +143,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- saved state: marks = {itemId: 1 correct | 0 not yet} */
 const KEY='gi-ospe-spot-v1';
-let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'cmp',v:0,p:0},group:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
+let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'cmp',v:0,p:0},group:'all',mg:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -160,15 +181,51 @@ const srcLink=t=>esc(t).replace(/(L\d+[AB]?) หน้า (\d+)/g,(m,l,p)=>rlink
 const rlink=a=>a.map(([l,p])=>`<a href="${lecUrl(l,p)}" target="_blank" rel="noopener">${l} หน้า ${p}</a>`).join(' · ');
 const sol=(x,v)=>`<p class="v ${VERD[v][0]}">${VERD[v][1]}</p><p class="ans">${esc(x.it.show)}</p><p>${esc(x.it.x)}</p><p class="muted">${refs(x.it)}</p>`;
 const pct=g=>{const l=ALL.filter(x=>g==='all'||x.s.g===g);return[l.filter(x=>S.marks[x.id]===1).length,l.length]};
-const missed=()=>ALL.filter(x=>S.marks[x.id]===0).map(x=>x.id);
-const chips=(cur)=>`<div class="row chips">${[['all','ทั้งหมด'],...Object.entries(G)].map(([k,n])=>{const[a,b]=pct(k);return`<button data-g="${k}" id="g-${k}" aria-pressed="${cur===k}">${n} <small>${a}/${b}</small></button>`}).join('')}</div>`;
+const missed=(g='all')=>ALL.filter(x=>S.marks[x.id]===0&&(g==='all'||x.s.g===g)).map(x=>x.id);
+
+/* ---------- combobox: the button shows the choice, the list opens with a search box.
+   item = {v value, t text, n small text, k extra search words, deep: only listed while searching} */
+const CB={};let cbOpen=null;
+const combo=(id,label,ph,items,cur,pick)=>{CB[id]={label,ph,items,cur,pick};const c=items.find(x=>x.v===cur)||items[0];
+ return`<div class="cb" id="${id}"><button type="button" class="cbt" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${esc(c.t)}"><span>${esc(c.t)}</span>${c.n?`<small>${esc(c.n)}</small>`:''}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></button></div>`};
+const cbNorm=t=>t.toLowerCase().replace(/[^\p{L}\p{M}\p{N}&]+/gu,' ').trim();
+const cbFind=(items,q)=>{const w=cbNorm(q).split(' ').filter(Boolean);if(!w.length)return items.filter(x=>!x.deep);
+ const has=(t,x)=>{const h=cbNorm(t);return x.every(y=>h.includes(y))};
+ return[...items.filter(x=>has(x.t,w)),...items.filter(x=>!has(x.t,w)&&has(x.t+' '+(x.k||''),w))]};
+const cbClose=back=>{if(!cbOpen)return;const e=cbOpen;cbOpen=null;e.querySelector('.cbp')?.remove();const b=e.querySelector('.cbt');b.setAttribute('aria-expanded','false');if(back)b.focus({preventScroll:true})};
+const cbShow=(e,kb)=>{const o=CB[e.id],box=document.createElement('div');let l=[],at=0;cbClose();cbOpen=e;box.className='cbp';
+ box.innerHTML=`<input type="text" role="combobox" aria-expanded="true" aria-controls="${e.id}-l" aria-autocomplete="list" aria-label="ค้นหา${o.label}" placeholder="${o.ph}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><ul role="listbox" id="${e.id}-l" aria-label="${o.label}"></ul>`;
+ const inp=box.firstChild,ul=box.lastChild;e.append(box);e.firstChild.setAttribute('aria-expanded','true');
+ const mark=i=>{at=i;[...ul.children].forEach((x,k)=>x.classList.toggle('on',k===i&&l.length>0));const x=l.length&&ul.children[i];if(!x)return inp.removeAttribute('aria-activedescendant');inp.setAttribute('aria-activedescendant',x.id);
+  if(x.offsetTop<ul.scrollTop)ul.scrollTop=x.offsetTop-6;else if(x.offsetTop+x.offsetHeight>ul.scrollTop+ul.clientHeight)ul.scrollTop=x.offsetTop+x.offsetHeight-ul.clientHeight+6};
+ const list=()=>{l=cbFind(o.items,inp.value);ul.innerHTML=l.map((x,i)=>`<li role="option" id="${e.id}-${i}" data-v="${esc(x.v)}" aria-selected="${x.v===o.cur}"><b aria-hidden="true">${x.v===o.cur?'✓':''}</b><span>${esc(x.t)}</span>${x.n?`<small>${esc(x.n)}</small>`:''}</li>`).join('')||'<li class="none" role="presentation">ไม่พบ ลองพิมพ์คำอื่น</li>';
+  mark(inp.value.trim()?0:Math.max(0,l.findIndex(x=>x.v===o.cur)))};
+ const take=x=>{if(!x)return;const id=e.id;cbClose();o.pick(x.v);if(document.activeElement===document.body)document.querySelector(`#${id} .cbt`)?.focus({preventScroll:true})};
+ inp.oninput=list;ul.onmousemove=v=>{const x=v.target.closest('[role=option]');if(x&&!x.classList.contains('on'))mark([...ul.children].indexOf(x))};
+ ul.onmousedown=v=>v.preventDefault();ul.onclick=v=>{const x=v.target.closest('[role=option]');if(x)take(l[[...ul.children].indexOf(x)])};
+ box.onkeydown=v=>{if(v.isComposing)return;const n=l.length,d={ArrowDown:1,ArrowUp:-1}[v.key];
+  if(d&&n){v.preventDefault();mark((at+d+n)%n)}else if(v.key==='Enter'){v.preventDefault();take(l[at])}else if(v.key==='Escape'){v.preventDefault();cbClose(true)}else if(v.key==='Tab')cbClose(true)};
+ list();if(kb||matchMedia('(hover:hover) and (pointer:fine)').matches)inp.focus({preventScroll:true})}; // touch: the keyboard stays down until the search box is tapped
+document.addEventListener('pointerdown',v=>{if(cbOpen&&!cbOpen.contains(v.target))cbClose()});
+document.addEventListener('keydown',v=>{if(v.key==='Escape'&&cbOpen)return cbClose(true);
+ if(cbOpen||lb.open||v.ctrlKey||v.metaKey||v.altKey||/INPUT|TEXTAREA|SELECT/.test(v.target.tagName))return;
+ if(v.key==='/'){const e=app.querySelector('.cb');if(e){v.preventDefault();cbShow(e,true)}}
+ const k={ArrowLeft:'prev',ArrowRight:'next'}[v.key],b=k&&(document.getElementById('p-'+k)||document.getElementById('l-'+k));if(b&&!b.disabled){v.preventDefault();b.click()}});
+const cbBind=()=>app.querySelectorAll('.cb').forEach(e=>{const b=e.firstChild;b.onclick=v=>cbOpen===e?cbClose(true):cbShow(e,v.detail===0);b.onkeydown=v=>{if(v.key==='ArrowDown'&&cbOpen!==e){v.preventDefault();cbShow(e,true)}}});
+const groupItems=n=>[['all','ทุกหมวด'],...Object.entries(G)].map(([v,t])=>({v,t,n:n?.(v)}));
+const stations=()=>DATA.map(s=>({v:'st:'+s.id,t:s.title,n:G[s.g],k:G[s.g],deep:true}));
+const pickGroup=v=>{const st=v.startsWith('st:')&&ST[v.slice(3)];S.group=st?st.g:v;mkQueue();
+ if(st){const ids=st.items.map((_,i)=>st.id+'.'+i);S.queue=[...ids,...S.queue.filter(i=>!ids.includes(i))]}render()};
+const prog=()=>{const[a,b]=pct(S.group);return`<div class="pg" style="--w:${Math.round(100*a/b)}%">ตอบถูกแล้ว ${a} จาก ${b} ข้อ<i></i></div>`};
+const topCard=()=>`<div class="row top">${S.mode==='practice'?combo('cb-g','หมวด','พิมพ์ค้นหาหมวดหรือชื่อสถานี',[...groupItems(k=>pct(k).join('/')),...stations()],S.group,pickGroup)+prog()
+ :combo('cb-m','หมวดของข้อที่ยังไม่ได้','พิมพ์ค้นหาหมวด',groupItems(k=>missed(k).length+' ข้อ'),S.mg,v=>{S.mg=v;S.miss=null;S.draft='';S.shown=null;render()})}</div>`;
 
 /* ---------- practice + missed list share one card */
 const mkQueue=()=>{const pool=DATA.filter(s=>S.group==='all'||s.g===S.group);
  const fresh=[],rest=[];for(const s of shuffle(pool)){const ids=s.items.map((_,i)=>s.id+'.'+i);const todo=ids.filter(i=>S.marks[i]!==1);(todo.length?fresh:rest).push(...(todo.length?todo:ids))}
  S.queue=fresh.length?fresh:rest;S.pos=0;S.draft='';S.shown=null};
 const card=(id,i,n)=>{const x=IT[id],s=x.s;
- app.innerHTML=(S.mode==='practice'?chips(S.group):'')+`<div class="bar"><strong>${esc(s.title)}</strong><span class="muted">ข้อ ${i+1} จาก ${n}</span></div>
+ app.innerHTML=topCard()+`<div class="bar"><strong>${esc(s.title)}</strong><span class="muted">ข้อ ${i+1} จาก ${n}</span></div>
  <div class="st"><div>${fig(s,[x.it.pin])}<div class="row" style="margin-top:8px"><button id="zoom">ขยายภาพ</button></div></div>
  <form class="ask" id="f"><p class="q">${esc(x.it.q)}</p><label for="ans" class="muted">ตอบเป็นภาษาอังกฤษ ใช้ตัวย่อ a. v. n. m. ได้</label>
  <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${S.shown?'readonly':''}>
@@ -185,8 +242,8 @@ const card=(id,i,n)=>{const x=IT[id],s=x.s;
 const zoom=e=>{const f=app.querySelector('.fig');e.target.textContent=f.classList.toggle('zoom')?'ย่อภาพ':'ขยายภาพ'};
 const step=d=>{S.pos+=d;S.draft='';S.shown=null;if(S.mode==='practice'&&S.pos>=S.queue.length)mkQueue();render();scrollTo(0,0)};
 const practice=()=>{if(!S.queue.length||S.queue.some(i=>!IT[i])||S.pos>=S.queue.length)mkQueue();card(S.queue[S.pos],S.pos,S.queue.length)};
-const miss=()=>{if(!S.miss){S.miss=shuffle(missed());S.pos=0}
- if(S.pos>=S.miss.length){const m=missed().length;app.innerHTML=`<h2>${m?`ครบรอบแล้ว เหลืออีก ${m} ข้อ`:'ไม่มีข้อค้างแล้ว'}</h2><p>${m?'ข้อที่ตอบถูกในรอบนี้ออกจากรายการแล้ว':'ข้อที่ตอบผิดหรือกดดูเฉลย จะมารวมอยู่ตรงนี้ให้ทำซ้ำ'}</p><button class="go" id="again">${m?'ทำอีกรอบ':'ไปหน้าฝึก'}</button>`;
+const miss=()=>{if(!S.miss){S.miss=shuffle(missed(S.mg));S.pos=0}
+ if(S.pos>=S.miss.length){const m=missed(S.mg).length;app.innerHTML=topCard()+`<h2>${m?`ครบรอบแล้ว เหลืออีก ${m} ข้อ`:S.mg==='all'?'ไม่มีข้อค้างแล้ว':'หมวดนี้ไม่มีข้อค้างแล้ว'}</h2><p>${m?'ข้อที่ตอบถูกในรอบนี้ออกจากรายการแล้ว':'ข้อที่ตอบผิดหรือกดดูเฉลย จะมารวมอยู่ตรงนี้ให้ทำซ้ำ'}</p><button class="go" id="again">${m?'ทำอีกรอบ':'ไปหน้าฝึก'}</button>`;
   document.getElementById('again').onclick=()=>m?(S.miss=null,render()):go('practice');return}
  card(S.miss[S.pos],S.pos,S.miss.length)};
 
@@ -203,9 +260,9 @@ const exam=()=>{const E=S.exam;
   app.innerHTML=`<div class="set"><h2>สอบจำลองแบบเดินสถานี</h2><p style="margin:0">สถานีละ 2 ข้อ หมดเวลาแล้วไปสถานีถัดไปเอง ย้อนกลับไม่ได้ เฉลยอยู่ตอนจบ</p>
   <label for="sn">จำนวนสถานี<select id="sn">${o([[6,'6 สถานี'],[12,'12 สถานี'],[24,'24 สถานี']],S.set.n)}</select></label>
   <label for="ss">เวลาต่อสถานี<select id="ss">${o([[60,'60 วินาที'],[90,'90 วินาที'],[120,'120 วินาที'],[0,'ไม่จับเวลา']],S.set.sec)}</select></label>
-  <label for="sg">หัวข้อ<select id="sg">${o([['all','คละทั้งสามกลุ่ม'],...Object.entries(G)],S.set.g)}</select></label>
+  <div>หัวข้อ${combo('cb-e','หัวข้อ','พิมพ์ค้นหาหมวด',groupItems(),S.set.g,v=>{S.set.g=v;render()})}</div>
   <p class="muted">เวลาจริงในห้องสอบอาจต่างจากนี้ เลือกให้ใกล้กับที่อาจารย์แจ้ง</p><div><button class="go" id="go">เริ่มสอบ</button></div></div>`;
-  for(const[k,f,t]of[['sn','n',Number],['ss','sec',Number],['sg','g',String]])document.getElementById(k).onchange=e=>{S.set[f]=t(e.target.value);save()};
+  for(const[k,f,t]of[['sn','n',Number],['ss','sec',Number]])document.getElementById(k).onchange=e=>{S.set[f]=t(e.target.value);save()};
   document.getElementById('go').onclick=start;return}
  if(E.done)return report();
  const r=E.list[E.i],s=ST[r.s],its=r.q.map(q=>s.items[q]);
@@ -230,10 +287,19 @@ const src=r=>{const a=[r.r.length?R2(r.r):'',...r.w.map(([n,u])=>`<a href="${u}"
  return`<p class="muted">${a.length?'ที่มา: '+a.join(' · ')+(r.own?' + เพิ่มเองบางส่วน':''):r.key?'ตามเฉลยข้อสอบเก่า ไม่พบหน้านี้ในสไลด์':'เพิ่มเอง ไม่พบหน้านี้ในสไลด์'}</p>`};
 /* the real questions behind a row, with the original key */
 const qlink=(id,t)=>`<a href="${ML}#/q/${id}" target="_blank" rel="noopener">${t}</a>`;
-const asked=r=>r.it.length?`<details class="qs"><summary>โจทย์จริงและเฉลย ${r.it.length} ข้อ</summary><ul>${r.it.map(k=>{const[id,lab,q,a,f]=PAT.items[k];return`<li>${qlink(id,esc(lab))} ${esc(q)}<br><strong>เฉลย:</strong> ${f==='none'?'<em>ต้นฉบับไม่มีเฉลย</em>':esc(a)}${f==='ai'?' <em>(ต้นฉบับไม่มีเฉลย AI ร่างไว้)</em>':''}</li>`}).join('')}</ul></details>`:'';
+const asked=r=>r.it.length?`<details class="qs" ${S.pt.qs&&!S.pt.test?'open':''}><summary>โจทย์จริงและเฉลย ${r.it.length} ข้อ</summary><ul>${r.it.map(k=>{const[id,lab,q,a,f]=PAT.items[k];return`<li>${qlink(id,esc(lab))} ${esc(q)}<br><strong>เฉลย:</strong> ${f==='none'?'<em>ต้นฉบับไม่มีเฉลย</em>':esc(a)}${f==='ai'?' <em>(ต้นฉบับไม่มีเฉลย AI ร่างไว้)</em>':''}</li>`}).join('')}</ul></details>`:'';
 const pics=(l,cap=true)=>`<div class="ph">${l.map(([i,lab,c])=>`<button type="button" data-pic aria-haspopup="dialog"><img loading="lazy" src="${IMGS[i].src}" alt="ภาพข้อสอบ ${esc(lab)}"><span><strong>${esc(lab)}</strong>${c&&cap?`<br>${esc(c)}`:''}</span></button>`).join('')}</div>`;
-const bindPics=()=>app.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),[im,p]=lb.children;im.src=i.src;im.alt=i.alt;p.innerHTML=b.querySelector('span').innerHTML;lb.showModal()});
-const lb=document.getElementById('lb');lb.onclick=()=>lb.close(); // a click anywhere closes the big picture, Esc too
+/* past-exam pictures: one row that scrolls sideways, so the answers stay near the top */
+const strip=(l,cap)=>`<div class="strip ${l.length===1?'one':l.length===2?'two':l.length>4?'many':''}"><div class="sh"><span class="muted">รูปข้อสอบ ${l.length} รูป · กดรูปเพื่อขยาย</span>${l.length>4?'<span class="row"><button type="button" data-sc="-1" aria-label="เลื่อนไปรูปก่อนหน้า">‹</button><button type="button" data-sc="1" aria-label="เลื่อนไปรูปถัดไป">›</button></span>':''}</div>${pics(l,cap)}</div>`;
+const lb=document.getElementById('lb'),lbB=[...lb.querySelectorAll('button')];let lbL=[],lbI=0,lbT=null;
+const lbGo=i=>{const n=lbL.length;lbI=(i+n)%n;const b=lbL[lbI],m=b.querySelector('img'),im=lb.querySelector('img');im.src=m.src;im.alt=m.alt;lb.querySelector('p').innerHTML=b.querySelector('span').innerHTML+(n>1?`<br><small>${lbI+1} / ${n}</small>`:'');lbB.forEach(x=>x.hidden=n<2)};
+lbB.forEach((b,k)=>b.onclick=e=>{e.stopPropagation();lbGo(lbI+(k?1:-1))});
+lb.onclick=()=>lb.close(); // a click anywhere else closes the big picture, Esc too
+lb.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&lbL.length>1){e.preventDefault();lbGo(lbI+d)}};
+lb.addEventListener('touchstart',e=>{lbT=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+lb.addEventListener('touchend',e=>{if(!lbT||lbL.length<2||(window.visualViewport?.scale||1)>1.05)return;const c=e.changedTouches[0],x=c.clientX-lbT[0],y=c.clientY-lbT[1];lbT=null;if(Math.abs(x)>50&&Math.abs(x)>2*Math.abs(y)){e.preventDefault();lbGo(lbI+(x<0?1:-1))}});
+const bindPics=()=>{app.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>{lbL=[...b.closest('.ph').querySelectorAll('[data-pic]')];lbGo(lbL.indexOf(b));lb.showModal()});
+ app.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{const e=b.closest('.strip').querySelector('.ph');e.scrollBy({left:b.dataset.sc*e.clientWidth*.75,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})};
 const cohorts=t=>[...new Set(t.rows.flatMap(r=>r.c))].sort((a,b)=>b-a);
 const on=(k,f)=>{const e=document.getElementById(k);if(e)e.onclick=f};
 
@@ -250,18 +316,19 @@ const pattern=()=>{const s=S.pt;let l=plist(s.g);
  if(!l.some(t=>t.id===s.id))s.id=l[0].id;
  const tab=s.view==='table'&&(s.g==='para'||s.g==='path'),i=l.findIndex(t=>t.id===s.id),t=l[i];
  const hide=s.test&&(t.g==='para'||t.g==='path'),all=t.rows.every((_,k)=>open.has(k)),nq=t.rows.filter(r=>r.c.length).length,nm=(x,k)=>s.test&&(x.g==='para'||x.g==='path')?`เรื่องที่ ${k+1}`:x.name;
- const head=`<div class="row chips">${Object.entries(PG).map(([k,n])=>`<button data-pg="${k}" aria-pressed="${s.g===k}">${n} <small>${plist(k).length}</small></button>`).join('')}</div>
- <div class="row" style="margin-bottom:18px"><div class="row seg"><button id="p-read" aria-pressed="${!tab&&!s.test}">อ่าน</button><button id="p-test" aria-pressed="${!tab&&s.test}">ปิดเฉลย ลองตอบเอง</button>${s.g==='para'||s.g==='path'?`<button id="p-table" aria-pressed="${tab}">ตารางรวม</button>`:''}</div></div>`;
+ const secret=x=>s.test&&!tab&&(x.g==='para'||x.g==='path'); // names would give the answer away
+ const head=`<div class="row top">${combo('cb-p','หมวด',s.test&&!tab&&s.g!=='lab'&&s.g!=='gross'?'พิมพ์ค้นหาหมวด':'พิมพ์ค้นหาหมวดหรือชื่อเรื่อง',[...Object.entries(PG).map(([v,t])=>({v,t,n:plist(v).length+' เรื่อง'})),...Object.keys(PG).flatMap(plist).filter(x=>!secret(x)).map(x=>({v:'t:'+x.id,t:x.name,n:PG[x.g],k:x.sub,deep:true}))],s.g,
+  v=>{const x=PT[v.slice(2)];s.g=x?x.g:v;s.id=x?x.id:'';if(x){if(tab)s.test=false;s.view='one'}s.ord=[];open=new Set();render();scrollTo(0,0)})}<div class="row seg"><button id="p-read" aria-pressed="${!tab&&!s.test}">อ่าน</button><button id="p-test" aria-pressed="${!tab&&s.test}">ปิดเฉลย ลองตอบเอง</button>${s.g==='para'||s.g==='path'?`<button id="p-table" aria-pressed="${tab}">ตารางรวม</button>`:''}</div></div>`;
  if(tab){app.innerHTML=head+ptable(s.g);
  }else{app.innerHTML=head+`<div class="pt"><div class="tl">${l.map((x,k)=>`<button data-t="${x.id}" aria-current="${x.id===t.id}"><span>${esc(nm(x,k))}</span><small>${cohorts(x).length} รุ่น</small></button>`).join('')}</div>
  <div><label class="tsel">เลือกเรื่อง<select id="p-sel">${l.map((x,k)=>`<option value="${x.id}" ${x.id===t.id?'selected':''}>${esc(nm(x,k))}</option>`).join('')}</select></label>
  <h2>${hide&&!all?`เรื่องที่ ${i+1}: ดูรูปแล้วตอบให้ครบทุกข้อ`:esc(t.name)}</h2>${hide&&!all?'':`<p class="sub">${esc(t.sub)}${t.sub?' · ':''}ออกมาแล้วในรุ่น ${cohorts(t).map(c=>COH[c]).join(', ')}</p>`}
- ${pics(t.imgs,!s.test||all)}
+ ${strip(t.imgs,!s.test||all)}
  ${s.test?`<div class="row" style="margin-bottom:12px"><button id="p-all">${all?'ปิดเฉลยทั้งหมด':'เปิดเฉลยทั้งหมด'}</button></div>`:''}
- ${t.rows.map((r,k)=>`${!k&&nq?`<h3 class="gh">เคยออกสอบ ${nq} หัวข้อ</h3>`:''}${k===nq&&nq<t.rows.length?`<h3 class="gh n">ยังไม่เคยออก แต่ถามได้ ${t.rows.length-nq} หัวข้อ</h3>`:''}<div class="pr"><div>${esc(r.q)}${r.c.length?`<br><span class="tag">เคยถามรุ่น ${r.c.map(c=>COH[c]).join(', ')}</span>`:''}</div><div class="pa">${!s.test||open.has(k)?lines(r.a)+(r.f?`<p class="warn">ระวัง: ${esc(r.f)}</p>`:'')+src(r)+asked(r):`<button data-o="${k}">ดูคำตอบ</button>`}</div></div>`).join('')}
- <div class="pn">${i?`<button id="p-prev">← เรื่องก่อนหน้า<small>${esc(nm(l[i-1],i-1))}</small></button>`:'<span></span>'}<button class="go" id="p-next">${i+1<l.length?`เรื่องต่อไป →<small>${esc(nm(l[i+1],i+1))}</small>`:`กลับไปเรื่องแรก<small>${esc(nm(l[0],0))}</small>`}</button></div></div></div>`}
- const to=id=>{s.id=id;open=new Set();render();scrollTo(0,0)},upd=()=>{const y=scrollY;render();scrollTo(0,y)};
- app.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{s.g=b.dataset.pg;s.id='';s.ord=[];open=new Set();render()});
+ ${t.rows.map((r,k)=>`${!k&&nq?`<h3 class="gh">เคยออกสอบ ${nq} หัวข้อ${s.test?'':`<button type="button" id="p-qs" aria-pressed="${!!s.qs}">${s.qs?'ปิดโจทย์จริงทั้งหมด':'เปิดโจทย์จริงทุกข้อ'}</button>`}</h3>`:''}${k===nq&&nq<t.rows.length?`<h3 class="gh n">ยังไม่เคยออก แต่ถามได้ ${t.rows.length-nq} หัวข้อ</h3>`:''}<div class="pr"><div>${esc(r.q)}${r.c.length?`<br><span class="tag">เคยถามรุ่น ${r.c.map(c=>COH[c]).join(', ')}</span>`:''}</div><div class="pa">${!s.test||open.has(k)?lines(r.a)+(r.f?`<p class="warn">ระวัง: ${esc(r.f)}</p>`:'')+src(r)+asked(r):`<button data-o="${k}">ดูคำตอบ</button>`}</div></div>`).join('')}
+ <div class="pn">${i?`<button id="p-prev">← เรื่องก่อนหน้า<small>${esc(nm(l[i-1],i-1))}</small></button>`:'<span></span>'}<button class="go" id="p-next">${i+1<l.length?`เรื่องต่อไป →<small>${esc(nm(l[i+1],i+1))}</small>`:`กลับไปเรื่องแรก<small>${esc(nm(l[0],0))}</small>`}</button></div><p class="keys">คีย์ลัด: <kbd>←</kbd> <kbd>→</kbd> เปลี่ยนเรื่อง · <kbd>/</kbd> ค้นหา</p></div></div>`}
+ const to=id=>{s.id=id;open=new Set();render();scrollTo(0,0)},upd=()=>{const y=scrollY,x=app.querySelector('.strip .ph')?.scrollLeft||0;render();scrollTo(0,y);const e=app.querySelector('.strip .ph');if(e)e.scrollLeft=x};
+ on('p-qs',()=>{s.qs=!s.qs;upd()});
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>to(b.dataset.t));
  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{s.view='one';s.test=false;to(b.dataset.go)});
  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{open.add(+b.dataset.o);upd()});
@@ -295,7 +362,8 @@ const drawAll=()=>app.querySelectorAll('[data-im]').forEach(e=>e._pts&&draw(e,e.
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});document.fonts?.ready.then(()=>drawAll());
 const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===null)names=innerWidth>820?'all':'one';
  if(!['how','cmp'].includes(s.view)&&!LX[s.view])s.view='eso';const cur=LX[s.view];
- const head=`<div class="row chips"><button data-l="cmp" aria-pressed="${s.view==='cmp'}">Overall</button><button data-l="how" aria-pressed="${s.view==='how'}">วิธีดูทีละขั้น</button>${Object.entries(LES.sets).map(([k,n])=>`<button data-l="${first(k)}" aria-pressed="${cur?.g===k}">${n}</button>`).join('')}</div>`;
+ const head=`<div class="row top">${combo('cb-l','บทเรียน','พิมพ์ค้นหาอวัยวะหรือจุดบนภาพ',[{v:'cmp',t:'Overall',n:'เทียบคู่ที่สับสน',k:'เทียบข้างกัน'},{v:'how',t:'วิธีดูทีละขั้น'},...Object.entries(LES.sets).map(([v,t])=>({v,t,n:LES.list.filter(l=>l.g===v).length+' บท'})),
+  ...LES.list.map(l=>({v:'l:'+l.id,t:l.name,n:LES.sets[l.g],k:l.views.flatMap(v=>v.p.map(p=>p[2])).join(' '),deep:true}))],cur?cur.g:s.view,v=>goL(v.startsWith('l:')?v.slice(2):LES.sets[v]?first(v):v))}</div>`;
  const link=(id,t)=>`<button data-l="${id}">${t}</button>`;
  if(s.view==='how')app.innerHTML=head+`<h2>เห็นภาพแล้วถามตัวเองตามลำดับนี้</h2><ol class="how">
  <li><strong>มีช่องกลาง (lumen) หรือผิวเยื่อบุไหม</strong><br>ไม่มี เป็นเนื้อทึบ = ตับหรือต่อม<div class="row">${link('liver','แผ่นเซลล์ + central vein → Liver')}${link('panc','acini + islet → Pancreas')}${link('saliv','acini ไม่มี islet → Salivary gland')}</div></li>
@@ -305,9 +373,9 @@ const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===n
  <li><strong>ไม่มี villi แล้วมี goblet cell ไหม</strong><br>มี = ลำไส้ใหญ่ · ไม่มี = stomach หรือ gallbladder<div class="row">${link('colon','crypt ยาว + taenia coli → Colon')}${link('app','lymphoid รอบวง → Appendix')}${link('fundus','pit + gland → Stomach')}${link('gb','รอยพับลึก ไม่มี gland → Gallbladder')}</div></li></ol>`;
  else if(s.view==='cmp')app.innerHTML=head+`<h2>คู่ที่สับสนบ่อย</h2>`+LES.cmp.map(([t,q,l])=>`<section><h3 style="margin:0 0 4px;font-size:20px">${t}</h3><p class="muted" style="margin-bottom:10px">${q}</p><div class="cmp">${l.map(([id,v,c,p,n])=>`<figure>${figC(LX[id].views[v],p)}<figcaption><strong>${n||LX[id].name}</strong><br>${c}<br><button data-l="${id}" data-v="${v}" style="margin-top:6px">เปิดบทเรียน</button></figcaption></figure>`).join('')}</div></section>`).join('');
  else{if(s.v>=cur.views.length)s.v=0;const v=cur.views[s.v];if(s.p>=v.p.length)s.p=0;const p=v.p[s.p],sib=LES.list.filter(l=>l.g===cur.g),quiz=names==='none';
-  app.innerHTML=head+`<div class="row" style="margin-bottom:14px">${sib.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===cur.id}" ${l.id===cur.id?'style="border-color:var(--selline);border-width:2px;background:var(--sel);background-origin:border-box;font-weight:700"':''}>${esc(l.name)}</button>`).join('')}</div>
+  app.innerHTML=head+`<div class="row hs" style="margin-bottom:14px">${sib.map(l=>`<button data-l="${l.id}" aria-pressed="${l.id===cur.id}" ${l.id===cur.id?'style="border-color:var(--selline);border-width:2px;background:var(--sel);background-origin:border-box;font-weight:700"':''}>${esc(l.name)}</button>`).join('')}</div>
   <h2>${esc(cur.name)}</h2><p class="key">${esc(cur.key)}</p>
-  ${cur.views.length>1?`<div class="row" style="margin-bottom:10px">${cur.views.map((x,i)=>`<button data-vw="${i}" aria-pressed="${i===s.v}" ${i===s.v?'style="background:var(--sel);border-color:var(--selline);font-weight:600"':''}>ภาพ ${i+1}: ${esc(x.t)}</button>`).join('')}</div>`:''}
+  ${cur.views.length>1?`<div class="row hs" style="margin-bottom:10px">${cur.views.map((x,i)=>`<button data-vw="${i}" aria-pressed="${i===s.v}" ${i===s.v?'style="background:var(--sel);border-color:var(--selline);font-weight:600"':''}>ภาพ ${i+1}: ${esc(x.t)}</button>`).join('')}</div>`:''}
   <div class="st"><div>${figL(v,s.p,quiz?'none':names)}<div class="row" style="margin-top:8px"><button id="l-names">${names==='all'?'โชว์เฉพาะจุดที่กำลังเรียน':'โชว์ชื่อทุกจุดบนภาพ'}</button><button id="l-quiz">${quiz?'เปิดชื่อ':'ซ่อนชื่อ ลองทายเอง'}</button><span class="muted">${srcLink(v.src)}</span></div></div>
   <div class="ask"><p class="muted">จุดที่ ${s.p+1} จาก ${v.p.length}</p>${quiz&&!names2.has(s.p)?`<p class="nm">จุดนี้คืออะไร</p><p>${esc(p[3])}</p><button id="l-show">ดูชื่อ</button>`:`<p class="nm">${esc(p[2])}</p><p><strong>ดูยังไง:</strong> ${esc(p[3])}</p>${p[4]?`<p><strong>จำไว้:</strong> ${esc(p[4])}</p>`:''}`}
   <div class="row" style="margin-top:12px"><button id="l-prev" ${s.p||s.v?'':'disabled'}>ก่อนหน้า</button><button class="go" id="l-next">${s.p+1<v.p.length?'จุดต่อไป':s.v+1<cur.views.length?'ไปภาพต่อไป':'ไปอวัยวะต่อไป'}</button></div>
@@ -329,10 +397,10 @@ const figC=(v,p)=>{const im=IMGS[v.im],q=v.p[p],x=q[0]*im.w/100,y=q[1]*im.h/100,
 
 /* ---------- shell */
 const go=m=>{if(m===S.mode&&m!=='miss')return;S.mode=m;S.pos=0;S.draft='';S.shown=null;S.miss=null;if(m==='practice')S.queue=[];render()};
-const render=()=>{clearInterval(tick);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.m===S.mode));
+const render=()=>{clearInterval(tick);cbOpen=null;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.m===S.mode));const nv=document.getElementById('nav'),nb=nv.querySelector('[aria-current=true]');nv.scrollLeft=nb.offsetLeft-nv.offsetLeft-60;
  document.getElementById('tab-miss').textContent=`ข้อที่ยังไม่ได้ (${missed().length})`;
  ({pattern,learn,practice,exam,miss})[S.mode]();
- app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{S.group=b.dataset.g;mkQueue();render()});save()};
+ cbBind();app.querySelectorAll('.hs').forEach(e=>{const b=e.querySelector('[aria-pressed=true]');if(b)e.scrollLeft=b.offsetLeft-e.offsetLeft-40});save()};
 document.getElementById('nav').onclick=e=>{const m=e.target.dataset?.m;if(m)go(m)};
 for(const id in S.marks)if(!IT[id])delete S.marks[id];
 if(S.miss&&S.miss.some(i=>!IT[i]))S.miss=null;
