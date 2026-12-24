@@ -122,7 +122,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 
 /* ---------- saved state: marks = {itemId: 1 correct | 0 not yet} */
 const KEY='gi-ospe-spot-v1';
-let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'eso',v:0,p:0},group:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
+let S={mode:'pattern',pt:{g:'para',id:'',test:false,view:'one',ord:[]},ln:{view:'cmp',v:0,p:0},group:'all',marks:{},queue:[],pos:0,draft:'',shown:null,miss:null,exam:null,set:{n:12,sec:90,g:'all'}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o)S={...S,...o}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
@@ -295,7 +295,7 @@ const drawAll=()=>app.querySelectorAll('[data-im]').forEach(e=>e._pts&&draw(e,e.
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(drawAll,120)});document.fonts?.ready.then(()=>drawAll());
 const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;if(names===null)names=innerWidth>820?'all':'one';
  if(!['how','cmp'].includes(s.view)&&!LX[s.view])s.view='eso';const cur=LX[s.view];
- const head=`<div class="row chips"><button data-l="how" aria-pressed="${s.view==='how'}">วิธีดูทีละขั้น</button>${Object.entries(LES.sets).map(([k,n])=>`<button data-l="${first(k)}" aria-pressed="${cur?.g===k}">${n}</button>`).join('')}<button data-l="cmp" aria-pressed="${s.view==='cmp'}">เทียบข้างกัน</button></div>`;
+ const head=`<div class="row chips"><button data-l="cmp" aria-pressed="${s.view==='cmp'}">Overall</button><button data-l="how" aria-pressed="${s.view==='how'}">วิธีดูทีละขั้น</button>${Object.entries(LES.sets).map(([k,n])=>`<button data-l="${first(k)}" aria-pressed="${cur?.g===k}">${n}</button>`).join('')}</div>`;
  const link=(id,t)=>`<button data-l="${id}">${t}</button>`;
  if(s.view==='how')app.innerHTML=head+`<h2>เห็นภาพแล้วถามตัวเองตามลำดับนี้</h2><ol class="how">
  <li><strong>มีช่องกลาง (lumen) หรือผิวเยื่อบุไหม</strong><br>ไม่มี เป็นเนื้อทึบ = ตับหรือต่อม<div class="row">${link('liver','แผ่นเซลล์ + central vein → Liver')}${link('panc','acini + islet → Pancreas')}${link('saliv','acini ไม่มี islet → Salivary gland')}</div></li>
