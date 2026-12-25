@@ -47,7 +47,7 @@
         "portal hypertension"
       ],
       "case": "สถานีกายวิภาค 2 กรณี portal hypertension แผนภาพร่างกายมีกรอบ A–D ชี้ตำแหน่งของ portosystemic collateral circulation",
-      "key_concept": "portal HT: hematemesis (varices), splenomegaly, caput medusae, hemorrhoids",
+      "key_concept": "portal HT: esophageal varices (แตก = hematemesis), splenomegaly, caput medusae, hemorrhoids",
       "image": "img/GI-50-OSPE-002.jpg",
       "image_caption": "แผนภาพการไหลเวียน portosystemic",
       "items": [
@@ -56,16 +56,17 @@
           "prompt": "พยาธิสภาพที่ “A” เรียกว่าอะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "hematemesis",
-            "haematemesis",
             "esophageal varices",
+            "esophageal varix",
+            "oesophageal varices",
             "varices"
           ],
-          "key_text": "Hematemesis",
+          "key_text": "Esophageal varices",
           "source_key": "Hematemesis",
-          "explanation": "varices ของ esophagus แตก → อาเจียนเป็นเลือด",
           "key_image": "img/GI-50-OSPE-002b-key.jpg",
-          "key_image_caption": "รูปในเฉลย: portosystemic anastomoses และอาการ (hematemesis, splenomegaly, caput medusae, hemorrhoids)"
+          "key_image_caption": "รูปในเฉลย: portosystemic anastomoses และอาการ (hematemesis, splenomegaly, caput medusae, hemorrhoids)",
+          "new_key": "Esophageal varices",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: โจทย์ถามพยาธิสภาพ คำตอบคือ varices ส่วน hematemesis เป็นอาการที่ตามมาเมื่อ varices แตก\n• อ่านต่อ: L1B หน้า 17"
         },
         {
           "id": "2.2",
@@ -78,7 +79,8 @@
           "source_key": "Splenomegaly",
           "explanation": "เลือดดำคั่งในม้าม (splenic vein ↔ portal vein)"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 3,
@@ -369,40 +371,44 @@
         "histology",
         "jejunum"
       ],
-      "case": "สถานีห้องปฏิบัติการ 4 H&E ของลำไส้เล็ก 2 ภาพ A: villi ที่มี lamina propria หนาแน่น B: ผนังทั้งชั้นกำลังขยายต่ำ มีลูกศรชี้ transverse fold (ไม่ใช่ภาพจริงทั้งหมด)",
-      "key_concept": "jejunum: villi สูง + plicae circulares",
+      "case": "สถานีห้องปฏิบัติการ 4 H&E 2 ภาพ A: เยื่อบุกำลังขยายสูง B: ผนังทั้งชั้นกำลังขยายต่ำ มีลูกศรชี้รอยพับ (ไม่ใช่ภาพจริงทั้งหมด)",
+      "key_concept": "stomach: pits + rugae",
       "image": "img/GI-50-OSPE-010.jpg",
-      "image_caption": "ลำไส้เล็ก A และ B (H&E)",
+      "image_caption": "ภาพ A และ B (H&E)",
       "items": [
         {
           "id": "4.1",
           "prompt": "อวัยวะในภาพ A คืออะไร (ระบุให้เฉพาะเจาะจง) (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "jejunum",
-            "jejunum of small intestine",
-            "jejunum of the small intestine"
+            "stomach",
+            "pylorus",
+            "pylorus of stomach",
+            "pyloric stomach",
+            "stomach pylorus"
           ],
-          "key_text": "Jejunum of small intestine",
+          "key_text": "Stomach (pylorus)",
           "source_key": "Jejunum of small intestine",
-          "explanation": "villi สูงเรียวและ plicae circulares เด่น"
+          "new_key": "Stomach (pylorus)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ภาพต้นฉบับมีป้าย rugae และ pits ซ่อนอยู่ใต้กล่องขาว จึงเป็นกระเพาะ ไม่ใช่ jejunum\n• อ่านต่อ: L2 หน้า 28"
         },
         {
           "id": "4.2",
           "prompt": "ส่วนที่ลูกศรชี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "plicae circulares",
-            "plica circularis",
-            "plicae circularis",
-            "circular folds",
-            "valves of kerckring"
+            "rugae",
+            "gastric rugae",
+            "rugal fold",
+            "gastric folds"
           ],
-          "key_text": "Plicae circulares",
+          "key_text": "Rugae",
           "source_key": "Plicae circulares",
-          "explanation": "รอยพับถาวรของ mucosa + submucosa"
+          "new_key": "Rugae",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ภาพต้นฉบับมีป้าย rugae ซ่อนอยู่ใต้กล่องขาว เป็นรอยพับของกระเพาะ ส่วน plicae circulares เป็นของลำไส้เล็ก\n• อ่านต่อ: L2 หน้า 21"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 11,
@@ -451,24 +457,23 @@
         "histology",
         "gastroesophageal junction"
       ],
-      "case": "สถานีห้องปฏิบัติการ 6 H&E ที่รอยต่อ: เยื่อบุที่มีต่อม (ซ้าย) ต่อกับเยื่อบุชนิดอื่น มีแถบขาวของชั้นกล้ามเนื้อบางที่ลูกศรชี้ (ไม่ใช่ภาพจริงทั้งหมด)",
-      "key_concept": "GE junction · muscularis mucosae",
+      "case": "สถานีห้องปฏิบัติการ 6 H&E ของผนังทางเดินอาหาร มีลูกศรชี้ชั้นกล้ามเนื้อบาง (ไม่ใช่ภาพจริงทั้งหมด)",
+      "key_concept": "esophagus: stratified squamous + submucosal gland · muscularis mucosae",
       "image": "img/GI-50-OSPE-012.jpg",
-      "image_caption": "รอยต่อหลอดอาหาร–กระเพาะ (H&E)",
+      "image_caption": "ผนังทางเดินอาหาร (H&E)",
       "items": [
         {
           "id": "6.1",
           "prompt": "อวัยวะนี้คืออะไร (ระบุให้เฉพาะเจาะจง) (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "gastroesophageal junction",
-            "ge junction",
-            "gastric of stomach",
-            "stomach"
+            "esophagus",
+            "oesophagus"
           ],
-          "key_text": "Gastroesophageal junction / gastric (cardia) of stomach",
+          "key_text": "Esophagus",
           "source_key": "Gastroesophageal junction / Gastric of stomach",
-          "explanation": "รอยต่อ esophagus (stratified squamous) กับกระเพาะ (columnar)"
+          "new_key": "Esophagus",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ทั้งภาพมีแต่ stratified squamous epithelium และมีต่อมใน submucosa ไม่เห็นเยื่อบุกระเพาะ จึงไม่ใช่รอยต่อ\n• อ่านต่อ: L2 หน้า 14, 15"
         },
         {
           "id": "6.2",
@@ -482,7 +487,8 @@
           "source_key": "Muscularis mucosae",
           "explanation": "ชั้นกล้ามเนื้อเรียบบางที่ฐาน mucosa"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 13,
