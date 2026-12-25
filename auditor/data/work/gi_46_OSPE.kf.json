@@ -11,8 +11,8 @@
         "blood supply"
       ],
       "case": "สถานีอวัยวะ 1 กระเพาะแยกออกมามองจากด้านหน้า มีหลอดอาหารส่วนล่างอยู่ด้านบน: A ชี้ปลายส่วนปลายของกระเพาะที่แคบทางซ้ายของภาพ B ชี้ขอบโค้งนูนด้านนอกทางขวาใกล้ส่วนบนของ body",
-      "key_concept": "pyloric sphincter · left gastric artery (ตามเฉลย)",
-      "answer_status": "disputed",
+      "key_concept": "pyloric sphincter · fundus = short gastric a.",
+      "answer_status": "corrected",
       "image": "img/GI-46-OSPE-001.jpg",
       "image_caption": "กระเพาะอาหารและจุด A, B",
       "items": [
@@ -34,14 +34,15 @@
           "prompt": "จงบอกชื่อเส้นเลือดที่มาเลี้ยงที่ B (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "left gastric artery",
-            "left gastric a.",
-            "left gastric"
+            "short gastric artery",
+            "short gastric arteries",
+            "short gastric a.",
+            "short gastric"
           ],
-          "key_text": "Left gastric artery",
+          "key_text": "Short gastric artery",
           "source_key": "Left gastric artery",
-          "explanation": "left gastric a. (แขนงจาก celiac trunk) เลี้ยง lesser curvature และหลอดอาหารส่วนล่าง",
-          "audit_note": "ตำแหน่ง B ในรูปอยู่ฝั่งโค้งนูนด้านนอก (greater curvature) ซึ่งกายวิภาคเลี้ยงด้วยแขนงจาก splenic a. (short gastric / left gastro-omental) ส่วน left gastric เลี้ยง lesser curvature · ใช้ตามเฉลยต้นฉบับ แต่ให้ตรวจซ้ำกับ atlas"
+          "new_key": "Short gastric artery",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: B ชี้ fundus ด้าน greater curvature ซึ่งเลี้ยงโดย short gastric a. (แขนงของ splenic a.) ส่วน left gastric a. เลี้ยง lesser curvature\n• อ่านต่อ: L1B หน้า 8"
         }
       ]
     },
@@ -270,28 +271,29 @@
         "stomach",
         "histology"
       ],
-      "case": "สถานีจุลกายวิภาค 8 H&E กำลังขยายต่ำของผนังกระเพาะ: mucosal fold มี pit และต่อมยาว submucosa แตกแขนง และชั้นกล้ามเนื้อ",
-      "key_concept": "กระเพาะส่วน fundus: gastric pits สั้น + fundic glands ยาว (chief/parietal cells)",
+      "case": "สถานีจุลกายวิภาค 8 H&E กำลังขยายต่ำของผนังทางเดินอาหาร",
+      "key_concept": "gastroduodenal junction: pyloric sphincter หนา + Brunner's glands ฝั่ง duodenum",
       "image": "img/GI-46-OSPE-008.jpg",
-      "image_caption": "กระเพาะอาหาร (H&E กำลังต่ำ)",
+      "image_caption": "ผนังทางเดินอาหาร (H&E กำลังต่ำ)",
       "items": [
         {
           "id": "8.1",
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "stomach fundus",
-            "fundus",
-            "fundic gland",
-            "fundic",
-            "gastric fundus",
-            "stomach (fundus)"
+            "gastroduodenal junction",
+            "pyloric sphincter",
+            "pylorus",
+            "gastro-duodenal junction",
+            "pyloroduodenal junction"
           ],
-          "key_text": "Stomach (fundus)",
+          "key_text": "Gastroduodenal junction (pyloric sphincter)",
           "source_key": "Stomach (fundus)",
-          "explanation": "กระเพาะส่วน fundus: gastric pits สั้น + fundic glands ยาว (chief/parietal cells)"
+          "new_key": "Gastroduodenal junction (pyloric sphincter)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: มีกล้ามเนื้อหูรูดหนาเป็นก้อน และมี Brunner's glands อยู่ฝั่งเดียว คือรอยต่อ pylorus กับ duodenum\n• อ่านต่อ: L2 หน้า 27, 28"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 9,
@@ -300,8 +302,8 @@
         "stomach",
         "histology"
       ],
-      "case": "สถานีจุลกายวิภาค 9 H&E กำลังขยายต่ำของผนังกระเพาะ: เยื่อบุสูงมี pit ลึกและต่อมเรียงชิด อยู่เหนือชั้นกล้ามเนื้อหนาสีชมพู",
-      "key_concept": "กระเพาะส่วน cardia: gastric pits ลึก, cardiac glands (mucous) หนาแน่น",
+      "case": "สถานีจุลกายวิภาค 9 H&E กำลังขยายต่ำของผนังทางเดินอาหาร",
+      "key_concept": "fundus/body: pit สั้น gland ยาว",
       "image": "img/GI-46-OSPE-009.jpg",
       "image_caption": "กระเพาะอาหาร (H&E กำลังต่ำ)",
       "items": [
@@ -310,18 +312,20 @@
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "stomach cardia",
-            "cardia",
-            "cardiac gland",
-            "cardiac",
-            "gastric cardia",
-            "stomach (cardia)"
+            "stomach",
+            "fundus of stomach",
+            "body of stomach",
+            "stomach fundus",
+            "stomach body",
+            "fundus"
           ],
-          "key_text": "Stomach (cardia)",
+          "key_text": "Stomach (fundus/body)",
           "source_key": "Stomach (cardia)",
-          "explanation": "กระเพาะส่วน cardia: gastric pits ลึก, cardiac glands (mucous) หนาแน่น"
+          "new_key": "Stomach (fundus/body)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: gastric pits สั้นและ gland ยาว เป็นลักษณะของ fundus/body ไม่ใช่ cardia\n• อ่านต่อ: L2 หน้า 21"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 10,
@@ -356,24 +360,26 @@
         "salivary gland",
         "histology"
       ],
-      "case": "สถานีจุลกายวิภาค 11 H&E: acini ของเซลล์ serous สีม่วงเข้มเรียงแน่น มี intralobular duct เล็ก",
-      "key_concept": "ต่อมน้ำลายที่มี serous acini ล้วน",
+      "case": "สถานีจุลกายวิภาค 11 H&E: acini ของเซลล์ serous เรียงแน่น มี duct เล็ก",
+      "key_concept": "pancreas: serous acini ยอดชมพู ไม่มี striated duct",
       "image": "img/GI-46-OSPE-011.jpg",
-      "image_caption": "ต่อมน้ำลาย (H&E)",
+      "image_caption": "ต่อม (H&E)",
       "items": [
         {
           "id": "11.1",
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "parotid gland",
-            "parotid"
+            "pancreas",
+            "exocrine pancreas"
           ],
-          "key_text": "Parotid gland",
+          "key_text": "Pancreas",
           "source_key": "Parotid gland",
-          "explanation": "ต่อมน้ำลายที่มี serous acini ล้วน"
+          "new_key": "Pancreas",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: acini มียอดเซลล์ชมพู (zymogen granules) และไม่มี striated duct จึงเป็น pancreas ไม่ใช่ parotid\n• อ่านต่อ: L2 หน้า 50"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 12,
@@ -382,25 +388,26 @@
         "salivary gland",
         "histology"
       ],
-      "case": "สถานีจุลกายวิภาค 12 H&E: acini ผสมระหว่าง serous (ม่วงเข้ม) และ mucous (ซีด) มี serous demilune เซลล์ไขมันกระจาย และท่อ",
-      "key_concept": "ต่อมน้ำลาย mixed (serous > mucous) มี serous demilunes",
+      "case": "สถานีจุลกายวิภาค 12 H&E: acini สีเข้ม มีเซลล์ไขมันกระจาย และท่อ",
+      "key_concept": "parotid: serous ล้วน + fat cells",
       "image": "img/GI-46-OSPE-012.jpg",
-      "image_caption": "ต่อมน้ำลาย (H&E)",
+      "image_caption": "ต่อม (H&E)",
       "items": [
         {
           "id": "12.1",
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "submandibular gland",
-            "submandibular",
-            "submaxillary gland"
+            "parotid gland",
+            "parotid"
           ],
-          "key_text": "Submandibular gland",
+          "key_text": "Parotid gland",
           "source_key": "Submandibular gland",
-          "explanation": "ต่อมน้ำลาย mixed (serous > mucous) มี serous demilunes"
+          "new_key": "Parotid gland",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: acini เป็น serous ล้วนและมี fat cells แทรก ไม่มีส่วน mucous แบบ submandibular\n• อ่านต่อ: L2 หน้า 11, 12"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 13,
@@ -821,7 +828,7 @@
       ],
       "case": "สถานีปรสิตวิทยา 22 gravid proglottid ย้อมสี 2 อัน: A มี uterus ตรงกลางและแขนงด้านข้างหนา ค่อนข้างน้อย B มี uterus และแขนงด้านข้างละเอียดจำนวนมาก",
       "key_concept": "T. solium (หมู; proglottid แขนงน้อย) vs T. saginata (วัว; แขนงมาก)",
-      "answer_status": "disputed",
+      "answer_status": "corrected",
       "image": "img/GI-46-OSPE-022.jpg",
       "image_caption": "proglottid A และ B (ย้อมสี)",
       "items": [
@@ -857,15 +864,15 @@
           "accepted": [
             "small intestine",
             "small bowel",
+            "human small intestine",
+            "jejunum",
             "ลำไส้เล็ก",
-            "หมู",
-            "pig",
-            "pork"
+            "ลำไส้เล็กของคน"
           ],
-          "key_text": "หมู (ตามลายมือเฉลย) — ตัวเต็มวัยอยู่ลำไส้เล็กของคน",
+          "key_text": "Small intestine ของคน (jejunum)",
           "source_key": "หมู",
-          "explanation": "ตัวเต็มวัย T. solium อยู่ลำไส้เล็กของคน (definitive host) · ตัวอ่อน cysticercus อยู่ในกล้ามเนื้อของหมู (intermediate host) และบางครั้งคน",
-          "audit_note": "ลายมือเฉลยเขียน 'หมู' (น่าจะหมายถึงโฮสต์กลาง) แต่ habitat ของตัวเต็มวัยคือลำไส้เล็กของคน จึงรับทั้งสองแบบ"
+          "new_key": "Small intestine ของคน (jejunum)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: proglottid มาจากตัวเต็มวัย ซึ่งอยู่ในลำไส้เล็กของคน (definitive host) ส่วนหมูเป็น intermediate host ที่มี cysticercus\n• อ่านต่อ: L18A หน้า 49, 55"
         },
         {
           "id": "22.4",
@@ -876,15 +883,14 @@
             "raw pork",
             "cysticercus",
             "cysticerci",
-            "กินไข่",
-            "ตัวอ่อน",
-            "เนื้อหมู",
-            "กินหมู"
+            "เม็ดสาคู",
+            "เนื้อหมูดิบ",
+            "หมูดิบ"
           ],
-          "key_text": "กินไข่ / ตัวอ่อนของพยาธิเข้าไป (ในหมู)",
+          "key_text": "กินเนื้อหมูดิบหรือสุกๆ ดิบๆ ที่มี cysticercus (เม็ดสาคู)",
           "source_key": "(หมู) กินไข่ / ตัวอ่อน พยาธิ เข้าไป",
-          "explanation": "กินเนื้อหมูดิบหรือสุกๆ ดิบๆ ที่มี cysticercus → พยาธิตัวเต็มวัยในลำไส้ · กินไข่ปนเปื้อน → cysticercosis",
-          "audit_note": "ลายมือเฉลยมีคำว่า 'หมู' เขียนแทรกด้วยเครื่องหมายแทรกคำ ตำแหน่งที่แทรกไม่ชัด"
+          "new_key": "กินเนื้อหมูดิบหรือสุกๆ ดิบๆ ที่มี cysticercus (เม็ดสาคู)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: กิน cysticercus ในเนื้อหมูดิบ = taeniasis (ตัวเต็มวัยในลำไส้) ส่วนการกินไข่ทำให้เกิด cysticercosis\n• อ่านต่อ: L18A หน้า 54"
         }
       ]
     },
@@ -896,7 +902,7 @@
       ],
       "case": "สถานีปรสิตวิทยา 23 (กล้องจุลทรรศน์ ปรับ fine adjustment) cyst กลมผนังหนา ขนาด 15–20 µm เห็นนิวเคลียสวงแหวนเล็กหลายอัน (4 อันขึ้นไป) ที่ความลึกต่างกัน",
       "key_concept": "E. coli cyst: nuclei สูงสุด 8 · chromatoid body ปลายแหลม · commensal",
-      "answer_status": "disputed",
+      "answer_status": "corrected",
       "image": "img/GI-46-OSPE-023.jpg",
       "image_caption": "cyst ของโปรโตซัว (ไม่ย้อมสี)",
       "items": [
@@ -944,21 +950,19 @@
           "prompt": "Protozoa ชนิดนี้สามารถทำให้เกิดอาการหรือโรคอะไรได้บ้าง (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "diarrhea",
-            "watery diarrhea",
-            "nausea",
-            "vomiting",
-            "ถ่ายเหลว",
-            "คลื่นไส้",
-            "nonpathogenic",
             "non-pathogenic",
+            "nonpathogenic",
+            "non pathogenic",
             "commensal",
-            "asymptomatic"
+            "ไม่ก่อโรค",
+            "ไม่ทำให้เกิดโรค",
+            "not pathogenic",
+            "harmless"
           ],
-          "key_text": "ถ่ายเหลวเป็นน้ำ คลื่นไส้อาเจียน",
+          "key_text": "ไม่ก่อโรค (non-pathogenic)",
           "source_key": "ถ่ายเหลวเป็นน้ำ คลื่นไส้อาเจียน",
-          "explanation": "จริงๆ E. coli เป็น commensal ไม่ก่อโรค (non-pathogenic) · ผู้เฉลยตอบอาการทางเดินอาหาร",
-          "audit_note": "E. coli (ameba) ตามตำราเป็น commensal ไม่ก่อโรค แต่เฉลยต้นฉบับตอบอาการทางเดินอาหาร จึงรับทั้งสองแบบ"
+          "new_key": "ไม่ก่อโรค (non-pathogenic)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: Entamoeba coli ไม่ทำให้เกิดโรค ตัวที่ก่อโรคคือ E. histolytica\n• อ่านต่อ: L18B หน้า 22"
         }
       ]
     },

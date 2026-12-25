@@ -96,7 +96,8 @@ select{border:1px solid var(--line);border-radius:10px;background:var(--field);c
 .pa{font-size:18px}.pa p+p{margin-top:2px}.pa .muted{margin-top:6px}
 .qs{margin-top:8px;font-size:15px}.qs summary{cursor:pointer;color:var(--soft);font-weight:600;padding:4px 0;width:fit-content}
 .qs ul{list-style:none;margin:4px 0 0;padding:0;border-left:3px solid var(--selline)}.qs li{padding:6px 0 6px 12px}.qs li+li{border-top:1px solid var(--line)}
-.qs a{font-weight:600;white-space:nowrap}.qs em{font-style:normal;color:var(--no)}
+.qs a{font-weight:600;white-space:nowrap}.ain{margin-top:8px;padding:8px 12px;border-left:3px solid var(--no);background:var(--p2);font-size:15px}.ain p{margin:0 0 3px}.ain strong{color:var(--no)}
+.qs em{font-style:normal;color:var(--no)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.pn button{line-height:1.35;padding:10px 16px}.pn button small{display:block;font-weight:400;opacity:.85}.pn button:first-child{text-align:left}.pn button:last-child{text-align:right}
 .warn{color:var(--no);font-size:15px;margin-top:6px!important}
 .tw{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:82vh}
@@ -290,8 +291,9 @@ const R2=r=>rlink(r.map(x=>x.split(':')));
 const src=r=>{const a=[r.r.length?R2(r.r):'',...r.w.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`)].filter(Boolean);
  return`<p class="muted">${a.length?'ที่มา: '+a.join(' · ')+(r.own?' + เพิ่มเองบางส่วน':''):r.key?'ตามเฉลยข้อสอบเก่า ไม่พบหน้านี้ในสไลด์':'เพิ่มเอง ไม่พบหน้านี้ในสไลด์'}</p>`};
 /* the real questions behind a row, with the original key */
+const aiN=n=>`<div class="ain"><p><strong>${esc(n.t)}</strong></p>${n.o?`<p>เฉลยเดิม: ${esc(n.o)}</p>`:''}${n.a?`<p>ควรเป็น: <strong>${esc(n.a)}</strong></p>`:''}<p>เหตุผล: ${esc(n.w)}</p>${n.r.length?`<p>ไปอ่าน: ${R2(n.r)}</p>`:''}</div>`;
 const qlink=(id,t)=>`<a href="${ML}#/q/${id}" target="_blank" rel="noopener">${t}</a>`;
-const asked=r=>r.it.length?`<details class="qs" ${S.pt.qs&&!S.pt.test?'open':''}><summary>โจทย์จริงและเฉลย ${r.it.length} ข้อ</summary><ul>${r.it.map(k=>{const[id,lab,q,a,f]=PAT.items[k];return`<li>${qlink(id,esc(lab))} ${esc(q)}<br><strong>เฉลย:</strong> ${f==='none'?'<em>ต้นฉบับไม่มีเฉลย</em>':esc(a)}${f==='ai'?' <em>(ต้นฉบับไม่มีเฉลย AI ร่างไว้)</em>':''}</li>`}).join('')}</ul></details>`:'';
+const asked=r=>r.it.length?`<details class="qs" ${S.pt.qs&&!S.pt.test?'open':''}><summary>โจทย์จริงและเฉลย ${r.it.length} ข้อ</summary><ul>${r.it.map(k=>{const[id,lab,q,a,f,n]=PAT.items[k];return`<li>${qlink(id,esc(lab))} ${esc(q)}<br><strong>${n?'เฉลยเดิม':'เฉลย'}:</strong> ${f==='none'?'<em>ต้นฉบับไม่มีเฉลย</em>':esc(a)}${f==='ai'?' <em>(ต้นฉบับไม่มีเฉลย AI ร่างไว้)</em>':''}${n?aiN(n):''}</li>`}).join('')}</ul></details>`:'';
 const pics=(l,cap=true)=>`<div class="ph">${l.map(([i,lab,c])=>`<button type="button" data-pic aria-haspopup="dialog"><img loading="lazy" src="${IMGS[i].src}" alt="ภาพข้อสอบ ${esc(lab)}"><span><strong>${esc(lab)}</strong>${c&&cap?`<br>${esc(c)}`:''}</span></button>`).join('')}</div>`;
 /* past-exam pictures: one row that scrolls sideways, so the answers stay near the top */
 const strip=(l,cap)=>`<div class="strip ${l.length===1?'one':l.length===2?'two':l.length>4?'many':''}"><div class="sh"><span class="muted">รูปข้อสอบ ${l.length} รูป · กดรูปเพื่อขยาย</span>${l.length>4?'<span class="row"><button type="button" data-sc="-1" aria-label="เลื่อนไปรูปก่อนหน้า">‹</button><button type="button" data-sc="1" aria-label="เลื่อนไปรูปถัดไป">›</button></span>':''}</div>${pics(l,cap)}</div>`;
@@ -417,7 +419,7 @@ const learn=()=>{const s=S.ln,first=k=>LES.list.find(l=>l.g===k).id;
   svg.onclick=e=>{const i=at(e);i<0?shut():tap(i)};svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(at(e))}};
   app.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{s.p=0;sv(+b.dataset.vw)});
   on('l-names',()=>{if(names==='all')return shut();shut();names='all';el._n.all();allBtn();el._n.sync()});on('l-quiz',()=>{names=quiz?'tip':'none';sv(s.v)});
-  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<div class="pa">${lines(cur.exam[b.dataset.ex].a)}</div>`});
+  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{b.parentNode.innerHTML=`<div class="pa">${lines(cur.exam[b.dataset.ex].a)}</div>${(cur.exam[b.dataset.ex].ai||[]).map(aiN).join('')}`});
   move(s.p);bindPics()}
  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>goL(b.dataset.l,+(b.dataset.v||0)));drawAll()};
 const allTxt=()=>names==='all'?'ปิดชื่อทั้งหมด':'เปิดชื่อทุกจุด';

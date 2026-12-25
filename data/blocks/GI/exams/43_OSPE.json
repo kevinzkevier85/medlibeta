@@ -266,12 +266,14 @@
      "prompt": "โครงสร้าง N คืออะไร (ตอบภาษาอังกฤษ)",
      "format": "short",
      "accepted": [
-      "quadrate lobe",
-      "quadrate lobe of liver"
+      "caudate lobe",
+      "caudate lobe of liver",
+      "caudate"
      ],
-     "key_text": "Quadrate lobe of liver",
+     "key_text": "Caudate lobe",
      "source_key": "Quadrate lobe of liver",
-     "explanation": "กลีบตับด้านล่าง ระหว่าง gallbladder fossa กับ ligamentum teres"
+     "new_key": "Caudate lobe",
+     "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: N อยู่หลัง lesser omentum จึงเป็น caudate lobe ส่วน quadrate อยู่ด้านหน้าระหว่าง gallbladder กับ ligamentum teres (AI ดูจากรูป)\n• ไม่มีหน้าใน lecture ที่ชี้ตรงๆ"
     },
     {
      "id": "3.5",
@@ -288,7 +290,7 @@
      "explanation": "วิ่งตาม greater curvature"
     }
    ],
-   "answer_status": "verified",
+   "answer_status": "corrected",
    "refs": [
     {
      "paper": "OSPE43",
@@ -1460,18 +1462,19 @@
      "id": "17.5",
      "prompt": "จากรูปดังกล่าวมีลักษณะทาง histology ของกล้ามเนื้อเป็นอย่างไร (ตอบภาษาอังกฤษ)",
      "format": "short",
-     "keywords_all": [
-      "longitudinal",
-      "circular"
-     ],
-     "key_text": "Inner → longitudinal muscle · Outer → circular muscle",
+     "key_text": "Smooth muscle เรียงหลายทิศทาง ไม่แบ่งเป็นชั้นชัด (random directions)",
      "source_key": "Inner → longitudinal muscle · Outer → circular muscle",
-     "explanation": "เฉลยต้นฉบับตอบ inner longitudinal / outer circular",
      "accepted": [
-      "inner longitudinal and outer circular",
-      "inner longitudinal, outer circular"
+      "random direction",
+      "random directions",
+      "randomly arranged",
+      "different directions",
+      "หลายทิศทาง",
+      "ไม่เป็นชั้น",
+      "ไม่แบ่งเป็นชั้น"
      ],
-     "audit_note": "ตามตำรา gallbladder มีกล้ามเนื้อเรียบเรียงตัวไม่เป็นชั้นชัด (longitudinal, oblique, circular ปนกัน) เฉลยต้นฉบับ (inner longitudinal/outer circular) ตรงกับท่อทางเดินอาหารทั่วไป จึงควรตรวจซ้ำ"
+     "new_key": "Smooth muscle เรียงหลายทิศทาง ไม่แบ่งเป็นชั้นชัด (random directions)",
+     "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: เลกเชอร์เขียนว่ากล้ามเนื้อของ gallbladder เรียงแบบ random directions (L, O, T) ไม่ได้แบ่งเป็น inner กับ outer\n• อ่านต่อ: L2 หน้า 47, 48"
     }
    ],
    "answer_status": "disputed",
@@ -1495,7 +1498,7 @@
    ],
    "source": "claude-mcp",
    "key_concept": "gallbladder: simple columnar epithelium + กล้ามเนื้อเรียบ",
-   "audit_note": "ข้อ 17.2 และ 17.3 ต้นฉบับไม่มีเฉลย · ข้อ 17.5 เฉลยไม่ตรงตำรา",
+   "audit_note": "ข้อ 17.2 และ 17.3 ต้นฉบับไม่มีเฉลย · ข้อ 17.5 AI แก้เฉลยแล้ว",
    "image": "img/GI-43-OSPE-017.jpg",
    "image_caption": "ผนังอวัยวะกลวง (H&E กำลังต่ำ)"
   },
@@ -1667,16 +1670,17 @@
      "prompt": "จุดที่ลูกศรสีเขียวชี้ คืออะไร (ตอบภาษาอังกฤษ)",
      "format": "short",
      "accepted": [
-      "lymph node",
       "lymphoid tissue",
       "lymphoid nodule",
       "lymphoid follicle",
+      "lymphatic nodule",
+      "galt",
       "malt"
      ],
-     "key_text": "Lymph node (lymphoid tissue, 'Ly')",
+     "key_text": "Lymphoid tissue (GALT)",
      "source_key": "Lymph node",
-     "explanation": "กลุ่มเซลล์ลิมโฟไซต์ใน lamina propria (MALT) ป้ายในรูปคือ 'Ly'",
-     "audit_note": "ป้ายในภาพเขียนว่า 'Ly' (lymphoid tissue) ตรงกับคำตอบของเฉลย"
+     "new_key": "Lymphoid tissue (GALT)",
+     "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: เป็นกลุ่ม lymphocyte ในผนังลำไส้ ไม่มี capsule จึงเป็น lymphoid tissue ไม่ใช่ lymph node\n• อ่านต่อ: L2 หน้า 30, 35"
     },
     {
      "id": "20.5",
@@ -1691,7 +1695,7 @@
      "explanation": "ป้ายในภาพ 'MP' = muscularis propria (externa)"
     }
    ],
-   "answer_status": "verified",
+   "answer_status": "corrected",
    "refs": [
     {
      "paper": "OSPE43",
@@ -3472,7 +3476,7 @@
    "n": 51,
    "type": "OSPE",
    "station": 51,
-   "stem": "สถานีพยาธิวิทยา 51 ภาพ A: ภาพถ่ายตับและม้าม ผิวตับมีก้อนเล็กเรียงสม่ำเสมอและแข็ง ภาพ B: H&E กำลังขยายต่ำ เห็นก้อนกลมของ hepatocyte ล้อมด้วยแถบเนื้อเยื่อพังผืด",
+   "stem": "สถานีพยาธิวิทยา 51 ภาพ A: ภาพถ่ายตับและม้าม ผิวตับมีก้อนนูนทั่ว ภาพ B: H&E กำลังขยายต่ำ เห็นก้อนกลมของ hepatocyte ล้อมด้วยแถบเนื้อเยื่อพังผืด",
    "items": [
     {
      "id": "51.1",
@@ -3481,13 +3485,16 @@
      "keywords_all": [
       "nodul"
      ],
-     "key_text": "เนื้อตับมีลักษณะเป็น micronodular nodule",
+     "key_text": "Macronodular cirrhosis + splenomegaly",
      "source_key": "เนื้อตับมีลักษณะเป็น micronodular nodule",
-     "explanation": "ผิวตับเป็นตุ่มเล็กสม่ำเสมอ แข็ง",
      "accepted": [
-      "micronodular nodules",
-      "small regular nodules on liver surface"
-     ]
+      "macronodular",
+      "macronodular cirrhosis",
+      "diffuse nodules",
+      "splenomegaly"
+     ],
+     "new_key": "Macronodular cirrhosis + splenomegaly",
+     "new_key_reason": "• AI คิดว่าเฉลยเดิมอาจผิด: nodule ในรูปใหญ่กว่า 3 mm และม้ามโต · ดูจากรูป เลกเชอร์ไม่ได้แยก micro/macro มีแค่รูปคล้ายกัน · ยังให้คะแนนทุกคำตอบที่มีคำว่า nodul\n• อ่านต่อ: L8A หน้า 43"
     },
     {
      "id": "51.2",
@@ -3547,7 +3554,7 @@
     "cirrhosis"
    ],
    "source": "claude-mcp",
-   "key_concept": "cirrhosis: micronodular + regenerating nodules ล้อมด้วย fibrous septa",
+   "key_concept": "cirrhosis: regenerating nodules ล้อมด้วย fibrous septa · splenomegaly",
    "image": "img/GI-43-OSPE-051.jpg",
    "image_caption": "ตับ/ม้าม (A) และ histology (B)"
   },
@@ -5091,15 +5098,18 @@
      "prompt": "คนสามารถได้รับเชื้อนี้ได้อย่างไร (ตอบภาษาอังกฤษ)",
      "format": "short",
      "accepted": [
-      "ingestion of embryonated eggs",
-      "contaminated vegetables",
-      "inhalation",
+      "ingestion of embryonated egg",
+      "ingestion of egg",
+      "contaminated vegetable",
+      "contaminated food",
+      "fecal-oral",
       "ผักสด",
       "ไข่พยาธิ"
      ],
-     "key_text": "กินผักสดที่ปนเปื้อนกับไข่พยาธิ · Inhalation",
+     "key_text": "Ingestion of embryonated egg (ผักสดหรืออาหารเปื้อนไข่)",
      "source_key": "- กินผักสดที่ปนเปื้อนกับไข่พยาธิ - Inhalation",
-     "explanation": "กินไข่ระยะติดต่อปนเปื้อนผัก/น้ำ · เฉลยระบุการสูดดม (inhalation) ฝุ่นที่มีไข่ด้วย"
+     "new_key": "Ingestion of embryonated egg (ผักสดหรืออาหารเปื้อนไข่)",
+     "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ตัด inhalation ออก: สไลด์ใส่ inhalation ไว้ที่ Enterobius ไม่ใช่ Ascaris\n• อ่านต่อ: L17 หน้า 11, 41"
     },
     {
      "id": "76.4",
@@ -5116,7 +5126,7 @@
      "explanation": "ตัวพยาธิมากอุดลำไส้ · ตัวอ่อนผ่านปอด → Loeffler's syndrome (eosinophilic pneumonitis)"
     }
    ],
-   "answer_status": "verified",
+   "answer_status": "corrected",
    "refs": [
     {
      "paper": "OSPE43",

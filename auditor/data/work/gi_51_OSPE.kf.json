@@ -166,8 +166,8 @@
         "histology"
       ],
       "case": "สถานี 4 H&E ของผนังทางเดินอาหาร 2 ภาพ แต่ละภาพมีลูกศร: A (บน) ชี้รอยพับของเยื่อบุและฐานต่อม B (ล่าง ย้อมสีแดง) ชี้แอ่งลึกของเยื่อบุ",
-      "key_concept": "rugae = รอยพับ mucosa กระเพาะ · Paneth cell ที่ crypt",
-      "audit_note": "ภาพ A, B ซ้อนกัน 2 ภาพในหน้าเดียว ตัดรวมกรอบเดียว · เฉลยข้อ 4.2 ตามต้นฉบับ",
+      "key_concept": "rugae = รอยพับกระเพาะ · plicae circulares = รอยพับลำไส้เล็ก · Paneth cell อยู่ก้น crypt",
+      "audit_note": "ภาพ A, B ซ้อนกัน 2 ภาพในหน้าเดียว ตัดรวมกรอบเดียว · AI แก้เฉลยข้อ 4.1 และ 4.2",
       "image": "img/GI-51-OSPE-004.jpg",
       "image_caption": "2 ภาพ A และ B พร้อมลูกศร",
       "items": [
@@ -176,31 +176,36 @@
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "rugae",
             "stomach",
-            "gastric rugae",
-            "stomach (rugae)"
+            "stomach fundus",
+            "stomach body",
+            "fundus of stomach",
+            "body of stomach",
+            "gastric"
           ],
-          "key_text": "Rugae (stomach)",
+          "key_text": "Stomach (fundus/body)",
           "source_key": "Rugae (stomach)",
-          "explanation": "rugae = รอยพับของ mucosa ของกระเพาะ (ผู้เฉลยเขียนว่า Rugae)",
-          "audit_note": "เฉลยเขียนเพียง 'Rugae' (ตอบเป็นโครงสร้างของกระเพาะ)"
+          "new_key": "Stomach (fundus/body)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: โจทย์ถามอวัยวะ แต่ rugae เป็นชื่อรอยพับ (โครงสร้าง) ภาพตรงกับสไลด์กระเพาะ\n• อ่านต่อ: L2 หน้า 21"
         },
         {
           "id": "4.2",
           "prompt": "โครงสร้างที่ชี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
+            "plicae circulares",
+            "plica circularis",
+            "rugae",
             "paneth cell",
-            "paneth cells",
-            "paneth"
+            "paneth cells"
           ],
-          "key_text": "Paneth cell",
+          "key_text": "ลูกศร A = rugae · ลูกศร B = plicae circulares · ลูกศรเหลืองที่ก้น crypt = Paneth cell",
           "source_key": "Paneth cell",
-          "explanation": "เซลล์ที่ฐาน crypt มี eosinophilic granule ใหญ่ หลั่ง lysozyme/defensin",
-          "audit_note": "Paneth cell พบที่ crypt ของลำไส้เล็ก (ไม่ใช่กระเพาะ) ภาพอ้างอิงในไฟล์ชัดไม่พอจะตรวจซ้ำ เก็บตามเฉลยต้นฉบับ"
+          "new_key": "ลูกศร A = rugae · ลูกศร B = plicae circulares · ลูกศรเหลืองที่ก้น crypt = Paneth cell",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมอาจผิด: ต้องดูว่าโจทย์ถามลูกศรไหน: B ชี้รอยพับที่มี submucosa เป็นแกนและมี villi คือ plicae circulares ส่วน Paneth cell ใช้ได้เฉพาะลูกศรเหลืองที่ชี้ก้น crypt of Lieberkühn\n• อ่านต่อ: L2 หน้า 21, 25, 29"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 5,
@@ -210,7 +215,7 @@
         "esophagus"
       ],
       "case": "สถานี 5 H&E ผ่านผนังของท่อกล้ามเนื้อ เลข 1–7 ระบุชั้นจาก lumen ไปด้านนอก และเห็นก้อนในเยื่อบุทางขวา",
-      "key_concept": "LES: รอยต่อ esophagus–stomach",
+      "key_concept": "gastroesophageal junction: stratified squamous → simple columnar",
       "image": "img/GI-51-OSPE-005.jpg",
       "image_caption": "ผนังท่อกล้ามเนื้อ มีหมายเลข 1–7",
       "items": [
@@ -219,16 +224,19 @@
           "prompt": "อวัยวะนี้คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "les",
-            "lower esophageal sphincter",
-            "lower oesophageal sphincter",
-            "esophagogastric junction"
+            "gastroesophageal junction",
+            "GE junction",
+            "esophagogastric junction",
+            "gastro-esophageal junction",
+            "cardioesophageal junction"
           ],
-          "key_text": "LES (lower esophageal sphincter)",
+          "key_text": "Gastroesophageal junction",
           "source_key": "LES (lower esophageal sphincter)",
-          "explanation": "บริเวณหูรูดล่างของหลอดอาหาร (รอยต่อกับกระเพาะ)"
+          "new_key": "Gastroesophageal junction",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: เห็นเยื่อบุเปลี่ยนจาก stratified squamous เป็น simple columnar ชื่อทาง histology คือ gastroesophageal junction ส่วน LES เป็นหูรูดเชิงหน้าที่\n• อ่านต่อ: L2 หน้า 20"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 6,

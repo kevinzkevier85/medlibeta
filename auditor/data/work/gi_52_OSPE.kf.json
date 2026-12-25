@@ -10,7 +10,7 @@
         "anterior abdominal wall"
       ],
       "case": "สถานี 1 การผ่าผนังหน้าท้อง ลูกศร A ชี้ชั้นกล้ามเนื้อ ลูกศร B ชี้หลอดเลือดที่วิ่งบน rectus sheath",
-      "key_concept": "external oblique · inferior epigastric a.",
+      "key_concept": "internal oblique · inferior epigastric a.",
       "image": "img/GI-52-OSPE-001.jpg",
       "image_caption": "ผนังหน้าท้อง: A = กล้ามเนื้อ, B = หลอดเลือด",
       "items": [
@@ -19,14 +19,15 @@
           "prompt": "กล้ามเนื้อ A คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "external abdominal oblique",
-            "external oblique",
-            "external abdominal oblique muscle",
-            "external oblique muscle"
+            "internal abdominal oblique",
+            "internal abdominal oblique muscle",
+            "internal oblique",
+            "internal oblique muscle"
           ],
-          "key_text": "External abdominal oblique muscle",
+          "key_text": "Internal abdominal oblique muscle",
           "source_key": "External abdominal oblique muscle",
-          "explanation": "ชั้นนอกสุดของกล้ามเนื้อกว้างของหน้าท้อง เส้นใยทิศ 'มือล้วงกระเป๋า'"
+          "new_key": "Internal abdominal oblique muscle",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ในภาพ external oblique ถูกเปิดออกแล้ว เหลือขอบ aponeurosis ที่ถูกตัดอยู่บน rectus sheath และเห็นซี่โครงเปล่าด้านบน มัดที่ A ชี้มีใยวิ่งขึ้นเข้าหากลางตัว ซึ่งเป็นทิศของ internal oblique\n• อ่านต่อ: L1A หน้า 36, 40"
         },
         {
           "id": "1.2",
@@ -40,7 +41,8 @@
           "source_key": "Inferior epigastric artery",
           "explanation": "แขนงของ external iliac a. ขึ้นหลัง rectus abdominis ต่อกับ superior epigastric a."
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 2,
@@ -124,8 +126,8 @@
       "tags": [
         "abdominal arteries"
       ],
-      "case": "สถานี 4 การผ่าช่องท้องส่วนบนหลังดึงตับขึ้น ลูกศร A ชี้หลอดเลือดแดงที่วิ่งหลัง duodenum ส่วนที่ 1 ลูกศร B ชี้หลอดเลือดแดงที่โผล่จากหลังคอตับอ่อน",
-      "key_concept": "gastroduodenal a. · SMA",
+      "case": "สถานี 4 การผ่าช่องท้องส่วนบนหลังดึงตับขึ้น ลูกศร A ชี้หลอดเลือดแดงที่วิ่งหลัง duodenum ส่วนที่ 1 ลูกศร B ชี้หลอดเลือดเส้นใหญ่ที่โผล่จากหลังคอตับอ่อน",
+      "key_concept": "gastroduodenal a. · SMV (อยู่ขวาของ SMA)",
       "image": "img/GI-52-OSPE-004.jpg",
       "image_caption": "หลอดเลือดช่องท้องส่วนบน",
       "items": [
@@ -146,14 +148,17 @@
           "prompt": "หลอดเลือด B คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "superior mesenteric artery",
-            "sma"
+            "superior mesenteric vein",
+            "superior mesenteric v.",
+            "SMV"
           ],
-          "key_text": "Superior mesenteric artery",
+          "key_text": "Superior mesenteric vein",
           "source_key": "Superior mesenteric artery",
-          "explanation": "ออกจาก aorta L1 หลังคอตับอ่อน"
+          "new_key": "Superior mesenteric vein",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: B ชี้หลอดเลือดเส้นใหญ่ที่อยู่ทางขวาของผู้ป่วย คือ SMV ส่วน SMA เป็นเส้นที่เล็กกว่าอยู่ทางซ้ายของ SMV\n• อ่านต่อ: L1B หน้า 15"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 5,
@@ -318,8 +323,8 @@
         "histology",
         "jejunum"
       ],
-      "case": "สถานี 9 H&E กำลังขยายต่ำของลำไส้เล็กที่มี villi ยาวเรียงชิด วงเล็บ A ครอบคลุม transverse fold ของผนัง",
-      "key_concept": "jejunum: villi สูง + plicae circulares",
+      "case": "สถานี 9 H&E กำลังขยายต่ำของลำไส้เล็กที่มี villi ยาวเรียงชิด มีวงเล็บ A",
+      "key_concept": "jejunum: villi สูง + plicae circulares เด่น",
       "image": "img/GI-52-OSPE-009.jpg",
       "image_caption": "ลำไส้เล็กกำลังขยายต่ำ มีวงเล็บ A",
       "items": [
@@ -339,17 +344,17 @@
           "prompt": "โครงสร้าง A คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "plicae circulares",
-            "plica circularis",
-            "plicae circularis",
-            "circular folds",
-            "valves of kerckring"
+            "villi",
+            "villus",
+            "intestinal villi"
           ],
-          "key_text": "Plicae circulares",
+          "key_text": "Villi",
           "source_key": "Plicae circulares",
-          "explanation": "รอยพับถาวรของ mucosa + submucosa เพิ่มพื้นที่ดูดซึม"
+          "new_key": "Villi",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: วงเล็บ A คลุมแค่ความสูงของ villi ถ้าเป็น plicae circulares ต้องเป็นรอยพับใหญ่ที่มี submucosa เป็นแกนและมี villi อยู่บนผิว\n• อ่านต่อ: L2 หน้า 29"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 10,
@@ -494,8 +499,8 @@
         "peptic ulcer",
         "H. pylori"
       ],
-      "case": "สถานี 13 ซ้าย: H&E กำลังขยายต่ำผ่านรอยโรคที่กระเพาะ ลูกศร A ชี้ชั้นสีชมพูหนาใต้รอยโรค ขวา: ภาพถ่ายรอยโรคที่เยื่อบุกระเพาะ ฐานสะอาดคล้ายถูกเจาะ",
-      "key_concept": "peptic ulcer: muscularis propria · H. pylori",
+      "case": "สถานี 13 ซ้าย: H&E กำลังขยายต่ำผ่านรอยโรคที่กระเพาะ ลูกศร A ชี้ชั้นสีชมพูที่ก้นแผล ขวา: ภาพถ่ายรอยโรคที่เยื่อบุกระเพาะ ฐานสะอาดคล้ายถูกเจาะ",
+      "key_concept": "peptic ulcer: 4 ชั้นของก้นแผล · H. pylori",
       "image": "img/GI-52-OSPE-013.jpg",
       "image_caption": "แผลกระเพาะ (H&E และภาพ gross)",
       "items": [
@@ -518,13 +523,16 @@
           "prompt": "โครงสร้าง A คืออะไร (ตอบภาษาอังกฤษ)",
           "format": "short",
           "accepted": [
-            "muscularis propria",
-            "muscularis externa"
+            "fibrinous exudate",
+            "fibrin",
+            "necrotic debris",
+            "fibrinoid necrosis",
+            "exudate"
           ],
-          "key_text": "Muscularis propria",
+          "key_text": "Fibrinous exudate (necrotic debris ที่ผิวแผล)",
           "source_key": "Muscularis propria",
-          "explanation": "ผู้เฉลยเขียนว่าไม่มั่นใจ ชั้นกล้ามเนื้อใต้แผล",
-          "audit_note": "ผู้เฉลยหมายเหตุ 'ไม่มั่นใจ'"
+          "new_key": "Fibrinous exudate (necrotic debris ที่ผิวแผล)",
+          "new_key_reason": "• AI คิดว่าเฉลยเดิมผิด: ลูกศรชี้ชั้นชมพูที่ผิวก้นแผล ไม่ใช่ชั้นกล้ามเนื้อ เรียงจากผิวลงล่าง: fibrin + debris → neutrophils → granulation tissue → fibrous scar · มั่นใจว่าไม่ใช่ muscularis propria\n• อ่านต่อ: L6 หน้า 47, 48"
         },
         {
           "id": "13.3",
@@ -539,7 +547,8 @@
           "source_key": "Helicobacter pylori",
           "explanation": "สาเหตุหลักของแผลกระเพาะ/duodenum (รองคือ NSAID)"
         }
-      ]
+      ],
+      "answer_status": "corrected"
     },
     {
       "n": 14,
