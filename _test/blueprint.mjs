@@ -48,7 +48,6 @@ await t("GI: one row per lecture, column 51 of L6 = count from the exam file", a
   assert.strictEqual(rows, block.lectures.length);
   assert.strictEqual(await cell(p, "L6", "51"), String(n51L6));
   assert.strictEqual(await cell(p, "L6", "ปีนี้ (spec)"), "6");
-  assert.strictEqual(await cell(p, "L6", "43"), undefined, "cohort with no lecture tags → no column of zeros");
   const h = await p.$eval("table.blueprint tbody tr", (r) => r.getBoundingClientRect().height);
   assert.ok(h < 120, `row height ${h}px`);
   assert.doesNotMatch(await p.$eval("tr[data-l='L6'] td", (x) => x.textContent), /^L6 L6/);
@@ -62,10 +61,23 @@ await t("ฝึก opens a practice set of that lecture", async () => {
   await p.waitForFunction(() => location.hash.startsWith("#/set/"));
 });
 
-await t("KF tab: spec column shows KF counts", async () => {
+await t("ฝึก on a tab: only that exam type, as many questions as the รวม column", async () => {
+  const p = await page();
+  await p.go("#/blueprint/GI/OSPE");
+  const total = Number(await cell(p, "L6", "รวม"));
+  assert.ok(total > 0, "fixture: OSPE has L6 questions");
+  await p.click("table.blueprint tbody tr[data-l='L6'] [data-z='mixlec']");
+  await p.waitForFunction(() => location.hash.startsWith("#/set/"));
+  const ids = await p.evaluate(() => Object.values(window.__medlib.PROG.mixes).pop().qids);
+  assert.strictEqual(ids.length, total);
+  assert.ok(ids.every((x) => x.includes("-OSPE-")), "only OSPE questions");
+});
+
+await t("KF tab: spec shows KF counts, cohorts with no lecture tags have no column of zeros", async () => {
   const p = await page();
   await p.go("#/blueprint/GI/KF");
   assert.strictEqual(await cell(p, "L6", "ปีนี้ (spec)"), "9");
+  assert.strictEqual(await cell(p, "L6", "52"), undefined);
 });
 
 await t("set 51_MCQ switched off → column 51 gone", async () => {

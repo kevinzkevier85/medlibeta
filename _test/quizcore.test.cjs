@@ -219,4 +219,10 @@ t("lectureBlueprint: two refs to the same lecture count once; unknown lecture ig
   const r = Q.lectureBlueprint([q], [{ id: "L1" }], "MCQ");
   assert.deepStrictEqual([r.rows[0].total, r.tagged, r.untagged], [1, 1, 0]);
 });
+t("lectureBlueprint: a nearby page (near) is not where the answer is, so it does not count", () => {
+  const q = (...refs) => ({ cohort: 52, type: "OSPE", refs });
+  const r = Q.lectureBlueprint([q({ lecture: "L1", pages: [1] }, { lecture: "L2", pages: [3], near: true }), q({ lecture: "L2", pages: [3], near: true })], [{ id: "L1" }, { id: "L2" }], "OSPE");
+  assert.deepStrictEqual(r.rows.map((x) => [x.id, x.total]), [["L1", 1], ["L2", 0]]);
+  assert.deepStrictEqual([r.tagged, r.untagged], [1, 1]);
+});
 console.log(`\n${pass} ผ่าน`);
