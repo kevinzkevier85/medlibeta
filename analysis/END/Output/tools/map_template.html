@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVS One Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFAFB; --surface:#FFFFFF; --ink:#18202E; --muted:#5B6474; --line:#E2E4EA;
+  --artery:#B3202E; --artery-soft:#FBEDEE; --vein:#2C5AA0; --vein-soft:#EDF2FA;
+  --ok:#1E7A4F; --ok-soft:#E8F4EE; --partial:#A86400; --partial-soft:#FBF2E2; --mark:#FFE58A;
+  --font:"Anuphan","Leelawadee UI","Segoe UI","Noto Sans Thai","Thonburi",system-ui,sans-serif;
+  --r-sm:6px; --r-md:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11141B; --surface:#191E28; --ink:#E7E9EF; --muted:#9AA3B2; --line:#2A303C;
+    --artery:#E25562; --artery-soft:#38191E; --vein:#77A2E6; --vein-soft:#1B2538;
+    --ok:#4DB886; --ok-soft:#15302A; --partial:#E3A443; --partial-soft:#33281A; --mark:#6B5A12;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11141B; --surface:#191E28; --ink:#E7E9EF; --muted:#9AA3B2; --line:#2A303C;
+  --artery:#E25562; --artery-soft:#38191E; --vein:#77A2E6; --vein-soft:#1B2538;
+  --ok:#4DB886; --ok-soft:#15302A; --partial:#E3A443; --partial-soft:#33281A; --mark:#6B5A12;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+a{color:var(--vein)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font-size:19px;margin:0;font-weight:700;letter-spacing:-.01em}
+h1 small{font-weight:500;color:var(--muted);font-size:14px;margin-left:6px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:4px 11px;border-radius:999px;font-size:14px;background:var(--surface)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+input[type=search]{font:inherit;font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);width:180px}
+.chip{display:inline-block;font-size:13px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-family:inherit;line-height:1.5}
+.chip[aria-pressed="true"]{background:var(--vein-soft);border-color:var(--vein);color:var(--vein)}
+.intro{color:var(--muted);font-size:14px;margin:14px 0 6px}
+/* overview */
+.overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:10px 0 24px}
+.dom{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:9px 10px}
+.dom h3{margin:0 0 6px;font-size:14px}
+.dom h3 small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pills{display:flex;flex-wrap:wrap;gap:5px}
+.pill{font:inherit;font-size:12.5px;line-height:1.35;text-align:left;padding:3px 8px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.pill b{font-weight:600;color:var(--artery);margin-left:4px}
+.pill.off{opacity:.38}
+.pill.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pill.sel b{color:var(--paper)}
+.pill.lnk{border-color:var(--vein);background:var(--vein-soft)}
+.dimmed .pill:not(.sel):not(.lnk){opacity:.25}
+.selbar{display:none;align-items:center;gap:10px;font-size:14px;margin:-14px 0 18px;color:var(--muted)}
+.selbar.on{display:flex}
+/* cards */
+section.d{margin-top:28px}
+section.d>h2{font-size:17px;margin:0 0 10px;padding-bottom:4px;border-bottom:2px solid var(--artery);display:flex;gap:8px;align-items:baseline}
+section.d>h2 small{font-size:13px;color:var(--muted);font-weight:400}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;margin:0 0 12px;scroll-margin-top:90px}
+.card.flash{box-shadow:0 0 0 3px var(--vein)}
+.card h4{margin:0;font-size:16.5px}
+.core{margin:4px 0 10px;color:var(--muted);font-size:14.5px}
+.chain{list-style:none;margin:0 0 10px;padding:0}
+.chain li{position:relative;padding:4px 10px;margin:0 0 18px;border-left:3px solid var(--artery);background:var(--artery-soft);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14.5px}
+.chain li:not(:last-child):not(.br)::after{content:"↓";position:absolute;left:8px;bottom:-19px;color:var(--muted);font-size:13px}
+.chain li.br{margin-left:22px;border-left-color:var(--vein);background:var(--vein-soft);margin-top:-12px}
+.chain li.br::before{content:"⤷";position:absolute;left:-18px;top:4px;color:var(--vein)}
+.chain li.hot{outline:2px solid var(--ok)}
+.up{color:var(--artery);font-weight:700}
+.dn{color:var(--vein);font-weight:700}
+ul.pts{margin:0 0 10px;padding-left:20px;font-size:14.5px}
+.trap{background:var(--partial-soft);border-left:3px solid var(--partial);padding:6px 10px;border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14px;margin:0 0 10px}
+.trap::before{content:"⚠️ Trap: ";font-weight:600}
+.lec{margin:0 0 10px;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.lec>div{display:grid;grid-template-columns:88px 1fr;gap:2px 10px;padding:6px 10px;font-size:14px;border-top:1px solid var(--line)}
+.lec>div:first-child{border-top:0}
+.lec .role{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;padding-top:2px}
+.lec a{font-weight:600;text-decoration:none}
+.lec .what{grid-column:2}
+.lechead{font-size:13px;color:var(--muted);margin:0 0 4px}
+.links{font-size:13.5px;color:var(--muted);margin:0 0 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.links .chip.away{opacity:.55}
+details.qs{border-top:1px dashed var(--line);padding-top:8px}
+details.qs summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ok)}
+.qrow{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.qtag{font-size:12px;font-weight:600;white-space:nowrap;text-decoration:none;padding:1px 7px;border-radius:999px;background:var(--ok-soft);color:var(--ok);align-self:start;margin-top:2px}
+.qrow .ans{font-weight:600}
+.wlink{font-size:13px;margin-left:8px}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+/* what if */
+.wi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin:0 0 10px}
+.wi .base{font-size:13.5px;color:var(--muted)}
+.wi .var{font-size:15.5px;margin:4px 0 6px;font-weight:500}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:3px}
+.kw{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--vein-soft);color:var(--vein);font-weight:600}
+.reveal{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:var(--r-sm);padding:3px 10px;cursor:pointer;margin-left:6px}
+.wans{display:none;margin-top:8px;padding:7px 10px;border-radius:var(--r-sm);background:var(--ok-soft);font-size:14.5px}
+.wans.on{display:block}
+.wans b{color:var(--ok)}
+.wgroup{margin:22px 0 8px;font-size:15.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.wgroup a{font-size:13px}
+@media (max-width:560px){ input[type=search]{width:100%} .tools{margin-left:0;width:100%} .overview{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1 id="title">Linkbook</h1>
+  <nav id="nav"></nav>
+  <div class="tools"><span id="cohorts"></span><input type="search" id="q" placeholder="ค้นหา เช่น cortisol, CAH, statin"></div>
+</div></header>
+<main class="wrap" id="main"></main>
+<script>
+(function(){
+var D = __MAP_DATA__, MODE = "__MODE__", HUB = "__HUB__";
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+function arrows(s){ return esc(s).replace(/↑/g, '<span class="up">↑</span>').replace(/↓/g, '<span class="dn">↓</span>'); }
+var NODE = {}; D.nodes.forEach(function(n){ NODE[n.id] = n; });
+var SETS = D.sets, years = {};
+Object.keys(SETS).forEach(function(s){ years[SETS[s].year] = 1; });
+var YEARS = Object.keys(years).sort().reverse();
+var S = { years: {}, query: "", sel: null };
+YEARS.forEach(function(y){ S.years[y] = true; });
+
+function typeOf(set){ return SETS[set] ? SETS[set].type : ""; }
+function qsFor(n){ return n.q.filter(function(q){ return (MODE === "WHATIF" || typeOf(q.set) === MODE) && S.years[SETS[q.set].year]; }); }
+function wifFor(id){ return D.whatif.filter(function(w){ return w.node === id && (MODE === "WHATIF" || typeOf(w.set) === MODE) && S.years[SETS[w.set].year]; }); }
+function quizLink(set, n){ var item = String(n).split(".")[0]; return "quiz_" + set + ".html#q=" + encodeURIComponent(item); }
+function setLabel(set){ return SETS[set].year + " " + SETS[set].type; }
+function match(n){
+  if(!S.query) return true;
+  var hay = [n.t, n.core, (n.lec || []).map(function(x){ return x.L + " " + x.what; }).join(" "), n.chain.join(" "), n.pts.join(" "), n.trap || ""].concat(n.q.map(function(q){ return q.ask + " " + q.ans; })).join(" ").toLowerCase();
+  return hay.indexOf(S.query) >= 0;
+}
+
+/* header */
+var pages = [["MCQ", "map_MCQ.html", "Linkbook MCQ"], ["KF", "map_KF.html", "Linkbook KF"], ["WHATIF", "whatif.html", "What if"]]
+  .filter(function(p){ return !D.modes || D.modes.indexOf(p[0]) >= 0; });
+$("#nav").innerHTML = pages.map(function(p){ return '<a href="'+p[1]+'"'+(p[0] === MODE ? ' aria-current="page"' : '')+'>'+p[2]+'</a>'; }).join("")
+  + (HUB ? '<a href="'+esc(HUB)+'">← รวมข้อสอบ</a>' : "");
+var titles = {MCQ: ["Linkbook", "MCQ"], KF: ["Linkbook", "KF"], WHATIF: ["What if", "ถ้าโจทย์เปลี่ยนคำ"]};
+document.title = (D.subject || "CVS") + " " + titles[MODE][0] + " " + titles[MODE][1];
+$("#title").innerHTML = esc(titles[MODE][0]) + "<small>" + esc(titles[MODE][1]) + "</small>";
+$("#cohorts").innerHTML = YEARS.map(function(y){ return '<button class="chip" data-year="'+y+'" aria-pressed="true">รุ่น '+y+'</button>'; }).join(" ");
+document.querySelectorAll("[data-year]").forEach(function(b){ b.onclick = function(){ S.years[b.dataset.year] = !S.years[b.dataset.year]; b.setAttribute("aria-pressed", S.years[b.dataset.year]); render(); }; });
+$("#q").oninput = function(){ S.query = this.value.trim().toLowerCase(); render(); };
+
+function render(){ if(MODE === "WHATIF") renderWhatif(); else renderMap(); }
+
+/* ---------------- map ---------------- */
+function renderMap(){
+  var active = D.nodes.filter(function(n){ return qsFor(n).length && match(n); });
+  var on = {}; active.forEach(function(n){ on[n.id] = 1; });
+  var total = active.reduce(function(a, n){ return a + qsFor(n).length; }, 0);
+  var h = '<p class="intro">ผังนี้รวม mechanism ที่ข้อสอบ '+MODE+' ใช้ — แตะชื่อเรื่องในผังเพื่อดูว่าเชื่อมกับเรื่องไหน แล้วเลื่อนลงไปอ่าน chain · ตัวเลขสีแดง = จำนวนข้อที่ใช้เรื่องนั้น ('+active.length+' เรื่อง · '+total+' จุดที่ถาม)</p>';
+  h += '<div class="overview'+(S.sel ? ' dimmed' : '')+'">' + D.domains.map(function(d){
+    var ns = D.nodes.filter(function(n){ return n.d === d.id; });
+    if(!ns.some(function(n){ return on[n.id]; })) return "";
+    return '<div class="dom"><h3>'+esc(d.t)+'<small>'+esc(d.sub)+'</small></h3><div class="pills">' + ns.map(function(n){
+      var c = qsFor(n).length, cls = "pill" + (on[n.id] ? "" : " off") + (S.sel === n.id ? " sel" : "") + (S.sel && NODE[S.sel] && linked(S.sel, n.id) ? " lnk" : "");
+      return '<button class="'+cls+'" data-pick="'+n.id+'">'+esc(n.t)+(c ? '<b>'+c+'</b>' : '')+'</button>';
+    }).join("") + '</div></div>';
+  }).join("") + '</div>';
+  h += '<div class="selbar'+(S.sel ? ' on' : '')+'">'+(S.sel ? 'เลือก <b>'+esc(NODE[S.sel].t)+'</b> · สีฟ้า = เรื่องที่เชื่อมกัน' : '')+' <button class="chip" id="clearSel">ล้าง</button></div>';
+  if(!active.length) h += '<div class="empty">ไม่พบเรื่องที่ตรงกับตัวกรอง</div>';
+  D.domains.forEach(function(d){
+    var ns = active.filter(function(n){ return n.d === d.id; });
+    if(!ns.length) return;
+    h += '<section class="d"><h2>'+esc(d.t)+'<small>'+esc(d.sub)+'</small></h2>' + ns.map(card).join("") + '</section>';
+  });
+  $("#main").innerHTML = h;
+  document.querySelectorAll("[data-pick]").forEach(function(b){ b.onclick = function(){ pick(b.dataset.pick, true); }; });
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.onclick = function(){ pick(b.dataset.go, true); }; });
+  var cs = $("#clearSel"); if(cs) cs.onclick = function(){ S.sel = null; render(); };
+}
+function linked(a, b){ return NODE[a].links.indexOf(b) >= 0 || NODE[b].links.indexOf(a) >= 0; }
+function neighbours(id){ return D.nodes.filter(function(n){ return n.id !== id && linked(id, n.id); }); }
+function card(n){
+  var qs = qsFor(n), w = wifFor(n.id).length;
+  var h = '<article class="card" id="n-'+n.id+'"><h4>'+esc(n.t)+'</h4><div class="core">'+arrows(n.core)+'</div>';
+  if(n.lec && n.lec.length) h += '<p class="lechead">📚 ต่อจิ๊กซอว์ข้ามบท — แต่ละ Lecture ให้ชิ้นไหน</p><div class="lec">' + n.lec.map(function(x){
+    var L = D.lectures[x.L] || {t: x.L, file: ""}, pg = x.p[0] === x.p[1] ? "หน้า " + x.p[0] : "หน้า " + x.p[0] + "–" + x.p[1];
+    var href = D.lecbase + encodeURI(L.file) + "#page=" + x.p[0];
+    return '<div><span class="role">'+esc(x.role)+'</span><span><a href="'+href+'" target="lec">'+esc(x.L)+' '+pg+'</a> · '+esc(L.t)+'</span><span class="what">'+arrows(x.what)+'</span></div>'; }).join("") + '</div>';
+  if(n.chain.length) h += '<ol class="chain">' + n.chain.map(function(s){
+    var br = s.indexOf("⤷") === 0; return '<li'+(br ? ' class="br"' : '')+'>'+arrows(br ? s.slice(1).trim() : s)+'</li>'; }).join("") + '</ol>';
+  if(n.pts.length) h += '<ul class="pts">' + n.pts.map(function(p){ return '<li>'+arrows(p)+'</li>'; }).join("") + '</ul>';
+  if(n.trap) h += '<div class="trap">'+arrows(n.trap)+'</div>';
+  var nb = neighbours(n.id);
+  if(nb.length) h += '<div class="links">เชื่อมกับ: ' + nb.map(function(m){
+    var here = qsFor(m).length > 0; return '<button class="chip'+(here ? '' : ' away')+'" data-go="'+m.id+'" title="'+(here ? '' : 'ไม่มีข้อสอบ '+MODE+' ในเรื่องนี้')+'">'+esc(m.t)+'</button>'; }).join("") + '</div>';
+  h += '<details class="qs"'+(qs.length <= 4 ? ' open' : '')+'><summary>ข้อสอบที่ใช้เรื่องนี้ ('+qs.length+')'
+     + (w ? '<a class="wlink" href="whatif.html#node='+n.id+'">What if ('+w+') →</a>' : '') + '</summary>'
+     + qs.map(function(q){ return '<div class="qrow"><a class="qtag" href="'+quizLink(q.set, q.n)+'" target="quiz">'+esc(setLabel(q.set))+' ข้อ '+esc(q.n)+'</a><div>'+arrows(q.ask)+' → <span class="ans">'+arrows(q.ans)+'</span></div></div>'; }).join("")
+     + '</details></article>';
+  return h;
+}
+function pick(id, scroll){
+  S.sel = S.sel === id && !scroll ? null : id; render();
+  var el = document.getElementById("n-" + id);
+  if(el && scroll){ el.scrollIntoView({behavior: "smooth", block: "start"}); el.classList.add("flash"); setTimeout(function(){ el.classList.remove("flash"); }, 1400); }
+}
+
+/* ---------------- what if ---------------- */
+var WT = "ALL";
+function renderWhatif(){
+  var h = '<p class="intro">โจทย์แนวเดิมที่เปลี่ยนคำ — <mark>ไฮไลต์</mark> = คำที่เปลี่ยน, ป้ายฟ้า = keyword ที่ต้องจับ · ลองตอบในใจก่อนกด "ดูคำตอบ"</p>';
+  h += '<p><button class="chip" data-wt="ALL" aria-pressed="'+(WT==="ALL")+'">ทั้งหมด</button> <button class="chip" data-wt="MCQ" aria-pressed="'+(WT==="MCQ")+'">MCQ</button> <button class="chip" data-wt="KF" aria-pressed="'+(WT==="KF")+'">KF</button> <button class="chip" id="openAll">เปิดคำตอบทั้งหมด</button></p>';
+  var count = 0;
+  D.domains.forEach(function(d){
+    D.nodes.filter(function(n){ return n.d === d.id; }).forEach(function(n){
+      var ws = D.whatif.filter(function(w){ return w.node === n.id && S.years[SETS[w.set].year] && (WT === "ALL" || typeOf(w.set) === WT) && wmatch(w, n); });
+      if(!ws.length) return;
+      count += ws.length;
+      h += '<div class="wgroup" id="n-'+n.id+'"><b>'+esc(n.t)+'</b><a href="map_'+(WT === "KF" ? "KF" : (n.q.some(function(q){ return typeOf(q.set) === "MCQ"; }) ? "MCQ" : "KF"))+'.html#node='+n.id+'">ดู chain ในผัง →</a></div>';
+      h += ws.map(function(w, i){
+        var v = esc(w.variant).replace(/\[\[(.+?)\]\]/g, "<mark>$1</mark>");
+        return '<div class="wi"><div class="base">โจทย์เดิม <a href="'+quizLink(w.set, w.n)+'" target="quiz">'+esc(setLabel(w.set))+' ข้อ '+esc(w.n)+'</a>: '+arrows(w.base)+'</div>'
+          + '<div class="var">'+v.replace(/↑/g, '<span class="up">↑</span>').replace(/↓/g, '<span class="dn">↓</span>')+'</div>'
+          + '<span class="kw">'+esc(w.kw)+'</span><button class="reveal">ดูคำตอบ</button>'
+          + '<div class="wans"><b>ตอบ:</b> '+arrows(w.ans)+(w.why ? '<br><span style="color:var(--muted)">'+arrows(w.why)+'</span>' : '')+'</div></div>';
+      }).join("");
+    });
+  });
+  if(!count) h += '<div class="empty">ไม่พบรายการที่ตรงกับตัวกรอง</div>';
+  $("#main").innerHTML = h;
+  document.querySelectorAll("[data-wt]").forEach(function(b){ b.onclick = function(){ WT = b.dataset.wt; render(); }; });
+  document.querySelectorAll(".reveal").forEach(function(b){ b.onclick = function(){ var a = b.nextElementSibling; a.classList.toggle("on"); b.textContent = a.classList.contains("on") ? "ซ่อน" : "ดูคำตอบ"; }; });
+  $("#openAll").onclick = function(){ document.querySelectorAll(".wans").forEach(function(a){ a.classList.add("on"); }); document.querySelectorAll(".reveal").forEach(function(b){ b.textContent = "ซ่อน"; }); };
+}
+function wmatch(w, n){
+  if(!S.query) return true;
+  return [w.base, w.variant, w.kw, w.ans, w.why, n.t].join(" ").toLowerCase().indexOf(S.query) >= 0;
+}
+
+render();
+var m = /node=([\w-]+)/.exec(location.hash);
+if(m && NODE[m[1]]){
+  if(MODE === "WHATIF"){ var el = document.getElementById("n-" + m[1]); if(el) el.scrollIntoView(); }
+  else if(qsFor(NODE[m[1]]).length) pick(m[1], true);
+}
+window.__map = { D: D, S: S, MODE: MODE };
+})();
+</script>
+</body>
+</html>
