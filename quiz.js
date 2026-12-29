@@ -1024,7 +1024,7 @@ window.MedLibQuizUI = function (ML) {
       if (reason.length < 3) { msg.textContent = "ใส่รายละเอียดสั้น ๆ ก่อนส่ง"; return true; }
       if (want && local && local.checked) { marks().keyOverride[id] = want; C.touch(P(), "keyOverride", id); }
       const catTxt = cats.map((c) => (REP_CATS.find((x) => x[0] === c) || [c, c])[1]).join(", ");
-      const payload = { qid: id, set: qq.q._set || "", answer: qq.q.type === "MCQ" ? qq.q.answer : "(KF/OSPE)", override: want, category: cats, reason, page: location.href };
+      const payload = { qid: id, set: qq.q._set || "", answer: qq.q.type === "MCQ" ? qq.q.answer : "(KF/OSPE)", override: want, category: cats, reason, page: ML.pageLink() };
       const url = (ML.APP.config.report_url || ML.APP.config.drive_proxy_url || "").replace(/\/+$/, "");
       msg.textContent = "กำลังส่ง…";
       let sent = false;
@@ -1032,10 +1032,9 @@ window.MedLibQuizUI = function (ML) {
         try { const res = await fetch(url + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }); sent = res.ok; } catch (e) { sent = false; }
       }
       if (sent) { marks().reported[id] = Date.now(); C.touch(P(), "reported", id); save(); ML.toast("ส่งถึงผู้ดูแลแล้ว ขอบคุณที่ช่วยตรวจ"); rerender(); return true; }
-      const body = `ข้อ ${id}\nปัญหา: ${catTxt}\nเฉลยในเว็บ: ${payload.answer}${want ? `\nควรเป็น: ${want}` : ""}\nรายละเอียด: ${reason}\n${location.href}`;
-      const repo = ML.APP.config.repo;
+      const body = `ข้อ ${id}\nปัญหา: ${catTxt}\nเฉลยในเว็บ: ${payload.answer}${want ? `\nควรเป็น: ${want}` : ""}\nรายละเอียด: ${reason}\n${ML.pageLink()}`;
       save();
-      msg.innerHTML = `ส่งอัตโนมัติไม่ได้ (ยังไม่ได้ตั้งคิวแจ้ง) · <button class="linkbtn" data-copy="${esc(body)}">คัดลอกข้อความ</button>${repo ? ` · <a target="_blank" rel="noopener" href="https://github.com/${esc(repo)}/issues/new?labels=answer-report&title=${enc(`[${catTxt}] ${id}`)}&body=${enc(body)}">เปิด GitHub Issue</a>` : ""}`;
+      msg.innerHTML = `ส่งอัตโนมัติไม่ได้ (ยังไม่ได้ตั้งคิวแจ้ง) · <button class="linkbtn" data-copy="${esc(body)}">คัดลอกข้อความ</button>`;
       return true;
     }
     return false;
