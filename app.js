@@ -168,8 +168,16 @@
       Object.assign(b, { _base: `${base}/${id}`, _sample: !!sample, exams: [], sets: [], papers: b.papers || [] });
       APP.blocks.push(b);
       pending.push(loadSets(b, id));
+      if (b.abbr) pending.push(loadAbbr(b));
     }
     return pending;
+  }
+  // full forms of abbreviations (abbr.json): a bad file is skipped, answers then have no abbreviation list
+  async function loadAbbr(b) {
+    try {
+      const a = await getJSON(`${b._base}/${b.abbr}`), e = V.validateAbbr(a);
+      if (e.length) APP.problems.push(`${b.id}/${b.abbr}: ${e.slice(0, 3).join(" · ")}`); else b._abbr = a;
+    } catch (e) { APP.problems.push(e.message); }
   }
   async function loadSets(b, id) {
     const sets = await Promise.all(b.exam_sets.map((sid) => getJSON(`${b._base}/exams/${sid}.json`).catch((e) => { APP.problems.push(e.message); return null; })));

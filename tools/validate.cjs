@@ -4,6 +4,7 @@
 const fs = require("fs");
 const path = require("path");
 const V = require("../lib/validate.js");
+const Q = require("../lib/quizcore.js");
 
 const ROOT = path.resolve(__dirname, "..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), "utf8"));
@@ -25,8 +26,10 @@ for (const base of ["data/blocks", "samples/blocks"]) {
         console.log(`✗ ${base}/${id}: ไม่พบไฟล์ ${l.file}`); problems++;
       }
     }
+    const qs = [];
     for (const sid of b.exam_sets || []) {
       const set = read(`${base}/${id}/exams/${sid}.json`);
+      qs.push(...set.questions);
       const se = V.validateExamSet(set, b);
       se.forEach((m) => console.log(`✗ ${base}/${id}/exams/${sid}.json: ${m}`));
       problems += se.length;
@@ -43,6 +46,16 @@ for (const base of ["data/blocks", "samples/blocks"]) {
       }
       const ut = V.untagged(set, b);
       if (ut.length) { noTopic += ut.length; console.log(`⚠ ${base}/${id}/exams/${sid}.json: ยังไม่มีหัวข้อ ${ut.length} ข้อ (${ut.slice(0, 3).join(", ")}${ut.length > 3 ? " …" : ""}) — เพิ่มใน ${base}/${id}/topics.json แล้วรัน node tools/apply_topics.cjs ${id}`); }
+    }
+    if (b.abbr) {
+      const f = `${base}/${id}/${b.abbr}`;
+      if (!fs.existsSync(path.join(ROOT, f))) { console.log(`✗ ${f}: ไม่พบไฟล์`); problems++; }
+      else {
+        const a = read(f), ae = V.validateAbbr(a, new Set(qs.map((q) => q.id)));
+        if (!ae.length) qs.forEach((q) => { const m = V.abbrMissing(Q.abbrTexts(q), a, q.id); if (m.length) ae.push(`${q.id}: คำย่อยังไม่มีคำเต็ม ${m.join(", ")}`); });
+        ae.forEach((m) => console.log(`✗ ${f}: ${m}`));
+        problems += ae.length;
+      }
     }
   }
 }

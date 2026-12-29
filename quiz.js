@@ -149,6 +149,11 @@ window.MedLibQuizUI = function (ML) {
     const ls = lecRefs(q), ids = Object.keys(ls);
     return ids.length ? `<div class="readfirst"><b>ควรอ่าน:</b> ${ids.map((l) => lecLink(b, l, ls[l])).join(" · ")}</div>` : "";
   }
+  // "คำย่อ" at the bottom of the answer: every abbreviation used in this question with its full form
+  function abbrHTML(b, q) {
+    const l = b._abbr ? C.abbrIn(C.abbrTexts(q), b._abbr, q.id) : [];
+    return l.length ? `<div class="abbrs"><h4>คำย่อ</h4><ul>${l.map(([k, v]) => `<li><b>${esc(k)}</b> = ${esc(v)}</li>`).join("")}</ul></div>` : "";
+  }
   function explainHTML(b, q, extra, tone, wrong) {
     const mine = kov()[q.id];
     let h = `<div class="explain"><h3>คำอธิบาย${badgeHTML(q)}</h3>`;
@@ -162,6 +167,7 @@ window.MedLibQuizUI = function (ML) {
     h += refsHTML(b, q);
     h += disputeHTML(q, mine);
     h += reportHTML(b, q, mine);
+    h += abbrHTML(b, q);
     return h + `</div>`;
   }
   // Disputed MCQ: source key vs AI key vs other cohorts, and one tap to pick a side (stored as keyOverride).

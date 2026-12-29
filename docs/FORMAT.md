@@ -68,6 +68,18 @@ One file = one set; the website shows it as a whole set (cohort card → set run
 | `topic` | | a topic `id` from `block.json › topics`. Every exam question should have one once the block has `topics` (`node tools/validate.cjs` warns about missing ones; the set still shows). Questions added in the web form may leave it out |
 | `source` | ✓ | `manual` (web form) / `claude-mcp` (Claude) / `import` (bulk import) |
 
+## abbr.json (คำย่อของบล็อก)
+
+`block.json` → `"abbr": "abbr.json"`. The website lists every abbreviation used in a question, with its full form,
+at the very bottom of the answer. Authors only write the abbreviation; `tools/validate.cjs` fails when one has no full form.
+
+| key | notes |
+|---|---|
+| `abbr {short: full}` | full form, plus a short Thai meaning in brackets when it helps |
+| `levels {C,T,L,S: full}` | spine levels (T10, L1 …), listed once per letter |
+| `only {question id: {short: full or null}}` | another meaning in that question (TEF = thermic effect of food); `null` = not an abbreviation there (Rome IV) |
+| `skip[]` | capital-letter words that need no full form (names, strains, typing errors in old papers) |
+
 ## KF / OSPE question
 
 Same common fields (`id` = `<block>-<cohort>-KF-<nnn>`, `answer_status`, `refs`, `tags`, `source`, …) but instead of

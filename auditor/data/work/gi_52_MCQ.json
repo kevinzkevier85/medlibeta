@@ -802,24 +802,25 @@
     "E": "Somatostatin"
    },
    "correct": "D",
-   "explanation": "CCK หลั่งจาก I cells เมื่อมีไขมัน/โปรตีนใน duodenum → บีบถุงน้ำดี หลั่ง enzyme ตับอ่อน",
+   "explanation": "ไขมันและโปรตีนใน duodenum กระตุ้น I cell ให้หลั่ง CCK ซึ่งสั่งให้ถุงน้ำดีบีบตัวและตับอ่อนหลั่งเอนไซม์พร้อมกัน",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "gastrin หลั่งกรด",
-    "B": "secretin หลั่ง HCO₃⁻",
-    "C": "GIP เพิ่ม insulin",
-    "D": "✓ CCK",
-    "E": "somatostatin ยับยั้ง"
+    "A": "Gastrin ทำงานที่กระเพาะเป็นหลัก คือกระตุ้นการหลั่งกรด",
+    "B": "Secretin ตอบสนองต่อกรด ทำให้ตับอ่อนหลั่ง bicarbonate ไม่ใช่เอนไซม์",
+    "C": "GIP เพิ่มการหลั่ง insulin หลังกินอาหาร ไม่ได้ทำให้ถุงน้ำดีบีบตัว",
+    "D": "✓ CCK ให้ทั้งน้ำดี (ทำให้ไขมันแตกเป็นเม็ดเล็ก) และเอนไซม์ lipase (ย่อยไขมัน) ตรงกับสองอย่างที่โจทย์ถาม",
+    "E": "Somatostatin เป็นตัวยับยั้ง ทำให้ถุงน้ำดีบีบตัวและตับอ่อนหลั่งน้อยลง"
    },
-   "key_concept": "• CCK: I cell (duodenum/jejunum)\n• คลาย sphincter of Oddi\n• ชะลอ gastric emptying",
+   "key_concept": "• ชื่อช่วยจำ: chole = น้ำดี, cysto = ถุง, kinin = ทำให้เคลื่อนไหว รวมกันคือ \"ตัวทำให้ถุงน้ำดีบีบ\"\n• CCK ยังคลายหูรูด sphincter of Oddi เพื่อให้น้ำดีและเอนไซม์ไหลลง duodenum ได้\n• CCK ทำให้กระเพาะปล่อยอาหารช้าลง ไขมันจึงมีเวลาย่อย อาหารมันจึงทำให้อิ่มนาน",
    "mechanism": [
     "อาหารไขมันสูงเข้า duodenum",
     {
-     "s": "I cell หลั่ง cholecystokinin (CCK)",
+     "s": "I cell หลั่ง CCK",
      "answer": true
     },
-    "gallbladder บีบตัวและตับอ่อนหลั่ง enzyme"
+    "ถุงน้ำดีบีบตัว หูรูด Oddi คลาย ตับอ่อนหลั่งเอนไซม์",
+    "น้ำดีและ lipase ช่วยกันย่อยไขมัน"
    ],
    "key_phrases": [
     "high-fat meal",
@@ -924,24 +925,25 @@
     "E": "Mass movement phase"
    },
    "correct": "D",
-   "explanation": "MMC เกิดช่วงอดอาหารทุก ~90–120 นาที กวาดเศษอาหาร ทำให้ท้องร้อง (กระตุ้นโดย motilin)",
+   "explanation": "ท้องว่างข้ามคืนแล้วท้องร้อง เกิดจาก migrating motor complex คือการบีบตัวเป็นรอบทุก 90–120 นาที เพื่อกวาดเศษอาหารที่ค้างออกจากกระเพาะและลำไส้เล็ก",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "cephalic เกี่ยวกับการหลั่ง",
-    "B": "gastric phase หลังกิน",
-    "C": "fed phase หลังกิน",
-    "D": "✓ migrating motor complex",
-    "E": "mass movement ที่ colon"
+    "A": "Cephalic phase เกิดเมื่อเห็น ได้กลิ่น หรือคิดถึงอาหาร เป็นเรื่องการหลั่งน้ำย่อย ไม่ใช่การบีบกวาด",
+    "B": "Gastric phase เริ่มเมื่ออาหารเข้ากระเพาะ แต่คนนี้ยังไม่ได้กินอาหารเช้า",
+    "C": "Fed phase เกิดหลังกินอาหาร ลำไส้บีบเพื่อคลุกเคล้า และตอนนั้น migrating motor complex จะหยุด",
+    "D": "✓ Migrating motor complex ทำงานเฉพาะตอนท้องว่าง และบีบเป็นรอบ ตรงกับคำว่า cyclic ในโจทย์",
+    "E": "Mass movement เกิดที่ลำไส้ใหญ่ ดันอุจจาระไปทาง rectum มักเกิดหลังอาหาร"
    },
-   "key_concept": "• motilin กระตุ้น MMC (erythromycin)\n• phase III แรงสุด\n• ป้องกัน SIBO",
+   "key_concept": "• แยกจากเวลา: ท้องว่าง = migrating motor complex (กวาดของค้าง) · หลังอาหาร = segmentation และ peristalsis (คลุกและดัน)\n• ฮอร์โมนที่กระตุ้นคือ motilin ยา erythromycin จับ receptor ของ motilin ได้ จึงใช้ช่วยให้กระเพาะบีบตัว\n• ถ้าการกวาดนี้เสีย ของค้างในลำไส้เล็กจะทำให้แบคทีเรียโตมากเกิน (SIBO)",
    "mechanism": [
-    "ช่วงอดอาหารข้ามคืน",
-    "motilin กระตุ้น",
+    "อดอาหารข้ามคืน",
+    "Motilin หลั่งเป็นรอบ",
     {
-     "s": "migrating motor complex ทำให้ท้องร้อง (กวาดลำไส้)",
+     "s": "Migrating motor complex บีบกวาดจากกระเพาะไปปลายลำไส้เล็ก",
      "answer": true
-    }
+    },
+    "ลมและน้ำถูกดันผ่านลำไส้ ได้ยินเสียงท้องร้อง"
    ],
    "key_phrases": [
     "before breakfast",
@@ -1592,24 +1594,25 @@
     "E": "Motilin"
    },
    "correct": "B",
-   "explanation": "กรดใน duodenum → S cells หลั่ง secretin → pancreatic duct หลั่ง HCO₃⁻",
+   "explanation": "กรดจากกระเพาะเข้า duodenum กระตุ้น S cell ให้หลั่ง secretin แล้ว secretin สั่งเซลล์ท่อตับอ่อนให้หลั่ง bicarbonate มาแก้ความเป็นกรด",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "GIP เพิ่ม insulin",
-    "B": "✓ secretin",
-    "C": "ghrelin กระตุ้นความหิว",
-    "D": "gastrin เพิ่มกรด",
-    "E": "motilin กระตุ้น MMC"
+    "A": "GIP หลั่งเมื่อมีกลูโคสหรือไขมันในลำไส้ หน้าที่หลักคือเพิ่มการหลั่ง insulin ไม่ใช่ bicarbonate",
+    "B": "✓ Secretin หลั่งเพราะกรดโดยตรง และทำงานที่เซลล์ท่อตับอ่อน ซึ่งเป็นเซลล์ที่หลั่ง bicarbonate",
+    "C": "Ghrelin หลั่งจากกระเพาะตอนท้องว่าง ทำให้หิว",
+    "D": "Gastrin ทำตรงข้าม คือกระตุ้นให้กระเพาะหลั่งกรดเพิ่ม",
+    "E": "Motilin หลั่งตอนอดอาหาร กระตุ้นการบีบกวาดลำไส้ (MMC)"
    },
-   "key_concept": "• secretin: S cell (duodenum)\n• กระตุ้น CFTR ใน duct cell\n• ยับยั้ง gastrin",
+   "key_concept": "• คู่ที่ชอบออกสอบ: กรดเข้าลำไส้ → secretin → ได้ bicarbonate · ไขมันและโปรตีนเข้าลำไส้ → CCK → ได้เอนไซม์ย่อยอาหาร\n• ทำไมต้องแก้กรด: เอนไซม์จากตับอ่อนทำงานได้ดีเมื่อไม่เป็นกรด และเยื่อบุ duodenum ทนกรดไม่ได้เท่ากระเพาะ\n• Secretin ยังลดการหลั่งกรดของกระเพาะด้วย จึงช่วยลดกรดสองทาง",
    "mechanism": [
-    "acid tide: chyme กรดเข้า duodenum",
+    "อาหารที่เป็นกรดเข้า duodenum",
     {
      "s": "S cell หลั่ง secretin",
      "answer": true
     },
-    "duct cell ตับอ่อนหลั่ง HCO₃⁻"
+    "เซลล์ท่อตับอ่อนหลั่ง bicarbonate",
+    "กรดถูกทำให้เป็นกลาง เอนไซม์ตับอ่อนทำงานได้"
    ],
    "key_phrases": [
     "acidic chyme entering the duodenum",
@@ -2786,25 +2789,26 @@
     "E": "CFTR"
    },
    "correct": "E",
-   "explanation": "Cholera toxin → Gs ↑ → cAMP ↑ → CFTR เปิด → Cl⁻ และน้ำออก → rice-water diarrhea",
+   "explanation": "Cholera toxin ทำให้ cAMP ในเซลล์ลำไส้สูงค้าง ช่อง CFTR จึงเปิดปล่อย Cl⁻ ออกมาไม่หยุด แล้ว Na⁺ และน้ำไหลตาม จึงถ่ายเป็นน้ำปริมาณมาก",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "Na/K-ATPase ไม่ใช่ตัวหลั่ง",
-    "B": "GLUT5 ขน fructose",
-    "C": "NKCC1 นำ Cl⁻ เข้าเซลล์ (ช่วย) แต่ตัวหลักคือ CFTR",
-    "D": "SGLT1 ยังทำงาน (ใช้ ORS)",
-    "E": "✓ CFTR"
+    "A": "Na⁺/K⁺ ATPase อยู่อีกด้านของเซลล์ (ด้านติดเลือด) ช่วยรักษาระดับ Na⁺ แต่ไม่ใช่ช่องที่ปล่อย Cl⁻ ลงลำไส้",
+    "B": "GLUT5 ขนน้ำตาล fructose เข้าเซลล์ ไม่เกี่ยวกับ cholera",
+    "C": "NKCC พา Cl⁻ จากเลือดเข้ามาเติมในเซลล์ เป็นตัวช่วย แต่ทางออกสู่ลำไส้ที่ toxin ทำให้เปิดค้างคือ CFTR",
+    "D": "SGLT1 ขน Na⁺ พร้อมกลูโคสเข้าเซลล์ และยังทำงานปกติใน cholera จึงใช้น้ำเกลือแร่รักษาได้",
+    "E": "✓ CFTR เป็นช่องปล่อย Cl⁻ ลงลำไส้ เปิดเมื่อ cAMP สูง"
    },
-   "key_concept": "• cholera: ADP-ribosylation ของ Gs\n• ไม่มีเลือด ไม่ทำลายเยื่อบุ\n• ORS",
+   "key_concept": "• Toxin ล็อก Gs protein ให้เปิดค้าง (ADP-ribosylation) เอนไซม์ adenylate cyclase จึงสร้าง cAMP ไม่หยุด\n• เยื่อบุลำไส้ไม่ถูกทำลาย จึงไม่มีเลือดปนและมักไม่มีไข้ อุจจาระเหมือนน้ำซาวข้าว\n• ทำไม ORS ได้ผล: กลูโคสพา Na⁺ เข้าเซลล์ทาง SGLT1 ที่ยังดีอยู่ แล้วน้ำก็ตามเข้าไป",
    "mechanism": [
-    "cholera toxin",
-    "Gs เปิดค้าง → cAMP ↑",
+    "Cholera toxin ล็อก Gs protein ให้เปิดค้าง",
+    "cAMP ในเซลล์สูง",
     {
-     "s": "CFTR หลั่ง Cl⁻",
+     "s": "CFTR เปิด ปล่อย Cl⁻ ลงลำไส้",
      "answer": true
     },
-    "น้ำตาม → rice-water diarrhea"
+    "Na⁺ และน้ำไหลตาม",
+    "ถ่ายเป็นน้ำซาวข้าว ขาดน้ำเร็ว"
    ],
    "key_phrases": [
     "cholera toxin positive"
@@ -2907,25 +2911,25 @@
     "E": "Magnesium (Mg²⁺)"
    },
    "correct": "C",
-   "explanation": "Food poisoning แบบ secretory (ข้าวผัด = Bacillus cereus) toxin เพิ่ม cAMP → หลั่ง Cl⁻ → น้ำตาม",
+   "explanation": "ข้าวผัดค้างทำให้นึกถึง Bacillus cereus ซึ่ง toxin ที่ทำให้ท้องเสียเพิ่ม cAMP ในเซลล์ลำไส้ ลำไส้จึงหลั่ง Cl⁻ มากขึ้น แล้วน้ำไหลตามออกมา",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "Na⁺ ตามมาแบบ paracellular",
-    "B": "K⁺ ไม่ใช่หลัก",
-    "C": "✓ chloride",
-    "D": "Ca²⁺ ไม่ใช่",
-    "E": "Mg²⁺ ไม่ใช่"
+    "A": "Na⁺ ออกมาด้วยจริง แต่เป็นตัวไหลตามประจุลบของ Cl⁻ ไม่ใช่ตัวที่ toxin กระตุ้นให้หลั่ง",
+    "B": "K⁺ เสียไปกับอุจจาระได้ แต่เป็นผลของการถ่ายมาก ไม่ใช่ตัวที่ดึงน้ำออก",
+    "C": "✓ Cl⁻ ถูกหลั่งก่อน แล้ว Na⁺ และน้ำจึงไหลตาม เป็นกลไกของท้องเสียแบบหลั่งน้ำ",
+    "D": "Ca²⁺ เป็นสัญญาณภายในเซลล์ ลำไส้ไม่ได้หลั่งออกมาเพื่อดึงน้ำ",
+    "E": "Mg²⁺ ทำให้ท้องเสียเมื่อกินเข้าไป เช่น ยาลดกรดหรือยาระบาย เพราะดูดซึมไม่หมดแล้วดึงน้ำไว้ คนละกลไก"
    },
-   "key_concept": "• B. cereus: emetic (ชั่วโมง) / diarrheal\n• ข้าวผัดที่ค้างคืน\n• heat-stable emetic toxin",
+   "key_concept": "• หลักรวม: ท้องเสียเป็นน้ำจาก toxin (cholera, ETEC, Bacillus cereus) มักจบที่ลำไส้หลั่ง Cl⁻ เพิ่ม\n• Bacillus cereus มี 2 แบบ: แบบอาเจียน เริ่มเร็ว 1–6 ชั่วโมง toxin ทนความร้อน · แบบท้องเสีย เริ่มช้ากว่า 6–15 ชั่วโมง\n• ทำไมต้องข้าวผัด: สปอร์ทนการหุง ถ้าวางข้าวไว้นอกตู้เย็น เชื้อจะโตและสร้าง toxin",
    "mechanism": [
-    "toxin ของเชื้อกระตุ้น cAMP ใน enterocyte",
-    "CFTR เปิด",
+    "Toxin ของเชื้อเพิ่ม cAMP ในเซลล์ลำไส้",
+    "ช่องปล่อย Cl⁻ (CFTR) เปิด",
     {
-     "s": "chloride (Cl⁻) ถูกหลั่งออกมาก",
+     "s": "Cl⁻ ถูกหลั่งลงลำไส้มาก",
      "answer": true
     },
-    "น้ำตามออก ท้องเสียเป็นน้ำ"
+    "Na⁺ และน้ำไหลตาม ถ่ายเป็นน้ำ"
    ],
    "key_phrases": [
     "watery diarrhea",
@@ -3569,22 +3573,23 @@
     "E": "Non-normocytic microanemia"
    },
    "correct": "C",
-   "explanation": "ปลาน้ำจืดดิบ → Diphyllobothrium latum แย่ง B12 → megaloblastic (macrocytic) anemia + ชา",
+   "explanation": "กินปลาน้ำจืดดิบเป็นประจำ เสี่ยงพยาธิตืดปลา (Diphyllobothrium latum) ซึ่งแย่ง vitamin B12 ทำให้ซีดแบบเม็ดเลือดแดงใหญ่ (macrocytic) ร่วมกับชามือชาเท้า",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "pancytopenia ไม่ใช่ลักษณะหลัก",
-    "B": "hemolytic ไม่ใช่",
-    "C": "✓ macrocytic anemia",
-    "D": "normocytic ไม่ใช่",
-    "E": "microcytic = ขาดเหล็ก"
+    "A": "Pancytopenia คือเม็ดเลือดต่ำทั้ง 3 ชนิด พบได้เมื่อขาด B12 รุนแรง แต่โจทย์บอกแค่ซีดกับชา ลักษณะหลักจึงเป็นเม็ดเลือดแดงใหญ่",
+    "B": "Hemolytic anemia คือเม็ดเลือดแดงแตกเร็ว ควรมีตัวเหลืองหรือปัสสาวะเข้ม และไม่ทำให้ชา",
+    "C": "✓ ขาด B12 ทำให้สร้าง DNA ช้า เซลล์แบ่งตัวไม่ทันแต่ยังโตต่อ เม็ดเลือดแดงจึงใหญ่",
+    "D": "Normocytic anemia เม็ดเลือดขนาดปกติ เช่น เสียเลือดเฉียบพลันหรือโรคไต ไม่อธิบายอาการชา",
+    "E": "เม็ดเลือดแดงเล็กนึกถึงขาดธาตุเหล็กหรือ thalassemia ซึ่งไม่ทำให้ชามือชาเท้า"
    },
-   "key_concept": "• fish tapeworm\n• B12 deficiency: neuropathy\n• praziquantel",
+   "key_concept": "• ซีด + ชา ให้นึกถึงขาด vitamin B12 ก่อน เพราะ B12 ใช้ทั้งสร้าง DNA และดูแลปลอกประสาท (myelin)\n• ขาด folate ก็เม็ดเลือดแดงใหญ่เหมือนกัน แต่ไม่ทำให้เกิดอาการทางประสาทแบบนี้\n• พยาธิจากปลาดิบ: พยาธิตืดปลา → ขาด B12 · พยาธิใบไม้ตับ (Opisthorchis) → มะเร็งท่อน้ำดี · ทั้งคู่รักษาด้วย praziquantel",
    "mechanism": [
-    "ขาด B12/folate",
-    "DNA synthesis ช้า nuclear–cytoplasmic asynchrony",
+    "กินปลาน้ำจืดดิบ ได้พยาธิตืดปลา",
+    "พยาธิแย่ง vitamin B12 ในลำไส้",
+    "สร้าง DNA ช้า เซลล์แบ่งตัวไม่ทัน",
     {
-     "s": "macrocytic (megaloblastic) anemia",
+     "s": "เม็ดเลือดแดงใหญ่: macrocytic anemia",
      "answer": true
     }
    ],
@@ -3917,24 +3922,25 @@
     "E": "Hepatitis E virus"
    },
    "correct": "E",
-   "explanation": "ตั้งครรภ์ไตรมาส 3 + น้ำไม่สะอาด (fecal-oral) + hepatitis = HEV เสี่ยง fulminant hepatitis",
+   "explanation": "ตับอักเสบในหญิงตั้งครรภ์ไตรมาส 3 ที่น้ำไม่สะอาด นึกถึง hepatitis E เพราะติดทางน้ำและอาหาร และรุนแรงเป็นพิเศษในคนท้อง ถึงขั้นตับวายและทารกตายในครรภ์",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "HAV ไม่รุนแรงในคนท้อง",
-    "B": "HBV ทางเลือด/เพศ",
-    "C": "HCV ทางเลือด",
-    "D": "HDV ต้องมี HBV",
-    "E": "✓ hepatitis E"
+    "A": "Hepatitis A ติดทางน้ำและอาหารเหมือนกัน แต่มักไม่รุนแรงขึ้นเพราะตั้งครรภ์ จุดแยกคือไตรมาส 3 และทารกตายในครรภ์",
+    "B": "Hepatitis B ติดทางเลือด เพศสัมพันธ์ และแม่สู่ลูก ไม่ใช่ทางน้ำ",
+    "C": "Hepatitis C ติดทางเลือดเป็นหลัก และมักไม่มีอาการช่วงแรกแต่กลายเป็นเรื้อรัง",
+    "D": "Hepatitis D เกิดเดี่ยวไม่ได้ ต้องมี hepatitis B อยู่ด้วย และติดทางเลือด",
+    "E": "✓ Hepatitis E ตรงทั้งสองเงื่อนไข คือติดทางน้ำ และอันตรายมากในไตรมาส 3"
    },
-   "key_concept": "• HEV: mortality ~20% ในคนท้อง\n• fecal-oral\n• ไม่เป็นเรื้อรัง (ยกเว้นภูมิต่ำ)",
+   "key_concept": "• จำทางติด: A กับ E ติดทางปาก (น้ำ อาหาร) · B, C, D ติดทางเลือด\n• Hepatitis E ในคนท้องไตรมาส 3 อัตราตายสูงได้ถึงประมาณ 20% ส่วนคนทั่วไปมักหายเอง\n• Hepatitis E ปกติไม่เป็นเรื้อรัง ยกเว้นคนภูมิคุ้มกันต่ำ เช่น ผู้ปลูกถ่ายอวัยวะ",
    "mechanism": [
-    "สัมผัสหมู/อาหารปนเปื้อน HEV",
-    "หญิงตั้งครรภ์ติด HEV รุนแรง",
+    "ดื่มน้ำที่ปนเปื้อนอุจจาระ",
     {
-     "s": "Hepatitis E ทำตับวายและทารกเสียชีวิตในครรภ์",
+     "s": "ติดเชื้อ hepatitis E ขณะตั้งครรภ์ไตรมาส 3",
      "answer": true
-    }
+    },
+    "ตับอักเสบรุนแรง เสี่ยงตับวาย",
+    "เสี่ยงทารกตายในครรภ์"
    ],
    "key_phrases": [
     "third trimester",
@@ -4283,24 +4289,25 @@
     "E": "Vibrio cholerae"
    },
    "correct": "A",
-   "explanation": "ETEC = สาเหตุ traveler's diarrhea ที่พบบ่อยที่สุด",
+   "explanation": "ETEC เป็นสาเหตุที่พบบ่อยที่สุดของ traveler's diarrhea ติดจากอาหารหรือน้ำที่ปนเปื้อน แล้วสร้าง toxin ทำให้ถ่ายเป็นน้ำ",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "✓ ETEC",
-    "B": "EHEC ถ่ายเป็นเลือด HUS",
-    "C": "EPEC ก่อท้องเสียในทารก ไม่ใช่สาเหตุหลักของ traveler's diarrhea",
-    "D": "Shigella dysentery",
-    "E": "Vibrio cholerae ระบาดเฉพาะที่"
+    "A": "✓ ETEC เกาะลำไส้เล็กแล้วสร้าง toxin 2 ชนิด (LT และ ST) ทำให้ลำไส้หลั่งน้ำ โดยไม่ทำลายเยื่อบุ",
+    "B": "EHEC ทำให้ถ่ายเป็นเลือด มักมาจากเนื้อวัวสุกไม่พอ และเสี่ยงไตวายจาก HUS",
+    "C": "EPEC ทำให้ท้องเสียในทารกและเด็กเล็กเป็นหลัก โดยเกาะแล้วทำลาย microvilli",
+    "D": "Shigella dysenteriae ทำให้เป็นบิด คือถ่ายเป็นมูกเลือด มีไข้ ปวดเบ่ง",
+    "E": "Vibrio cholerae ถ่ายเป็นน้ำเหมือนกันแต่รุนแรงกว่ามาก และมักระบาดเป็นพื้นที่ นักท่องเที่ยวทั่วไปพบน้อย"
    },
-   "key_concept": "• ETEC: LT/ST\n• อาหาร/น้ำปนเปื้อน\n• หายเองใน 3–5 วัน",
+   "key_concept": "• จำตัวอักษร: T = Toxigenic และ Traveler (ถ่ายเป็นน้ำ) · H = Hemorrhagic (เลือด, HUS) · P = Pediatric (เด็กเล็ก) · I = Invasive (คล้าย Shigella)\n• LT เพิ่ม cAMP เหมือน cholera toxin · ST เพิ่ม cGMP · ทั้งคู่จบที่หลั่ง Cl⁻ แล้วน้ำไหลตาม\n• ส่วนใหญ่หายเองใน 3–5 วัน การรักษาหลักคือให้น้ำเกลือแร่",
    "mechanism": [
     {
-     "s": "ETEC กินน้ำ/อาหารปนเปื้อน",
+     "s": "กินอาหารหรือน้ำที่ปนเปื้อน ETEC",
      "answer": true
     },
-    "สร้าง LT/ST toxin",
-    "traveler's diarrhea"
+    "เชื้อเกาะลำไส้เล็ก สร้าง LT และ ST",
+    "cAMP และ cGMP สูง ลำไส้หลั่ง Cl⁻",
+    "น้ำไหลตาม ถ่ายเป็นน้ำ"
    ],
    "key_phrases": [
     "traveler’s diarrhea"
@@ -5441,24 +5448,25 @@
     "E": "Vitamin C"
    },
    "correct": "D",
-   "explanation": "ทารกแรกเกิดเลือดออกที่สะดือ = vitamin K deficiency bleeding (ป้องกันด้วยฉีด vit K แรกเกิด)",
+   "explanation": "ทารกแรกเกิดเลือดออกที่สะดือโดยไม่มีการบาดเจ็บ นึกถึงขาด vitamin K เพราะตับต้องใช้ vitamin K ทำให้โปรตีนแข็งตัวของเลือดทำงานได้",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "vit A ตาบอดกลางคืน",
-    "B": "vit D กระดูก",
-    "C": "vit E hemolysis ในทารกคลอดก่อน",
-    "D": "✓ vitamin K",
-    "E": "vit C scurvy"
+    "A": "ขาด vitamin A ทำให้ตาบอดกลางคืนและตาแห้ง ไม่ทำให้เลือดออก",
+    "B": "ขาด vitamin D ทำให้กระดูกอ่อนในเด็ก (rickets) ไม่เกี่ยวกับการแข็งตัวของเลือด",
+    "C": "ขาด vitamin E ทำให้เม็ดเลือดแดงแตกง่ายในทารกคลอดก่อนกำหนด คือซีด ไม่ใช่เลือดออก",
+    "D": "✓ Vitamin K ใช้สร้าง factor II, VII, IX และ X ให้ทำงานได้ ถ้าขาด เลือดจะหยุดยาก",
+    "E": "ขาด vitamin C (scurvy) ทำให้เลือดออกตามเหงือกเพราะ collagen ไม่แข็งแรง แต่ใช้เวลาหลายเดือน ไม่เกิดตั้งแต่แรกเกิด"
    },
-   "key_concept": "• รกผ่าน vit K น้อย\n• ลำไส้ยังไม่มีแบคทีเรีย\n• นมแม่มี vit K น้อย",
+   "key_concept": "• ทำไมทารกแรกเกิดขาดง่าย: vitamin K ผ่านรกได้น้อย · ลำไส้ยังไม่มีแบคทีเรียที่ช่วยสร้าง · นมแม่มี vitamin K น้อย\n• ป้องกันโดยฉีด vitamin K ให้ทารกทุกคนหลังคลอด\n• จำ factor ที่ใช้ vitamin K: 2, 7, 9, 10 รวมทั้ง protein C และ protein S · ตรวจเลือดพบ PT ยาว",
    "mechanism": [
-    "ทารกแรกเกิด vitamin K ต่ำ",
-    "factor II, VII, IX, X ไม่ถูก γ-carboxylate",
     {
-     "s": "ขาด vitamin K เลือดออกที่สายสะดือ",
+     "s": "ทารกแรกเกิดขาด vitamin K",
      "answer": true
-    }
+    },
+    "Factor II, VII, IX, X ที่ตับสร้างทำงานไม่ได้",
+    "เลือดแข็งตัวช้า",
+    "เลือดออกที่สะดือ"
    ],
    "key_phrases": [
     "newborn infant",
@@ -5623,24 +5631,25 @@
     "E": "Peritonitis"
    },
    "correct": "B",
-   "explanation": "SAAG = 3.8 − 2.5 = 1.3 (≥ 1.1 = portal HT) + ascitic protein ต่ำ (< 2.5) = liver cirrhosis",
+   "explanation": "SAAG = 3.8 − 2.5 = 1.3 (ตั้งแต่ 1.1 ขึ้นไป) แปลว่าน้ำในท้องเกิดจากความดันหลอดเลือดดำ portal สูง และโปรตีนในน้ำต่ำ (1.5 ซึ่งน้อยกว่า 2.5) จึงเข้ากับตับแข็ง",
    "image": null,
    "issues": [],
    "option_why": {
-    "A": "heart failure: SAAG สูงแต่ protein สูง (≥ 2.5)",
-    "B": "✓ liver cirrhosis",
-    "C": "SBP ต้องมี PMN ≥ 250",
-    "D": "nephrotic: SAAG ต่ำ",
-    "E": "peritonitis: SAAG ต่ำ"
+    "A": "หัวใจล้มเหลวให้ SAAG สูงเหมือนกัน แต่ผนัง sinusoid ในตับยังปกติ โปรตีนรั่วออกได้มาก โปรตีนในน้ำจึงมักเป็น 2.5 ขึ้นไป ข้อนี้ได้แค่ 1.5",
+    "B": "✓ ตับแข็งมีพังผืดขวางเลือด ความดัน portal จึงสูง (SAAG สูง) และพังผืดปิดรูของ sinusoid โปรตีนจึงรั่วออกมาน้อย",
+    "C": "SBP คือน้ำในท้องที่ติดเชื้อ ต้องมีไข้หรือปวดท้อง และนับ neutrophil ในน้ำได้ตั้งแต่ 250 เซลล์/µL ข้อนี้ไม่มีข้อมูลเหล่านี้",
+    "D": "Nephrotic syndrome เสีย albumin ทางปัสสาวะ albumin ในเลือดจึงต่ำมาก และ SAAG ต่ำกว่า 1.1 แต่คนนี้ albumin 3.8 ยังปกติ",
+    "E": "เยื่อบุช่องท้องอักเสบทำให้โปรตีนรั่วออกมามาก SAAG จึงต่ำกว่า 1.1 และโปรตีนในน้ำสูง"
    },
-   "key_concept": "• SAAG ≥ 1.1 = portal HT\n• protein < 2.5 = sinusoid ตับเสีย (cirrhosis)\n• protein ≥ 2.5 = cardiac/Budd-Chiari",
+   "key_concept": "• ขั้นที่ 1 ดู SAAG (albumin ในเลือด ลบ albumin ในน้ำ): ตั้งแต่ 1.1 ขึ้นไป = ความดัน portal สูง · ต่ำกว่า 1.1 = สาเหตุอื่น เช่น ติดเชื้อ มะเร็ง nephrotic syndrome\n• ขั้นที่ 2 ถ้า SAAG สูง ดูโปรตีนในน้ำ: ต่ำกว่า 2.5 = ตับแข็ง · ตั้งแต่ 2.5 ขึ้นไป = หัวใจล้มเหลว หรือ Budd-Chiari syndrome\n• จุดหลอก: โจทย์ให้ประวัติโรคหัวใจมาล่อ ให้ตัดสินจากโปรตีนในน้ำ",
    "mechanism": [
     {
-     "s": "liver cirrhosis",
+     "s": "ตับแข็ง: พังผืดขวางเลือดในตับ",
      "answer": true
     },
-    "portal hypertension และ albumin ต่ำ",
-    "ascites และบวม"
+    "ความดันหลอดเลือดดำ portal สูง",
+    "น้ำถูกดันออกจากหลอดเลือด แต่โปรตีนออกมาได้น้อย",
+    "น้ำในท้อง: SAAG สูง โปรตีนต่ำ"
    ],
    "key_phrases": [
     "Serum albumin: 3.8 g/dL",

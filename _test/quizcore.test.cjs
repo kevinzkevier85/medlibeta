@@ -205,4 +205,26 @@ t("stemMarks: no phrases or empty phrase → stem unchanged", () => {
   assert.deepStrictEqual(Q.stemMarks("abc", ["", null]), [{ t: "abc", k: false }]);
   assert.deepStrictEqual(Q.stemMarks("", ["x"]), []);
 });
+const AB = { abbr: { ICC: "Interstitial cells of Cajal", IBS: "Irritable bowel syndrome", "IBS-D": "IBS ท้องเสียเด่น", HT: "Hypertension", "5-HT₃": "Serotonin receptor type 3", TEF: "Tracheoesophageal fistula", IV: "Intravenous" }, levels: { L: "Lumbar" }, only: { q1: { TEF: "Thermic effect of food", IV: null }, q2: { L: null } } };
+const abk = (t, id) => Q.abbrIn([t], AB, id).map((x) => x[0]);
+t("abbrIn: lists each abbreviation once, in order of appearance", () => {
+  assert.deepStrictEqual(Q.abbrIn(["IBS แล้ว ICC", "ICC"], AB), [["IBS", "Irritable bowel syndrome"], ["ICC", "Interstitial cells of Cajal"]]);
+});
+t("abbrIn: the longest form wins, parts of words are not matched", () => {
+  assert.deepStrictEqual(abk("IBS-D"), ["IBS-D"]);
+  assert.deepStrictEqual(abk("5-HT₃ antagonist"), ["5-HT₃"]);
+  assert.deepStrictEqual(abk("portal HT"), ["HT"]);
+  assert.deepStrictEqual(abk("ICCX TICC"), []);
+});
+t("abbrIn: a question can change or switch off a meaning", () => {
+  assert.deepStrictEqual(Q.abbrIn(["TEF Rome IV"], AB, "q1"), [["TEF", "Thermic effect of food"]]);
+  assert.deepStrictEqual(abk("L1–L3", "x"), ["L"]);
+  assert.deepStrictEqual(abk("L3", "q2"), []);
+  assert.deepStrictEqual(abk("L9", "x"), []);
+});
+t("abbrTexts: reads stem, options, reasons, steps and KF items", () => {
+  const s = Q.abbrTexts({ stem: "a", options: { A: "b" }, option_why: { A: "c" }, mechanism: ["d", { s: "e", answer: true }], items: [{ id: "XX", prompt: "f", key_image: "KF.jpg", mechanism: ["g"] }] });
+  assert.deepStrictEqual(s, ["a", "b", "c", "d", "e", "f", "g"]);
+});
+
 console.log(`\n${pass} ผ่าน`);
