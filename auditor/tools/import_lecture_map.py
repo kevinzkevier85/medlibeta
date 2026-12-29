@@ -2,7 +2,7 @@
 
   python auditor/tools/import_lecture_map.py --map <mcq_lecture_map.json> --block GI [--drive-ids <json>] [--offsets <json>]
 
-Reads the lecture map made outside the repo (GI: projects/GI/lecture/_build_mcq_map.py):
+Reads the lecture map made in analysis/ (GI: analysis/GI/lecture/_build_mcq_map.py):
   questions[<question id>] = {refs: [{lecture, pages}], weak}, pages[<lecture>] = page count.
 Writes
   data/blocks/<B>/topics.json › lectures[<question id>] = [{lecture, pages}]   (topics/questions kept)
@@ -11,7 +11,7 @@ then run  node tools/apply_topics.cjs <B>  to put the refs into the exam files (
   the map no longer gives are removed).
 Questions not on the site are skipped with a warning; questions with no refs are skipped.
 --drive-ids: {"<lecture id>": "<drive file id>"}; ids already in block.json are kept.
---offsets: {"<file name in map.files>": n} (GI/lecture-toc/_offsets.json): the PDFs on Drive have n
+--offsets: {"<file name in map.files>": n} (analysis/GI/lecture-toc/_offsets.json): only when the PDFs on Drive have n
   contents pages in front, so page counts and lecture pages are shifted by n (map pages stay original).
 """
 import argparse, json, os, sys

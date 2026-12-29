@@ -91,7 +91,7 @@ node auditor/tools/check_site.mjs END 52                     # QA ในเว�
 
 ## KF — ขั้นตอนต่อชุด (เริ่ม 2026-11-07 ที่ชุด 52 แล้วไล่ลง)
 ```
-cp "../END/ข้อสอบ/KF/<ข้อสอบ>.pdf" auditor/source/end_<c>_KF__exam.pdf  (และ __key.pdf)   # หรือดาวน์โหลดจาก Drive
+cp "analysis/END/ข้อสอบ/KF/<ข้อสอบ>.pdf" auditor/source/end_<c>_KF__exam.pdf  (และ __key.pdf)   # หรือดาวน์โหลดจาก Drive
 python auditor/tools/drive_walk_public.py 1xM-kIO6FthQ021JfvWnYB3kkwh1Ht3HZ --path preclinic/2/endocrine/kf   # id ไฟล์ใน Drive (ไม่ต้องมี key)
   → เพิ่มชุดใน data/inventory.json · AI อ่านทุกหน้าของข้อสอบและเฉลยด้วยตา → data/work/end_<c>_KF.kf.json
   → รูปทุกรูปใส่ data/images.json → crop_images.py --set end_<c>_KF → เปิดดูไฟล์ที่ได้ทุกรูป
