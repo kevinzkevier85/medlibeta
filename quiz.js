@@ -643,6 +643,7 @@ window.MedLibQuizUI = function (ML) {
       return ids.length ? `${ids.length}/${ids.filter((q) => res[q.id] >= 0.999).length}` : "–";
     };
     h += `<nav class="tabs bptabs">${types.map((x) => `<a class="tab ${x === ty ? "on" : ""}" href="#/blueprint/${enc(b.id)}/${x}">${x}</a>`).join("")}</nav>`;
+    if (!r.tagged && !hasSpec) { ML.main.innerHTML = h + `<div class="empty">ข้อสอบ ${ty} ของบล็อกนี้ยังไม่ระบุ lecture (${r.untagged} ข้อ)</div>`; return; }
     h += `<div class="tablewrap"><table class="blueprint"><thead><tr><th>Lecture</th>${hasSpec ? "<th>ปีนี้ (spec)</th>" : ""}${cols.map((c) => `<th>${c}</th>`).join("")}<th>รวม</th><th>ฉันทำ/ถูก</th><th></th></tr></thead><tbody>${r.rows.map((x) => {
       const cells = cols.map((c) => { const n = x.byCohort[c] || 0; return `<td class="n" style="--a:${(n / max).toFixed(2)}">${n}</td>`; }).join("");
       return `<tr data-l="${esc(x.id)}"><td class="bplec">${esc(lecName(b, x.id))}</td>${hasSpec ? `<td class="spec">${x.spec === null ? "–" : x.spec}</td>` : ""}${cells}<td class="tot">${x.total}</td><td>${mine(x.id)}</td>

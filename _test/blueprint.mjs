@@ -95,6 +95,14 @@ await t("block with no lectures → message, no table", async () => {
   assert.match(await p.textContent("#main, main"), /ยังไม่มีข้อมูล lecture/);
 });
 
+await t("type with no lecture tags and no spec → message instead of a table of zeros", async () => {
+  const p = await page();
+  await p.go("#/blueprint/END/OSPE");
+  assert.strictEqual(await p.$("table.blueprint"), null);
+  assert.match(await p.textContent("#main, main"), /OSPE ของบล็อกนี้ยังไม่ระบุ lecture/);
+  assert.ok(await p.$("a[href='#/blueprint/END/MCQ']"), "tabs still there");
+});
+
 await t("390 px: page does not scroll sideways", async () => {
   const p = await page(null, 390);
   await p.go("#/blueprint/GI");
