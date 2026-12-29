@@ -1,5 +1,7 @@
 # แบบฟอร์มเฉลย MCQ (ใช้ทุกบล็อก) — แบบเดียวกับ CVS/END ปี 52
 
+> หลักการวิเคราะห์ที่ใช้อยู่ตอนนี้รวมไว้ที่ `analysis/PRINCIPLES.th.md` ถ้าขัดกับไฟล์นี้ให้ยึดไฟล์นั้น
+
 แทน `<block>` = บล็อก (end, gi…) และ `<c>` = ปี (เช่น 52; 42-43 สำหรับชุด end_42-43_MCQ)
 
 Rewrite the answer explanations of ONE MedLib exam set, **<block>_<c>_MCQ** (Endocrine MCQ), into the CVS-style layout. Goal (from the user): explanations that are easy to understand, plus concepts worth re-reading that make the student think.

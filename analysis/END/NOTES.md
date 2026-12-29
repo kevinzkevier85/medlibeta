@@ -1,5 +1,7 @@
 # CLAUDE.md — Endocrine Exam Analysis + Linkbook
 
+> หลักการวิเคราะห์ที่ใช้อยู่ตอนนี้รวมไว้ที่ `analysis/PRINCIPLES.th.md` ถ้าขัดกับไฟล์นี้ให้ยึดไฟล์นั้น
+
 โปรเจกต์พี่น้องของ `projects/CVS/` (ใช้ pipeline และ template ชุดเดียวกัน — แผนเต็ม/มาตรฐานคำอธิบายอยู่ใน `../CVS/CLAUDE.md` ข้อ 5.1 และ 6)
 ทุก session: อ่าน `Output/PROGRESS.md` → `Output/REVIEW.md` → ทำต่อจากจุดที่ค้าง ตอบผู้ใช้เป็นภาษาไทย ศัพท์แพทย์ภาษาอังกฤษ
 

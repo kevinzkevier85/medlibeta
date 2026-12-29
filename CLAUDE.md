@@ -10,6 +10,7 @@
 - PDF จริงอยู่ Google Drive (แชร์ "ทุกคนที่มีลิงก์") ใน repo เก็บแค่ `drive_file_id`
 - `config.json` มี Drive API key (เฉพาะเครื่อง, gitignored) **ห้ามเปิดอ่าน** สคริปต์อ่านเองได้แต่ห้ามพิมพ์ key · เว็บออนไลน์ใช้ Cloudflare Worker (`worker/drive-proxy.js`) ผ่าน `site.json › drive_proxy_url`
 - ข้อสอบที่ตรวจแล้วมาจาก `auditor/` (แผน: `prompt-exam-auditor.md`, สถานะ: `auditor/PROGRESS.md`) — ไฟล์ `data/blocks/*/exams/*.json` ที่มี `generated_by` ห้ามแก้มือ ให้แก้ที่ `auditor/data/work` แล้ว build ใหม่
+- **วิเคราะห์ข้อสอบ** (ตรวจเฉลย จับคู่หน้า lecture นับว่าเรื่องไหนออกบ่อย): อ่าน `analysis/PRINCIPLES.th.md` ก่อนทำทุกครั้ง · ไฟล์และคำสั่งอยู่ใน `analysis/README.md`
 - ค่ากลาง `defaults.json` / ค่าส่วนตัว localStorage key `medlib.user.v1` / PDF cache IndexedDB `medlib`
 
 ## แบบฟอร์มเฉลย MCQ (ผู้ใช้สั่ง 2026-11-11 — ใช้กับทุกบล็อก/ทุกปี)

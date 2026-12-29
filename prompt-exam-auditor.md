@@ -1,5 +1,7 @@
 # CLAUDE.md — PSU Exam Auditor (ตรวจ + ซ่อมคลังข้อสอบทุก block)
 
+> หลักการวิเคราะห์ที่ใช้อยู่ตอนนี้รวมไว้ที่ `analysis/PRINCIPLES.th.md` ถ้าขัดกับไฟล์นี้ให้ยึดไฟล์นั้น
+
 ไฟล์นี้คือ**แผนงานฉบับเดียวที่ใช้อ้างอิง**ของโปรเจกต์ อ่านให้ครบก่อนเริ่มงานทุก session
 
 ตัวย่อ: MCQ (Multiple Choice Question – ข้อสอบปรนัย), KF (Key Feature – ข้อสอบสถานการณ์), OSPE (Objective Structured Practical Examination – ข้อสอบสถานี), OCR (Optical Character Recognition – แปลงภาพเป็นข้อความ), ToS (Table of Specifications – ตารางกำหนดเนื้อหาข้อสอบ)
