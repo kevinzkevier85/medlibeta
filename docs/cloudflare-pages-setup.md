@@ -1,6 +1,6 @@
 # ตั้งเว็บที่ medlibeta.pages.dev (Cloudflare Pages · ฟรี)
 
-เว็บเดิม `kevinzkevier85.github.io/medlibeta` ยังใช้ได้ตามเดิม อันนี้เป็นลิงก์ที่สอง ดึงจาก repo เดียวกัน
+นี่คือที่อยู่เดียวของเว็บ ทุกลิงก์ที่แชร์หรือเขียนในเอกสารให้ใช้ `https://medlibeta.pages.dev` เท่านั้น
 push เข้า `main` เมื่อไร Cloudflare ทำเว็บใหม่ให้เองภายใน 1–2 นาที
 
 ## 1. สร้างเว็บ
