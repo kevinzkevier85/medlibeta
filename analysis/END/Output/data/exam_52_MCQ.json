@@ -1,0 +1,4521 @@
+{
+ "meta": {
+  "set_id": "52_MCQ",
+  "year": 52,
+  "type": "MCQ",
+  "title": "Endocrine MCQ Med PSU 52",
+  "source_file": "ข้อสอบ/MCQ/MCQ_Endocrine [MED PSU 52].pdf",
+  "time_limit_min": 120,
+  "n_source_items": 81,
+  "skipped_blank_recall": [
+   3,
+   7,
+   9,
+   16,
+   19,
+   22,
+   24,
+   26,
+   31,
+   36,
+   39,
+   43,
+   64,
+   74
+  ],
+  "recall_topics": [
+   {
+    "n": 7,
+    "topic": "Hypophyseal portal vein อุดตัน → ACTH (ตามโน้ตเฉลย)",
+    "lecture_guess": [
+     "L02",
+     "L03"
+    ]
+   },
+   {
+    "n": 19,
+    "topic": "21-hydroxylase deficiency: cortisol/aldosterone ↓ ACTH ↑ androgen ↑",
+    "lecture_guess": [
+     "CC2"
+    ]
+   },
+   {
+    "n": 43,
+    "topic": "Insulin → PFK-2 dephosphorylation, F2,6BP ↑, GLUT4 (คล้ายข้อ 42)",
+    "lecture_guess": [
+     "L10"
+    ]
+   },
+   {
+    "n": 64,
+    "topic": "Type 1 DM",
+    "lecture_guess": [
+     "SDL4"
+    ]
+   }
+  ],
+  "recall_note": "ชุดจำมา 81 ข้อ: ใช้ได้ 67 ข้อ; ข้อ 3, 9, 16, 22, 24, 26, 31, 36, 39, 74 ว่าง; ข้อ 7, 19, 43, 64 มีเพียงโน้ต (เก็บเป็นหัวข้อ)"
+ },
+ "questions": [
+  {
+   "id": "52-MCQ-001",
+   "n": 1,
+   "type": "MCQ",
+   "stem": "Which hormone is initially synthesized as preprohormone, then processed into prohormone, and finally converted into its active form before being released into circulation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Glucagon",
+     "why": "ถูก — peptide hormone สร้างเป็น preprohormone → prohormone → hormone"
+    },
+    {
+     "key": "B",
+     "text": "Epinephrine",
+     "why": "Catecholamine สร้างจาก tyrosine ด้วย enzyme ไม่ผ่าน prohormone"
+    },
+    {
+     "key": "C",
+     "text": "Aldosterone",
+     "why": "Steroid สร้างจาก cholesterol"
+    },
+    {
+     "key": "D",
+     "text": "Glucocorticoid",
+     "why": "Steroid สร้างจาก cholesterol"
+    },
+    {
+     "key": "E",
+     "text": "Thyroid hormone",
+     "why": "Amine สร้างบน thyroglobulin (iodination + coupling)"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Peptide/protein: ER (signal peptide) → Golgi → เก็บใน granule → exocytosis เมื่อถูกกระตุ้น\n• Steroid: cholesterol → enzyme ใน mitochondria/SER → ไม่เก็บ หลั่งทันทีที่สร้าง\n• Amine: catecholamine (tyrosine), thyroid hormone (tyrosine บน thyroglobulin)\nTrap: thyroid hormone มี 'precursor protein' (thyroglobulin) แต่ไม่ใช่ prepro→pro hormone",
+   "explanation": "Glucagon เป็น peptide hormone → ผ่าน preprohormone → prohormone (proglucagon) → active",
+   "source_note": "Preprohormone → Prohormone → Active hormone เปนกระบวนการที่พบใน peptide hormones (ฮอรโมนชนิดเปปไทด) ซึ่งกลูคากอนเปนpeptide hormone",
+   "refs": [
+    {
+     "lecture": "L01",
+     "pages": [
+      10,
+      10
+     ],
+     "focus": "Peptide hormone: preprohormone → prohormone → hormone เก็บใน granule",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L01",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "Classification: peptide / steroid / amine",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "recall",
+    "topic": "Hormone synthesis classes",
+    "lecture_guess": [
+     "L01"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-002",
+   "n": 2,
+   "type": "MCQ",
+   "stem": "Which of the following receptors has a mechanism of action most similar to the insulin receptor?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Glucagon receptor",
+     "why": "GPCR (Gs → cAMP)"
+    },
+    {
+     "key": "B",
+     "text": "Growth hormone receptor",
+     "why": "Cytokine receptor + JAK2-STAT (ไม่มี kinase ในตัว)"
+    },
+    {
+     "key": "C",
+     "text": "IGF-1 receptor",
+     "why": "ถูก — receptor tyrosine kinase เหมือน insulin receptor (α2β2)"
+    },
+    {
+     "key": "D",
+     "text": "β-adrenergic receptor",
+     "why": "GPCR (Gs)"
+    },
+    {
+     "key": "E",
+     "text": "PTH receptor",
+     "why": "GPCR (Gs/Gq)"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• RTK (kinase ในตัว): insulin, IGF-1, growth factors\n• Cytokine receptor + JAK: GH, prolactin, leptin, EPO\n• GPCR: glucagon, PTH, β-adrenergic, TSH, ACTH\n• Intracellular (nuclear): steroid, thyroid hormone\nTrap: GH receptor ก็ phosphorylate tyrosine แต่ใช้ JAK2 ที่มาเกาะ ไม่ใช่ kinase ของ receptor เอง",
+   "explanation": "Insulin receptor = RTK ในตัว → IGF-1 receptor เป็น RTK แบบเดียวกัน",
+   "source_note": "Insulin receptor เปน receptor tyrosine kinase (RTK) ทำงานโดย: Ligand (insulin) จับกับ receptor → receptor dimerization เกิด autophosphorylation ของ tyrosine residues กระตุน signaling pathways (เชน PI3K-Akt, MAPK) IGF-1 receptor ก็เปน RTK เชนเดียวกับ insulin receptor และมีกลไกการสงสัญญาณคลายกันมาก",
+   "refs": [
+    {
+     "lecture": "L01",
+     "pages": [
+      27,
+      28
+     ],
+     "focus": "Tyrosine kinase receptor (insulin, IGF-1) vs JAK-associated receptor (GH, PRL)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Hormone receptor classes",
+    "lecture_guess": [
+     "L01"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-004",
+   "n": 4,
+   "type": "MCQ",
+   "stem": "A receptor tyrosine kinase (RTK) is activated upon ligand binding, leading to dimerization and subsequent activation of its intrinsic kinase activity. This activation process involves the addition of phosphate groups to specific tyrosine residues within the receptor itself. What is this process called?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Transcription",
+     "why": "สร้าง mRNA จาก DNA"
+    },
+    {
+     "key": "B",
+     "text": "Autophosphorylation",
+     "why": "ถูก — RTK dimerize แล้วเติม phosphate บน tyrosine ของกันและกัน"
+    },
+    {
+     "key": "C",
+     "text": "Ubiquitination",
+     "why": "ติด ubiquitin เพื่อส่งไปย่อยใน proteasome"
+    },
+    {
+     "key": "D",
+     "text": "Glycosylation",
+     "why": "เติม carbohydrate"
+    },
+    {
+     "key": "E",
+     "text": "Proteolysis",
+     "why": "ตัด protein"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Ligand จับ RTK",
+    "Receptor dimerization",
+    "Intrinsic tyrosine kinase active",
+    {
+     "s": "Autophosphorylation ของ tyrosine residues",
+     "answer": true
+    },
+    {
+     "s": "Docking ของ adaptor (IRS/SH2)",
+     "note": "→ PI3K/Akt, MAPK"
+    }
+   ],
+   "key_concept": "• Ligand จับ → receptor dimerize → kinase domain phosphorylate กันเอง (trans-autophosphorylation)\n• P-tyrosine เป็นที่จับของ adaptor (IRS, SH2 protein) → PI3K/Akt, Ras/MAPK\nTrap: เรียกว่า 'auto' แม้จริงๆ จะเป็น cross-phosphorylation ระหว่าง 2 subunit",
+   "explanation": "RTK เติม phosphate บน tyrosine ของตัวเอง = autophosphorylation",
+   "source_note": "เมื่อ ligand จับกับ Receptor Tyrosine Kinase (RTK) → receptor จะ dimerize → กระตุน intrinsic tyrosine kinase activity Receptor จะ เติมหมูฟอสเฟต (phosphate group) บน tyrosine residues ของตัวมันเอง (self-phosphorylation) → เรียกวา autophosphorylation",
+   "refs": [
+    {
+     "lecture": "L01",
+     "pages": [
+      27,
+      27
+     ],
+     "focus": "RTK: ligand → dimerization → autophosphorylation ของ tyrosine",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L10",
+     "pages": [
+      6,
+      6
+     ],
+     "focus": "Insulin receptor α2β2 → autophosphorylation → IRS",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "recall",
+    "topic": "RTK signaling",
+    "lecture_guess": [
+     "L01",
+     "L10"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-005",
+   "n": 5,
+   "type": "MCQ",
+   "stem": "Which of the following drugs is known to increase the risk of heart failure?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Acarbose",
+     "why": "α-glucosidase inhibitor — ADR ทาง GI"
+    },
+    {
+     "key": "B",
+     "text": "Metformin",
+     "why": "ไม่มีผลต่อ fluid; ADR = lactic acidosis, GI"
+    },
+    {
+     "key": "C",
+     "text": "Sitagliptin",
+     "why": "DPP-4 inhibitor (saxagliptin/alogliptin มีสัญญาณ HF แต่ไม่ใช่ตัวหลักที่ข้อสอบต้องการ)"
+    },
+    {
+     "key": "D",
+     "text": "Glipizide",
+     "why": "Sulfonylurea — ADR = hypoglycemia, weight gain"
+    },
+    {
+     "key": "E",
+     "text": "Pioglitazone",
+     "why": "ถูก — TZD (PPAR-γ) → fluid retention → HF"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• TZD: PPAR-γ agonist → ↑ insulin sensitivity\n• ADR: fluid retention/edema, HF, weight gain, fracture (ดูข้อ 79)\n• ห้ามใช้ใน NYHA III–IV HF\nTrap: SGLT2i (empagliflozin) กลับ 'ลด' HF hospitalization",
+   "explanation": "Pioglitazone (TZD) → Na/water retention → edema → ทำให้ heart failure แย่ลง",
+   "source_note": "Pioglitazone เปนยากลุม Thiazolidinediones (TZDs) ออกฤทธิ์กระตุน PPAR-γ → เพิ่ม insulin sensitivity ผลขางเคียงสำคัญคือ การกักเก็บนํ้าและโซเดียม → ทำใหเกิด peripheral edema และอาจกระตุนให heart failure แยลง โดยเฉพาะในผูปวยที่มี CHF อยูแลว",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      51,
+      51
+     ],
+     "focus": "TZD side effects: edema, weight gain, congestive heart failure",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L11",
+     "pages": [
+      48,
+      50
+     ],
+     "focus": "Glitazones: PPAR-γ agonist",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "TZD adverse effects (HF)",
+    "lecture_guess": [
+     "L11"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-006",
+   "n": 6,
+   "type": "MCQ",
+   "stem": "Obstruction of which blood vessel would most impair the delivery of adrenocorticotropic hormone (ACTH)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Suprarenal artery",
+     "why": "เลี้ยง adrenal gland"
+    },
+    {
+     "key": "B",
+     "text": "Superior thyroid artery",
+     "why": "เลี้ยง thyroid"
+    },
+    {
+     "key": "C",
+     "text": "Infra hypophyseal artery",
+     "why": "เลี้ยง posterior pituitary เป็นหลัก"
+    },
+    {
+     "key": "D",
+     "text": "Hypophyseal portal vein",
+     "why": "ถูก — นำ CRH จาก median eminence มายัง anterior pituitary"
+    },
+    {
+     "key": "E",
+     "text": "Inferior thyroid artery",
+     "why": "เลี้ยง thyroid"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Portal vein อุดตัน",
+    "CRH จาก median eminence ไปไม่ถึง anterior pituitary",
+    "Corticotroph ไม่ถูกกระตุ้น",
+    {
+     "s": "ACTH ↓",
+     "answer": true
+    }
+   ],
+   "key_concept": "• Superior hypophyseal a. → primary capillary plexus (median eminence) → รับ releasing hormone\n• Hypophyseal portal veins → secondary plexus ใน anterior pituitary\n• Inferior hypophyseal a. → posterior pituitary\nTrap: anterior pituitary ไม่มีเส้นประสาทจาก hypothalamus — ใช้ portal system อย่างเดียว",
+   "explanation": "Hypophyseal portal vein อุดตัน → CRH ไปไม่ถึง corticotroph → ACTH ไม่หลั่ง",
+   "source_note": "ACTH สรางที่ anterior pituitary และถูกหลั่งลงสู secondary capillary plexus ของตอมใตสมองหนา เลือดมาถึง plexus นี้ผาน hypophyseal portal veins (นำเลือดจาก primary plexus ที่ median eminence)",
+   "refs": [
+    {
+     "lecture": "L02",
+     "pages": [
+      12,
+      12
+     ],
+     "focus": "Hypothalamic control of anterior pituitary ผ่าน hypophyseal portal system",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "anatomy",
+    "bloom": "apply",
+    "topic": "Hypophyseal portal system",
+    "lecture_guess": [
+     "L02",
+     "L03"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-008",
+   "n": 8,
+   "type": "MCQ",
+   "stem": "A child presents short stature and delayed growth. Which of the following hormonal changes is most likely related to this patient’s symptoms?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increased prolactin",
+     "why": "Prolactin ไม่เกี่ยวกับการเจริญเติบโต"
+    },
+    {
+     "key": "B",
+     "text": "Decreased oxytocin",
+     "why": "Oxytocin ไม่เกี่ยว"
+    },
+    {
+     "key": "C",
+     "text": "Increased IGF-1",
+     "why": "IGF-1 ↑ = gigantism/acromegaly"
+    },
+    {
+     "key": "D",
+     "text": "Decreased IGF-1",
+     "why": "ถูก — GH/IGF-1 axis บกพร่อง → เตี้ย"
+    },
+    {
+     "key": "E",
+     "text": "Increased ACTH",
+     "why": "ACTH ↑ ไม่ทำให้เตี้ยโดยตรง"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "GH ↓ (หรือ GH receptor defect)",
+    {
+     "s": "IGF-1 จากตับ ↓",
+     "answer": true
+    },
+    "Chondrocyte proliferation ที่ growth plate ↓",
+    "Short stature"
+   ],
+   "key_concept": "• GH → ตับสร้าง IGF-1 → growth plate (chondrocyte) โต\n• GH deficiency: GH ↓, IGF-1 ↓\n• Laron (GH receptor defect): GH ↑ แต่ IGF-1 ↓ (ดูข้อ 28)\nTrap: วัด IGF-1 เป็น screening ดีกว่า GH (GH หลั่งเป็น pulse)",
+   "explanation": "เด็กเตี้ยโตช้า → GH deficiency หรือ GH resistance → IGF-1 ต่ำ",
+   "source_note": "IGF-1 เปนตัวกลางหลักของ growth hormone (GH) ในการกระตุนการเจริญ เติบโตของกระดูกและความสูง (ผานกระดูกแผนเอพิไฟซีส) เด็กที่มี short stature และ delayed growth มักสัมพันธกับ GH ตํ่า หรือ การดื้อ ตอ GH, ซึ่งสงผลสุดทายเหมือนกันคือ IGF-1 ตํ่า",
+   "refs": [
+    {
+     "lecture": "L07",
+     "pages": [
+      3,
+      5
+     ],
+     "focus": "GH–IGF-1 axis และผลของ GH ต่อการเจริญเติบโต",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L03",
+     "pages": [
+      18,
+      18
+     ],
+     "focus": "Somatotropes: GH → IGF-1",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "GH–IGF-1 axis in growth",
+    "lecture_guess": [
+     "L03",
+     "L07"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-010",
+   "n": 10,
+   "type": "MCQ",
+   "stem": "How do mutations in the Sodium/Iodide Symporter (NIS) contribute to the development of hypothyroidism?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They inhibit the synthesis of thyroglobulin (TGB).",
+     "why": "Thyroglobulin สร้างจาก gene TG"
+    },
+    {
+     "key": "B",
+     "text": "They impair the transport of iodide into thyroid follicular cells.",
+     "why": "ถูก — NIS (basolateral) นำ I⁻ เข้าเซลล์"
+    },
+    {
+     "key": "C",
+     "text": "They reduce the activity of thyroid peroxidase (TPO).",
+     "why": "TPO ทำ oxidation/organification/coupling"
+    },
+    {
+     "key": "D",
+     "text": "They decrease the secretion of thyroid-stimulating hormone (TSH).",
+     "why": "TSH หลั่งจาก pituitary"
+    },
+    {
+     "key": "E",
+     "text": "They disrupt the coupling of iodotyrosine to form thyroid hormones.",
+     "why": "Coupling เป็นงานของ TPO"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "NIS mutation",
+    {
+     "s": "Iodide uptake เข้า follicular cell ↓",
+     "answer": true
+    },
+    "Organification ↓",
+    "T3/T4 ↓",
+    "TSH ↑ → goiter"
+   ],
+   "key_concept": "• ขั้นสร้าง thyroid hormone: 1) I⁻ trapping (NIS, ใช้ Na gradient) 2) Oxidation (TPO + H2O2) 3) Organification → MIT/DIT 4) Coupling (TPO) → T3/T4 5) Endocytosis + proteolysis\n• Pendrin = นำ I⁻ ออกด้าน apical\nTrap: perchlorate/thiocyanate ยับยั้ง NIS เหมือนกัน",
+   "explanation": "NIS mutation → iodide trapping บกพร่อง → สร้าง T3/T4 ไม่ได้",
+   "source_note": "Sodium/Iodide Symporter (NIS) เปนโปรตีนขนสง (transporter) บน basolateral membrane ของเซลล follicular ในตอมไทรอยด หนาที่คือ นำไอโอไดด (I⁻) จากกระแสเลือดเขาสูเซลล โดยอาศัยแรงขับจาก Na⁺ gradient (secondary active transport) ถามีการกลายพันธุทำใหนำเขาไมได",
+   "refs": [
+    {
+     "lecture": "L03",
+     "pages": [
+      31,
+      31
+     ],
+     "focus": "ขั้นการสร้าง thyroid hormone: NIS iodide trapping → TPO → coupling",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Thyroid hormone synthesis steps",
+    "lecture_guess": [
+     "L03"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-011",
+   "n": 11,
+   "type": "MCQ",
+   "stem": "A 45-year-old patient presents with a rapidly enlarging thyroid mass accompanied by symptoms of hoarseness, difficulty swallowing, chronic diarrhea, and flushing episodes. Laboratory tests reveal elevated serum calcitonin levels. A biopsy of the thyroid gland shows amyloid deposits within the tumor stroma. Considering the clinical presentation and histopathological findings, what is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Medullary thyroid carcinoma",
+     "why": "ถูก — C cell tumor: calcitonin ↑ + amyloid stroma + diarrhea/flushing"
+    },
+    {
+     "key": "B",
+     "text": "Papillary thyroid carcinoma",
+     "why": "Nuclear features (Orphan Annie, groove) ไม่มี amyloid"
+    },
+    {
+     "key": "C",
+     "text": "Follicular thyroid adenoma",
+     "why": "Benign ไม่มี calcitonin ↑"
+    },
+    {
+     "key": "D",
+     "text": "Hashimoto’s thyroiditis",
+     "why": "Autoimmune, ไม่ใช่ mass โตเร็ว + calcitonin"
+    },
+    {
+     "key": "E",
+     "text": "Anaplastic thyroid carcinoma",
+     "why": "โตเร็วมากแต่ไม่สร้าง calcitonin/amyloid"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• MTC: parafollicular C cell; amyloid ใน stroma (Congo red +); ส่ง calcitonin, CEA\n• Diarrhea/flushing จาก calcitonin, VIP, serotonin\n• สัมพันธ์ MEN 2A/2B (RET)\nTrap: anaplastic ก็โตเร็ว + hoarseness แต่ไม่มี calcitonin/amyloid",
+   "explanation": "Calcitonin ↑ + amyloid (จาก procalcitonin) → Medullary thyroid carcinoma",
+   "source_note": "กอนโตเร็ว+ hoarseness + dysphagia บงบอกวามีการกดเบียดและไปทาง carcinoma มากกวา และพบ amyloid deposits ใน stroma → เกิดจากการสะสมของ calcitonin ที่ผิดรูป (amyloid stroma) เปน hallmark ของ Medullary thyroid carcinom",
+   "refs": [
+    {
+     "lecture": "L04",
+     "pages": [
+      62,
+      63
+     ],
+     "focus": "Medullary carcinoma: C cell, calcitonin, amyloid stroma, MEN2",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "apply",
+    "topic": "Medullary thyroid carcinoma",
+    "lecture_guess": [
+     "L04"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-012",
+   "n": 12,
+   "type": "MCQ",
+   "stem": "A 40-year-old patient presents with a painless thyroid mass that has gradually enlarged over several months. The patient reports mild dysphagia and occasional hoarseness but no systemic symptoms. Laboratory tests show normal levels of thyroid hormones and calcitonin. Histological examination reveals follicles of variable size with evidence of capsular and vascular invasion. Nuclear features are bland, and no amyloid deposition is seen. Which of the following is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Medullary thyroid carcinoma",
+     "why": "ต้องมี calcitonin ↑/amyloid"
+    },
+    {
+     "key": "B",
+     "text": "Papillary thyroid carcinoma",
+     "why": "ต้องมี nuclear features (ground glass, groove, inclusion)"
+    },
+    {
+     "key": "C",
+     "text": "Follicular thyroid carcinoma",
+     "why": "ถูก — follicles + capsular/vascular invasion + bland nuclei"
+    },
+    {
+     "key": "D",
+     "text": "Hashimoto’s thyroiditis",
+     "why": "Lymphocytic infiltrate + Hürthle cell"
+    },
+    {
+     "key": "E",
+     "text": "Anaplastic thyroid carcinoma",
+     "why": "Pleomorphic มาก โตเร็ว"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Follicular adenoma vs carcinoma แยกด้วย capsular/vascular invasion เท่านั้น (FNA แยกไม่ได้)\n• Follicular carcinoma กระจายทาง blood (bone, lung)\n• Papillary แยกด้วย nuclear features ไม่ใช่ invasion\nTrap: 'bland nuclei' = ไม่ใช่ papillary",
+   "explanation": "Follicular lesion + capsular/vascular invasion = follicular carcinoma",
+   "source_note": "→ ตองมี calcitonin ↑ + amyloid deposits → ไมมีในเคสนี้ → ตองมี nuclear changes เฉพาะ (nuclear enlargement , groung glass nucleus , pseudonuclear inclusion , nuclear grooves, psammoma bodies) → ไมพบในเคสนี้ → autoimmune, hypothyroidism, lymphoid infiltrates → ไมตรงกับเคสนี้ → โตเร็วมาก, pleomorphic, poor prognosis → ไมตรงกับ gradually enlargement และ bland nuclei แตในเคสนี้มี capsular and vascular invasion → hallmark ในการแยก follicular carcinoma ออกจาก follicular adenoma",
+   "refs": [
+    {
+     "lecture": "L04",
+     "pages": [
+      49,
+      51
+     ],
+     "focus": "Follicular carcinoma: capsular/vascular invasion, hematogenous spread",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "apply",
+    "topic": "Follicular thyroid carcinoma",
+    "lecture_guess": [
+     "L04"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-013",
+   "n": 13,
+   "type": "MCQ",
+   "stem": "A 47-year-old man has lump at neck for 2 months. PE: rubbery-firm nodule in the right thyroid lobe. The cytologic smear form fine needle aspiration reveals groups of follicular having nuclear inclusion and nuclear groove. Which of the following is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Follicular carcinoma",
+     "why": "ไม่มี nuclear inclusion/groove"
+    },
+    {
+     "key": "B",
+     "text": "Nodular goiter",
+     "why": "Benign colloid + follicles"
+    },
+    {
+     "key": "C",
+     "text": "Subacute thyroiditis",
+     "why": "Granulomatous, painful"
+    },
+    {
+     "key": "D",
+     "text": "Papillary carcinoma",
+     "why": "ถูก — nuclear groove + pseudoinclusion = papillary"
+    },
+    {
+     "key": "E",
+     "text": "Hashimoto’s thyroiditis",
+     "why": "Lymphocytes + Hürthle cells"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• PTC nuclear features: ground glass (Orphan Annie), groove, pseudoinclusion, overlapping\n• Psammoma bodies, papillae\n• กระจายทาง lymphatics; พบบ่อยสุด; RET/PTC, BRAF\nTrap: วินิจฉัย PTC ได้จาก FNA (nuclear features) ต่างจาก follicular ที่ต้องดู invasion",
+   "explanation": "Nuclear groove + intranuclear inclusion บน FNA → papillary thyroid carcinoma",
+   "source_note": "เห็น nuclear grooves, nuclear inclusions และ nodule ลักษณะ rubbery-firm พบไดบอยใน malignant thyroid lesion",
+   "refs": [
+    {
+     "lecture": "L04",
+     "pages": [
+      56,
+      56
+     ],
+     "focus": "Papillary nuclear features: groove, pseudoinclusion, ground glass",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L04",
+     "pages": [
+      65,
+      65
+     ],
+     "focus": "FNA ของ papillary carcinoma",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "apply",
+    "topic": "Papillary thyroid carcinoma cytology",
+    "lecture_guess": [
+     "L04"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-014",
+   "n": 14,
+   "type": "MCQ",
+   "stem": "Which of the following could occur if Methimazole is prescribed in a 6-weeks pregnant patient with thyrotoxicosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arrhythmia",
+     "why": "ไม่ใช่ผลของยา (เป็นอาการ thyrotoxicosis)"
+    },
+    {
+     "key": "B",
+     "text": "Palpitation",
+     "why": "เป็นอาการของโรค"
+    },
+    {
+     "key": "C",
+     "text": "Fetal hyperthyroidism",
+     "why": "MMI ข้ามรกได้ → fetal 'hypo'thyroidism/goiter ไม่ใช่ hyper"
+    },
+    {
+     "key": "D",
+     "text": "Teratogenicity",
+     "why": "ถูก — MMI ใน 1st trimester → aplasia cutis, choanal/esophageal atresia"
+    },
+    {
+     "key": "E",
+     "text": "Liver failure",
+     "why": "Hepatotoxicity รุนแรงเป็นของ PTU"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• 1st trimester: ใช้ PTU (MMI teratogenic)\n• 2nd–3rd trimester: เปลี่ยนกลับเป็น MMI (PTU hepatotoxic)\n• MMI embryopathy: aplasia cutis, choanal atresia, TE fistula\nTrap: ทั้งสองข้ามรก → fetal hypothyroidism ได้ ไม่ใช่ hyperthyroidism",
+   "explanation": "MMI ช่วง 6–10 สัปดาห์ (organogenesis) → teratogenic (methimazole embryopathy)",
+   "source_note": "ในไตรมาสแรกถาใช MMI จะทำใหเกิด embryopathyได",
+   "refs": [
+    {
+     "lecture": "L05",
+     "pages": [
+      20,
+      20
+     ],
+     "focus": "MMI vs PTU: 1st trimester ใช้ PTU (MMI teratogenic), ต่อด้วย MMI",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L05",
+     "pages": [
+      15,
+      15
+     ],
+     "focus": "Thioamides MMI/PTU: กลไก + ADR",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Antithyroid drugs in pregnancy",
+    "lecture_guess": [
+     "L05"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-015",
+   "n": 15,
+   "type": "MCQ",
+   "stem": "A pregnant woman at 6 weeks gestation is diagnosed with hyperthyroidism and currently taking methimazole (MMI). The physician recommends switching her medication to propylthiouracil (PTU). What is the reason for this change?",
+   "options": [
+    {
+     "key": "A",
+     "text": "MMI is associated with an increased risk of congenital malformations, especially in the first trimester.",
+     "why": "ถูก — MMI teratogenic ใน 1st trimester"
+    },
+    {
+     "key": "B",
+     "text": "PTU has a higher risk of hepatotoxicity than MMI.",
+     "why": "จริง แต่เป็นเหตุผลที่ 'ไม่' ใช้ PTU ตลอด ไม่ใช่เหตุผลให้เปลี่ยนเป็น PTU"
+    },
+    {
+     "key": "C",
+     "text": "PTU can be safely used throughout the entire pregnancy.",
+     "why": "ผิด — PTU ใช้เฉพาะ 1st trimester แล้วเปลี่ยนกลับเป็น MMI"
+    },
+    {
+     "key": "D",
+     "text": "MMI is ineffective in early pregnancy.",
+     "why": "MMI ได้ผลดี"
+    },
+    {
+     "key": "E",
+     "text": "PTU has fewer side effects than MMI.",
+     "why": "PTU ADR มากกว่า (hepatotoxic)"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• PTU: ยับยั้ง TPO + peripheral 5'-deiodinase (T4→T3); ADR = fulminant hepatitis\n• MMI: potency สูง, วันละครั้ง; teratogenic ใน 1st trimester\n• Agranulocytosis เกิดได้ทั้งคู่\nTrap: C ฟังดูดีแต่ผิด — PTU ไม่ใช้ตลอดการตั้งครรภ์",
+   "explanation": "เปลี่ยนเป็น PTU ใน 1st trimester เพราะ MMI เสี่ยง congenital malformation",
+   "refs": [
+    {
+     "lecture": "L05",
+     "pages": [
+      20,
+      20
+     ],
+     "focus": "เหตุผลเปลี่ยน MMI → PTU ใน 1st trimester; PTU hepatotoxic",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "apply",
+    "topic": "Antithyroid drugs in pregnancy",
+    "lecture_guess": [
+     "L05"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-017",
+   "n": 17,
+   "type": "MCQ",
+   "stem": "A patient presents with episodes of hypoglycemia and imaging. Laboratory tests show elevated insulin levels. A biopsy sample is positive for Chromogranin A staining. Which of the following is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Insulinoma",
+     "why": "ถูก — insulin ↑ + hypoglycemia + chromogranin A (neuroendocrine) = insulinoma"
+    },
+    {
+     "key": "B",
+     "text": "Pheochromocytoma",
+     "why": "Chromogranin + แต่อาการคือ HT/catecholamine ไม่ใช่ hypoglycemia + insulin ↑"
+    },
+    {
+     "key": "C",
+     "text": "Renal cell carcinoma",
+     "why": "ไม่สร้าง insulin"
+    },
+    {
+     "key": "D",
+     "text": "Polycystic kidney disease",
+     "why": "ไม่ใช่ tumor"
+    },
+    {
+     "key": "E",
+     "text": "Parathyroid adenoma",
+     "why": "PTH ↑ + hypercalcemia"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Chromogranin A = marker ของ neuroendocrine cell (granule)\n• Insulinoma: Whipple triad, insulin ↑ + C-peptide ↑ (แยกจาก exogenous insulin ที่ C-peptide ↓)\n• β-cell tumor พบบ่อยสุดของ pancreatic NET\nTrap: pheochromocytoma ก็ chromogranin + — ใช้อาการ/lab แยก",
+   "explanation": "Hypoglycemia + insulin ↑ + chromogranin A (+) → insulinoma (pancreatic NET)",
+   "source_note": "Insulin สูง → แสดงวามี tumor ที่ผลิต insulin และ Tumor Chromogranin A positive → เปน marker ของ neuroendocrine tumors เชน insulinoma ซึ่ง insulinoma คือ neuroendocrine tumor ของ pancreas (β-cells)",
+   "refs": [
+    {
+     "lecture": "SDL5",
+     "pages": [
+      29,
+      29
+     ],
+     "focus": "Insulin/proinsulin assay: insulin สูงใน insulinoma/overdose",
+     "confidence": "medium"
+    },
+    {
+     "lecture": "L10",
+     "pages": [
+      3,
+      3
+     ],
+     "focus": "Islet cell types (β cell → insulin)",
+     "confidence": "low"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "apply",
+    "topic": "Insulinoma",
+    "lecture_guess": [
+     "L10",
+     "L04"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-018",
+   "n": 18,
+   "type": "MCQ",
+   "stem": "A 2-year-old child presents with vomiting and poor oral intake. Physical examination reveals hyperpigmentation of the skin. Laboratory results show low cortisol, low aldosterone, elevated ACTH, and hyponatremia. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Addison disease",
+     "why": "Primary adrenal insufficiency ก็เข้าได้ แต่ในเด็ก 2 ขวบ salt-wasting ต้องนึกถึง CAH ก่อน"
+    },
+    {
+     "key": "B",
+     "text": "Pheochromocytoma",
+     "why": "Catecholamine ↑ + HT"
+    },
+    {
+     "key": "C",
+     "text": "Cushing disease",
+     "why": "Cortisol ↑"
+    },
+    {
+     "key": "D",
+     "text": "21-hydroxylase deficiency",
+     "why": "ถูก — cortisol ↓ + aldosterone ↓ + ACTH ↑ (hyperpigment) ในเด็กเล็ก"
+    },
+    {
+     "key": "E",
+     "text": "11-beta hydroxylase deficiency",
+     "why": "Cortisol ↓ แต่ DOC ↑ → HT + hypokalemia ไม่ใช่ hyponatremia"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "21-hydroxylase ขาด",
+    "Cortisol ↓ + Aldosterone ↓",
+    "Negative feedback ↓ → ACTH ↑",
+    {
+     "s": "Hyperpigmentation + Na ↓/K ↑",
+     "answer": true
+    },
+    "Precursor → androgen ↑"
+   ],
+   "key_concept": "• 21-OH ขาด → ไม่มี 11-deoxycortisol/DOC → cortisol ↓ + aldosterone ↓\n• ACTH ↑ → precursor ไปทาง androgen (17-OHP ↑) → virilization\n• Salt-wasting: Na ↓, K ↑, hypotension, vomiting\n• 11β-OH ขาด: DOC ↑ → HT + K ↓ (ต่างกันตรงนี้)\nTrap: Addison ก็ lab แบบเดียวกัน — ใบ้ที่อายุ 2 ปี (congenital) และ 17-OHP ↑",
+   "explanation": "เด็กเล็ก + salt wasting + cortisol↓ aldo↓ ACTH↑ → 21-hydroxylase deficiency (CAH)",
+   "refs": [
+    {
+     "lecture": "CC2",
+     "pages": [
+      18,
+      19
+     ],
+     "focus": "21-hydroxylase deficiency (CYP21A2): cortisol + aldosterone ↓, ACTH ↑, 17-OHP ↑, salt-wasting",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL1",
+     "pages": [
+      34,
+      34
+     ],
+     "focus": "CAH: androgen/17-OHP สูง",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "apply",
+    "topic": "CAH: 21-hydroxylase deficiency",
+    "lecture_guess": [
+     "CC2",
+     "L08"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-020",
+   "n": 20,
+   "type": "MCQ",
+   "stem": "A 2-year-old boy presents with hypertension and hypokalemia without evidence of aldosterone excess. Genetic testing reveals a mutation in the 11β-hydroxysteroid dehydrogenase type 2 (11β-HSD2) enzyme. What is the most likely diagnosis? (ถามประมาณว่า 11β-hydroxylase ใช้ไม่ได้ จะเกิดอะไรขึ้น)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Liddle syndrome",
+     "why": "ENaC gain-of-function — HT + K ↓ แต่ไม่ใช่ 11β-HSD2"
+    },
+    {
+     "key": "B",
+     "text": "Apparent mineralocorticoid excess syndrome",
+     "why": "ถูก — 11β-HSD2 ขาด → cortisol จับ MR ที่ไต"
+    },
+    {
+     "key": "C",
+     "text": "Primary hyperaldosteronism",
+     "why": "Aldosterone ↑ (โจทย์บอกไม่มี aldosterone excess)"
+    },
+    {
+     "key": "D",
+     "text": "Cushing syndrome",
+     "why": "Cortisol ↑ ทั่วร่างกาย"
+    },
+    {
+     "key": "E",
+     "text": "Pheochromocytoma",
+     "why": "Catecholamine ↑"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "11β-HSD2 ใช้ไม่ได้",
+    "Cortisol ไม่ถูกเปลี่ยนเป็น cortisone ที่ไต",
+    "Cortisol จับ mineralocorticoid receptor",
+    "ENaC/Na⁺-K⁺ ATPase ↑",
+    {
+     "s": "HT + hypokalemia, renin ↓ aldosterone ↓",
+     "answer": true
+    }
+   ],
+   "key_concept": "• 11β-HSD2 ที่ distal nephron: cortisol → cortisone (ไม่จับ MR) ปกป้อง MR ให้ aldosterone\n• ขาด/ถูกยับยั้ง (licorice) → cortisol กระตุ้น MR → Na retention, HT, K ↓, renin ↓, aldosterone ↓\nTrap: โจทย์จริงจำมาเป็น 11β-hydroxylase (ดูข้อ 21) — อ่านชื่อ enzyme ให้ดี hydroxysteroid dehydrogenase ≠ hydroxylase",
+   "explanation": "11β-HSD2 mutation → cortisol ไม่ถูกเปลี่ยนเป็น cortisone → จับ MR → AME syndrome",
+   "source_note": "Mutation in 11β-HSD2 ทำให cortisol ไมถูกเปลี่ยนเปน inactive cortisone ในไต → cortisol จับ mineralocorticoid receptor ไดแรงขึ้น กระตุนการทำงานเหมือน aldosterone",
+   "refs": [
+    {
+     "lecture": "CC2",
+     "pages": [
+      17,
+      17
+     ],
+     "focus": "Adrenal steroidogenesis (ไม่มีหน้า AME/11β-HSD2 โดยตรง — L06 ตัวจริงหาย)",
+     "confidence": "low"
+    },
+    {
+     "lecture": "SDL1",
+     "pages": [
+      32,
+      32
+     ],
+     "focus": "Mineralocorticoid excess: HT + hypokalemia + renin ↓",
+     "confidence": "low"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "apply",
+    "topic": "Apparent mineralocorticoid excess",
+    "lecture_guess": [
+     "CC2"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-021",
+   "n": 21,
+   "type": "MCQ",
+   "stem": "A 2-year-old boy presents with hypertension, hypokalemia, ambiguous genitalia, low plasma renin and aldosterone, and elevated 11-deoxycorticosterone (11-DOC) levels. Genetic testing confirms 11β-hydroxylase deficiency. Besides the androgen excess, which important complication related to elevated 11-DOC should clinicians be vigilant about?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hypotension",
+     "why": "DOC ↑ → Na retention → BP ↑ ไม่ใช่ ↓"
+    },
+    {
+     "key": "B",
+     "text": "Hyperkalemia",
+     "why": "DOC มีฤทธิ์ mineralocorticoid → K ↓"
+    },
+    {
+     "key": "C",
+     "text": "Hypertension",
+     "why": "ถูก — DOC เป็น mineralocorticoid → Na/water retention → HT"
+    },
+    {
+     "key": "D",
+     "text": "Hypoglycemia",
+     "why": "Cortisol ↓ ทำ hypoglycemia ได้ แต่ไม่ใช่ผลของ DOC"
+    },
+    {
+     "key": "E",
+     "text": "Adrenal crisis",
+     "why": "ไม่เกิดเพราะ DOC ทดแทน mineralocorticoid ได้"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "11β-hydroxylase ขาด",
+    "Cortisol ↓ → ACTH ↑",
+    "11-DOC สะสม",
+    "DOC จับ MR → Na/water retention",
+    {
+     "s": "Hypertension",
+     "answer": true
+    },
+    "K ↓, renin ↓ → aldosterone ↓"
+   ],
+   "key_concept": "• 11β-OH เปลี่ยน DOC → corticosterone และ 11-deoxycortisol → cortisol\n• ขาด → DOC ↑ (mineralocorticoid), androgen ↑ → virilization + HT + K ↓ + renin ↓\n• ต่างจาก 21-OH ที่ salt-wasting\nTrap: aldosterone ต่ำแต่ BP สูง เพราะ DOC ทำงานแทน",
+   "explanation": "11β-hydroxylase ขาด → DOC สะสม → ฤทธิ์ mineralocorticoid → hypertension (+ K ↓)",
+   "source_note": "Enzyme 11β-hydroxylase ปกติเปลี่ยน 11-DOC → corticosterone (ตอไปเปน aldosterone) และ 11-deoxycortisol → cortisol พอ enzyme ขาด → cortisol ↓ → ACTH ↑ → adrenal hyperplasia + androgen excess 11-DOC สะสม → มีฤทธิ์เปน mineralocorticoid → กด renin + aldosterone และทำใหเกิด Sodium retention → Hypertension Potassium loss → hypokalemia",
+   "refs": [
+    {
+     "lecture": "CC2",
+     "pages": [
+      17,
+      19
+     ],
+     "focus": "Steroidogenesis + CAH forms (11β-OH: DOC ↑ → HT)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "apply",
+    "topic": "CAH: 11β-hydroxylase deficiency",
+    "lecture_guess": [
+     "CC2"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-023",
+   "n": 23,
+   "type": "MCQ",
+   "stem": "What is the effect of prolonged exogenous cortisol administration on the adrenal glands?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Atrophy",
+     "why": "ถูก — exogenous steroid กด CRH/ACTH → zona fasciculata/reticularis ฝ่อ"
+    },
+    {
+     "key": "B",
+     "text": "Nodular hyperplasia",
+     "why": "เกิดจาก ACTH ↑ เรื้อรัง"
+    },
+    {
+     "key": "C",
+     "text": "Hemorrhage",
+     "why": "Waterhouse–Friderichsen (sepsis)"
+    },
+    {
+     "key": "D",
+     "text": "Hemosiderin deposition",
+     "why": "ไม่เกี่ยว"
+    },
+    {
+     "key": "E",
+     "text": "Adenoma formation",
+     "why": "ไม่ใช่ผลของยา"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Exogenous cortisol นาน",
+    "Negative feedback → CRH/ACTH ↓",
+    "ขาด trophic effect ต่อ zona fasciculata/reticularis",
+    {
+     "s": "Adrenal cortical atrophy",
+     "answer": true
+    }
+   ],
+   "key_concept": "• Exogenous glucocorticoid → negative feedback → CRH/ACTH ↓\n• ACTH เป็น trophic hormone ของ zona fasciculata/reticularis → ฝ่อ\n• Zona glomerulosa ยังปกติ (คุมด้วย RAAS)\n• หยุดยากะทันหัน → adrenal crisis → ต้อง taper\nTrap: nodular hyperplasia เกิดเมื่อ ACTH ↑ ไม่ใช่ ↓",
+   "explanation": "Steroid จากภายนอกนาน → ACTH ↓ → adrenal cortex atrophy (bilateral)",
+   "source_note": "การให cortisol จากภายนอก (exogenous) เปนเวลานาน → จะกดการทำงานของ hypothalamus และ pituitary ทำให CRH และ ACTH ลดลง เมื่อ ACTH ลดลง → ตอมหมวกไตสวน cortex โดยเฉพาะ zona fasciculata และ zona reticularis ขาดการกระตุน",
+   "refs": [
+    {
+     "lecture": "CC2",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "HPA axis ถูกกด → adrenal atrophy (iatrogenic / secondary AI)",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L09",
+     "pages": [
+      12,
+      12
+     ],
+     "focus": "ADR ของ synthetic steroid: HPA axis suppression",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "understand",
+    "topic": "Iatrogenic adrenal atrophy",
+    "lecture_guess": [
+     "L09",
+     "CC2"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-025",
+   "n": 25,
+   "type": "MCQ",
+   "stem": "A 35-year-old female presents with fatigue, weight loss, and hyperpigmentation. Laboratory tests reveal low cortisol and elevated ACTH levels. What is the most likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Pheochromocytoma",
+     "why": "Catecholamine ↑ + HT"
+    },
+    {
+     "key": "B",
+     "text": "Primary adrenal insufficiency",
+     "why": "ถูก — cortisol ↓ + ACTH ↑ = ปัญหาที่ adrenal"
+    },
+    {
+     "key": "C",
+     "text": "Secondary adrenal insufficiency",
+     "why": "ACTH ต่ำ ไม่มี hyperpigmentation"
+    },
+    {
+     "key": "D",
+     "text": "Tertiary adrenal insufficiency",
+     "why": "CRH ↓ → ACTH ต่ำ"
+    },
+    {
+     "key": "E",
+     "text": "Primary aldosteronism",
+     "why": "Aldosterone ↑ + HT + K ↓"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Primary (adrenal): cortisol ↓, ACTH ↑, aldosterone ↓ → hyperpigment + K ↑\n• Secondary (pituitary): ACTH ↓; aldosterone ปกติ; ไม่มี hyperpigment\n• Tertiary (hypothalamus): CRH ↓ → ACTH ↓\nTrap: ACTH ↑ ใช้แยก primary ได้ทันที",
+   "explanation": "Cortisol ↓ + ACTH ↑ + hyperpigmentation → primary adrenal insufficiency",
+   "source_note": "Hyperpigmentation → เกิดจาก ACTH สูง (POMC → MSH เพิ่มดวย) ถา ACTH สูง แต cortisol ตํ่า → แปลวา ปญหาอยูที่ตอมหมวกไต",
+   "refs": [
+    {
+     "lecture": "L08",
+     "pages": [
+      21,
+      23
+     ],
+     "focus": "Adrenal insufficiency: primary vs secondary (ACTH, cortisol)",
+     "confidence": "high"
+    },
+    {
+     "lecture": "CC2",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "HPA axis ใน primary vs secondary AI",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "Adrenal insufficiency: primary vs secondary",
+    "lecture_guess": [
+     "CC2",
+     "L08"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-027",
+   "n": 27,
+   "type": "MCQ",
+   "stem": "Which of the following is a primary metabolic effect of cortisol in the body?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase glucose uptake in muscle",
+     "why": "Cortisol ลด glucose uptake ใน muscle (insulin antagonist)"
+    },
+    {
+     "key": "B",
+     "text": "Increase glycogen synthesis",
+     "why": "Cortisol เพิ่ม glycogen ที่ตับได้ แต่ข้อนี้ต้องการผลหลักต่อ catabolism"
+    },
+    {
+     "key": "C",
+     "text": "Increase lipolysis",
+     "why": "ถูก — cortisol เพิ่ม lipolysis (permissive ต่อ catecholamine/GH)"
+    },
+    {
+     "key": "D",
+     "text": "Decrease gluconeogenesis",
+     "why": "ทิศกลับ — cortisol เพิ่ม gluconeogenesis"
+    },
+    {
+     "key": "E",
+     "text": "Decrease protein catabolism",
+     "why": "ทิศกลับ — cortisol เพิ่ม protein catabolism"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Cortisol ↑ blood glucose: ↑ gluconeogenesis (ตับ), ↓ glucose uptake (muscle/fat)\n• ↑ protein catabolism → amino acid เป็นสารตั้งต้น\n• ↑ lipolysis (permissive) แต่ระยะยาว fat redistribution (central obesity)\nTrap: B กำกวม (cortisol ↑ hepatic glycogen) — แต่ตัวเลือกอื่นผิดทิศชัด",
+   "explanation": "Cortisol = catabolic/counter-regulatory: ↑ lipolysis, ↑ proteolysis, ↑ gluconeogenesis",
+   "source_note": "เพื่อใหได glycerol + FFA ไปใช",
+   "refs": [
+    {
+     "lecture": "SDL1",
+     "pages": [
+      3,
+      3
+     ],
+     "focus": "การควบคุมและผลของ cortisol",
+     "confidence": "low"
+    },
+    {
+     "lecture": "L10",
+     "pages": [
+      21,
+      21
+     ],
+     "focus": "Counter-regulatory hormones (cortisol: gluconeogenesis, lipolysis)",
+     "confidence": "low"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Metabolic actions of cortisol",
+    "lecture_guess": [
+     "L06",
+     "L10"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-028",
+   "n": 28,
+   "type": "MCQ",
+   "stem": "A 5-year-old child presents with severe short stature and delayed growth. The child was initially treated with somatropin (recombinant growth hormone), but developed adverse effects leading to discontinuation of the therapy. Laboratory tests reveal low serum insulin- like growth factor 1 (IGF-1) levels despite normal or elevated GH levels. Which of the following medications is the most appropriate alternative to promote growth in this patient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mecasermin",
+     "why": "ถูก — recombinant IGF-1 ใช้เมื่อ IGF-1 ต่ำทั้งที่ GH ปกติ/สูง (GH resistance)"
+    },
+    {
+     "key": "B",
+     "text": "Octreotide",
+     "why": "Somatostatin analog — ลด GH"
+    },
+    {
+     "key": "C",
+     "text": "Bromocriptine",
+     "why": "Dopamine agonist — ลด prolactin"
+    },
+    {
+     "key": "D",
+     "text": "Pegvisomant",
+     "why": "GH receptor antagonist — ใช้ใน acromegaly"
+    },
+    {
+     "key": "E",
+     "text": "Desmopressin",
+     "why": "ADH analog"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Somatropin = rhGH (GH deficiency)\n• Mecasermin = rhIGF-1 (primary IGF-1 deficiency, Laron); ADR = hypoglycemia\n• Octreotide, pegvisomant = รักษา acromegaly\nTrap: ให้ GH เพิ่มไม่ช่วยถ้า receptor/post-receptor บกพร่อง",
+   "explanation": "IGF-1 ต่ำ แต่ GH ปกติ/สูง (GH insensitivity) → ให้ IGF-1 โดยตรง = mecasermin",
+   "source_note": "ปกติ GH กระตุนตับ → สราง IGF-1 ซึ่งทำใหรางกายเจริญเติบโต ถา GH สูงแต IGF-1 ตํ่า → แสดงวา ตับไมตอบสนองตอ GH = GH insensitivity (Laron syndrome) ดังนั้นตองให IGF-1 โดยตรง → ยาที่ใชคือ Mecasermin (recombinant IGF-1)",
+   "refs": [
+    {
+     "lecture": "L07",
+     "pages": [
+      9,
+      9
+     ],
+     "focus": "Mecasermin = rhIGF-1 สำหรับ primary IGF-1 deficiency",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L07",
+     "pages": [
+      6,
+      6
+     ],
+     "focus": "Somatropin: ข้อบ่งใช้",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "apply",
+    "topic": "GH/IGF-1 drugs (mecasermin)",
+    "lecture_guess": [
+     "L07"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-029",
+   "n": 29,
+   "type": "MCQ",
+   "stem": "A 30-year-old woman presents with irregular menstruation and galactorrhea. She is diagnosed with hyperprolactinemia and treated with cabergoline. What is the primary mechanism of action of cabergoline?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stimulates estrogen production",
+     "why": "ไม่ใช่กลไก"
+    },
+    {
+     "key": "B",
+     "text": "Blocks dopamine D2 receptors and increases prolactin secretion",
+     "why": "ทิศกลับ — D2 antagonist (antipsychotic) ทำ prolactin ↑"
+    },
+    {
+     "key": "C",
+     "text": "Binds to dopamine D2 receptors and inhibits prolactin secretion",
+     "why": "ถูก — D2 agonist → lactotroph ↓ prolactin"
+    },
+    {
+     "key": "D",
+     "text": "Inhibits follicle-stimulating hormone (FSH) secretion",
+     "why": "ไม่ใช่กลไกหลัก"
+    },
+    {
+     "key": "E",
+     "text": "Inhibits gonadotropin-releasing hormone (GnRH) secretion",
+     "why": "ไม่ใช่กลไก"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Dopamine (PIH) จาก hypothalamus กด lactotroph ผ่าน D2 (Gi)\n• Cabergoline > bromocriptine: half-life ยาว (สัปดาห์ละ 1–2 ครั้ง), ADR น้อยกว่า\n• ใช้ใน prolactinoma, ลด tumor size\nTrap: ยา D2 antagonist (metoclopramide, antipsychotic) ทำ galactorrhea",
+   "explanation": "Cabergoline = D2 agonist → ยับยั้ง prolactin (เหมือน dopamine จาก hypothalamus)",
+   "source_note": "Dopamine จาก hypothalamus → จับ D2 receptor บน lactotroph cells ใน anterior pituitary → ยับยั้งการหลั่ง prolactin ถาให cabergoline (dopamine D2 agonist) → เลียนแบบ dopamine → กดการหลั่ง prolactin",
+   "refs": [
+    {
+     "lecture": "L07",
+     "pages": [
+      30,
+      31
+     ],
+     "focus": "Dopamine agonists (bromocriptine, cabergoline): D2 → prolactin ↓",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Dopamine agonists for hyperprolactinemia",
+    "lecture_guess": [
+     "L07"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-030",
+   "n": 30,
+   "type": "MCQ",
+   "stem": "Why does hyperpigmentation occur in patients with primary adrenal insufficiency?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Decreased melanin production due to cortisol deficiency",
+     "why": "Cortisol ไม่ได้สร้าง melanin"
+    },
+    {
+     "key": "B",
+     "text": "Increased secretion of aldosterone stimulating melanocytes",
+     "why": "Aldosterone ↓ ใน primary AI"
+    },
+    {
+     "key": "C",
+     "text": "Elevated levels of Adrenocorticotropic hormone (ACTH) and melanocyte- stimulating hormone (MSH) stimulating melanocytes",
+     "why": "ถูก — POMC → ACTH + α-MSH ↑ → MC1R ที่ melanocyte"
+    },
+    {
+     "key": "D",
+     "text": "Excess cortisol binding to melanocortin receptors",
+     "why": "Cortisol ต่ำ ไม่ใช่เกิน"
+    },
+    {
+     "key": "E",
+     "text": "Deficiency of vitamin D causing skin pigmentation changes",
+     "why": "ไม่เกี่ยว"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Adrenal ถูกทำลาย → cortisol ↓",
+    "Negative feedback ↓",
+    "POMC ↑ ใน corticotroph",
+    "ACTH + α-MSH ↑",
+    {
+     "s": "MC1R บน melanocyte → melanin ↑",
+     "answer": true
+    }
+   ],
+   "key_concept": "• POMC → ACTH, β-LPH → α-MSH, β-endorphin\n• ACTH จับ MC1R (melanocortin 1 receptor) ได้ด้วย\n• พบที่ palmar crease, gum, buccal mucosa, scar\nTrap: secondary AI (ACTH ต่ำ) ไม่มี hyperpigmentation",
+   "explanation": "Cortisol ↓ → ACTH ↑ (จาก POMC พร้อม MSH) → กระตุ้น melanocyte → hyperpigmentation",
+   "source_note": "primary adrenal insufficiency คือ ตัว adrenal มีปญหา ทำให acth กระตุนเรื่อยๆ เพราะไมมี cortisol เปน negative feedback -> excess ACTH กระตุน MC1R ได ซึ่งอยูบน melanocyte กระตุน การสราง melanin -> hyperpigment",
+   "refs": [
+    {
+     "lecture": "L03",
+     "pages": [
+      16,
+      17
+     ],
+     "focus": "Corticotropes: POMC → ACTH + MSH",
+     "confidence": "high"
+    },
+    {
+     "lecture": "CC2",
+     "pages": [
+      7,
+      7
+     ],
+     "focus": "Addison: hyperpigmentation",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Hyperpigmentation in primary AI (POMC)",
+    "lecture_guess": [
+     "CC2",
+     "L03"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-032",
+   "n": 32,
+   "type": "MCQ",
+   "stem": "A 45-year-old man presents with gradually enlarging hands and feet, coarse facial features, and increased shoe size. On examination, his jaw is prognathic and soft tissues are thickened, as shown in the photo. Which of the following hormones is most likely in excess?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Parathyroid hormone",
+     "why": "Hyperparathyroidism"
+    },
+    {
+     "key": "B",
+     "text": "Antidiuretic hormone",
+     "why": "SIADH/ DI"
+    },
+    {
+     "key": "C",
+     "text": "Growth hormone",
+     "why": "ถูก — GH ↑ ในผู้ใหญ่ (epiphysis ปิดแล้ว) → acromegaly"
+    },
+    {
+     "key": "D",
+     "text": "Adrenocorticotropic hormone",
+     "why": "Cushing"
+    },
+    {
+     "key": "E",
+     "text": "Thyroid hormone",
+     "why": "Thyrotoxicosis"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• GH excess ก่อน epiphysis ปิด = gigantism; หลังปิด = acromegaly\n• Screening: IGF-1; ยืนยัน: OGTT ไม่กด GH\n• สาเหตุ: somatotroph adenoma; รักษา: surgery, octreotide, pegvisomant\nTrap: ผู้ป่วยเสียชีวิตจาก cardiovascular disease (cardiomyopathy, HT, DM)",
+   "explanation": "มือเท้าโต + ใบหน้าหยาบ + prognathism ในผู้ใหญ่ → acromegaly (GH ↑)",
+   "source_note": "ถา Growth hormone (GH) มากเกินในวัยผูใหญ จะไมทำใหสูงขึ้น (epiphyseal plate ปดแลว) แตจะทำใหเกิด Acromegaly อาการหลักของ Acromegaly • มือ เทาใหญขึ้น (เพิ่ม shoe size, ring size) • Coarse facial features (หนาดูหยาบ, thickened soft tissues) • Prognathism (ขากรรไกรลางยื่น)",
+   "refs": [
+    {
+     "lecture": "L03",
+     "pages": [
+      19,
+      21
+     ],
+     "focus": "GH excess: gigantism vs acromegaly",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Acromegaly",
+    "lecture_guess": [
+     "L07",
+     "L03"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-033",
+   "n": 33,
+   "type": "MCQ",
+   "stem": "A 35-year-old woman presents with symptoms of palpitations, heat intolerance, and weight loss. On examination, she has a diffusely enlarged thyroid gland and fine tremors. Laboratory tests are ordered to evaluate her thyroid function. Which of the following laboratory findings is most consistent with her condition of hyperthyroidism?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Elevated T3/T4, Suppressed TSH",
+     "why": "ถูก — primary hyperthyroidism: T3/T4 ↑ กด TSH"
+    },
+    {
+     "key": "B",
+     "text": "Elevated T3/T4, Elevated TSH",
+     "why": "TSH-secreting adenoma (secondary) — พบน้อย"
+    },
+    {
+     "key": "C",
+     "text": "Low T3/T4, Elevated TSH",
+     "why": "Primary hypothyroidism"
+    },
+    {
+     "key": "D",
+     "text": "Low T3/T4, Suppressed TSH",
+     "why": "Secondary/central hypothyroidism"
+    },
+    {
+     "key": "E",
+     "text": "Normal T3/T4, Normal TSH",
+     "why": "Euthyroid"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Primary hyper: T4 ↑, TSH ↓\n• Primary hypo: T4 ↓, TSH ↑\n• Central: T4 กับ TSH ไปทางเดียวกัน\nTrap: TSH เป็น test ที่ไวที่สุดใน primary thyroid disease",
+   "explanation": "Graves (diffuse goiter + thyrotoxic) → T3/T4 ↑ + TSH suppressed",
+   "source_note": "T3/T4 เปน negative feedback ตอ TSH",
+   "refs": [
+    {
+     "lecture": "L03",
+     "pages": [
+      40,
+      40
+     ],
+     "focus": "Hyperthyroidism: T3/T4 ↑, TSH ↓",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L05",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "From cause to treatment (TFT pattern)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "Thyroid function test patterns",
+    "lecture_guess": [
+     "L03",
+     "L05"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-034",
+   "n": 34,
+   "type": "MCQ",
+   "stem": "A 32-year-old woman is prescribed a medication for medical termination of pregnancy. After taking the drug, she experiences vaginal bleeding and irregular menstrual cycles. Ultrasound reveals thickening of the endometrial lining. The medication acts as an antagonist at glucocorticoid and progesterone receptors, blocking progesterone's effects necessary to maintain pregnancy. Which of the following drugs is most likely responsible for these effects?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Metyrapone",
+     "why": "11β-hydroxylase inhibitor (ลด cortisol)"
+    },
+    {
+     "key": "B",
+     "text": "Mifepristone",
+     "why": "ถูก — progesterone + glucocorticoid receptor antagonist (ยุติการตั้งครรภ์)"
+    },
+    {
+     "key": "C",
+     "text": "Mitotane",
+     "why": "Adrenolytic (ทำลาย adrenal cortex)"
+    },
+    {
+     "key": "D",
+     "text": "Osildrostat",
+     "why": "11β-hydroxylase inhibitor"
+    },
+    {
+     "key": "E",
+     "text": "Fludrocortisone",
+     "why": "Mineralocorticoid agonist"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Mifepristone: PR antagonist (ยุติการตั้งครรภ์ + misoprostol) + GR antagonist (Cushing)\n• Metyrapone, osilodrostat: 11β-hydroxylase inhibitor\n• Ketoconazole: ยับยั้ง CYP หลายตัว; Mitotane: adrenolytic\nTrap: ทุกตัวขึ้นต้น 'M' — จำกลไกแยกให้ชัด",
+   "explanation": "Antagonist ที่ progesterone + glucocorticoid receptor = mifepristone (RU-486)",
+   "source_note": "Mifepristone = competitive antagonist ที่ progesterone receptor และ glucocorticoid receptor ในการตั้งครรภ early stage → progesterone มีหนาที่รักษา endometrial lining ใหสามารถฝงตัวและคงการตั้งครรภ ถาให Mifepristone → block progesterone → endometrium หลุดลอก → vaginal bleeding, abortion",
+   "refs": [
+    {
+     "lecture": "L09",
+     "pages": [
+      24,
+      24
+     ],
+     "focus": "Steroid receptor antagonists: mifepristone (PR + GR antagonist)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Steroid receptor antagonists / adrenal inhibitors",
+    "lecture_guess": [
+     "L09"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-035",
+   "n": 35,
+   "type": "MCQ",
+   "stem": "A 48-year-old woman with a long history of rheumatoid arthritis presents with worsening joint pain, swelling, and morning stiffness lasting over 1 hour. Physical examination reveals bilateral tenderness and swelling in the metacarpophalangeal and proximal interphalangeal joints. She started on prednisolone, and her symptoms improve within a few days. Prednisolone provides symptomatic relief in this patient primarily through which of the following mechanisms? (จำช้อยไม่ได้ แต่พยายามเติมให้)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Inhibition of phospholipase A₂, reducing arachidonic acid release",
+     "why": "ถูก — GR → annexin-1 (lipocortin) ↑ → ยับยั้ง PLA2 → AA ↓"
+    },
+    {
+     "key": "B",
+     "text": "Competitive antagonism at COX-2 enzyme, reducing prostaglandin synthesis",
+     "why": "เป็นกลไกของ NSAID/coxib (steroid ลดการ 'สร้าง' COX-2 ไม่ใช่ competitive)"
+    },
+    {
+     "key": "C",
+     "text": "Blocking leukotriene receptor binding in target tissues",
+     "why": "กลไก montelukast"
+    },
+    {
+     "key": "D",
+     "text": "Direct inhibition of TNF-α binding to its receptor",
+     "why": "กลไก anti-TNF biologic"
+    },
+    {
+     "key": "E",
+     "text": "Increasing lysosomal membrane permeability, promoting antigen degradation",
+     "why": "Steroid ทำให้ lysosomal membrane 'เสถียร'"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Prednisolone จับ GR",
+    "GR เข้า nucleus → annexin-1 (lipocortin) ↑",
+    {
+     "s": "Phospholipase A2 ถูกยับยั้ง",
+     "answer": true
+    },
+    "Arachidonic acid ↓",
+    "PG + LT ↓ → inflammation ↓"
+   ],
+   "key_concept": "• Glucocorticoid จับ GR ใน cytoplasm → nucleus → transactivation (annexin-1) + transrepression (NF-κB, AP-1)\n• ลด COX-2, cytokines (IL-1, TNF), adhesion molecule\n• ลดทั้ง PG และ LT (เพราะตัดต้นทาง)\nTrap: B ฟังคล้าย แต่ steroid ไม่ใช่ competitive inhibitor ของ COX",
+   "explanation": "Prednisolone → annexin-1 → ยับยั้ง phospholipase A2 → ไม่มี arachidonic acid → PG/LT ↓",
+   "source_note": "GC ลดการอักเสบ โดยยับยั้ง Phopholipase A2 ทำให PGD and Leukotriene สรางไมได ลดการกระตุนการอักเสบ บวกกับ GC ลดการแบงตัวของ lymphocyte ทำใหมี Cytokine ที่กระตุนการอักเสบนอยลง",
+   "refs": [
+    {
+     "lecture": "L09",
+     "pages": [
+      10,
+      10
+     ],
+     "focus": "Glucocorticoid MOA: GR → GRE, ลด cytokines/COX-2",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L09",
+     "pages": [
+      22,
+      22
+     ],
+     "focus": "Key mechanism: inhibits phospholipase A2 → PG/LT ↓",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "understand",
+    "topic": "Anti-inflammatory MOA of glucocorticoids",
+    "lecture_guess": [
+     "L09"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-037",
+   "n": 37,
+   "type": "MCQ",
+   "stem": "A 42-year-old man presents to the clinic with a 6-month history of progressive fatigue, unintentional weight loss of 8 kg, and dizziness on standing. He also reports occasional nausea and craving for salty food. On examination, his blood pressure is 90/60 mmHg with a further drop to 75/50 mmHg on standing. Hyperpigmentation is noted on the oral mucosa, particularly the gums, and on the palmar creases. Laboratory results show hyponatremia, mild hyperkalemia, and low fasting glucose. Which of the following is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Conn syndrome",
+     "why": "Aldosterone ↑ → HT + K ↓ ตรงข้าม"
+    },
+    {
+     "key": "B",
+     "text": "Panhypopituitarism",
+     "why": "ACTH ต่ำ → ไม่มี hyperpigmentation; aldosterone ปกติ"
+    },
+    {
+     "key": "C",
+     "text": "Adrenal cortical carcinoma",
+     "why": "มักเป็น cortisol/androgen excess"
+    },
+    {
+     "key": "D",
+     "text": "Primary adrenal insufficiency",
+     "why": "ถูก — hyperpigment + K ↑ + postural hypotension + salt craving"
+    },
+    {
+     "key": "E",
+     "text": "Secondary adrenal insufficiency",
+     "why": "ACTH ต่ำ: ไม่มี hyperpigment, K ปกติ"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Primary AI: ขาดทั้ง glucocorticoid + mineralocorticoid → Na ↓, K ↑, hypotension, salt craving\n• Glucocorticoid ↓ → hypoglycemia, fatigue, weight loss\n• ACTH ↑ → hyperpigmentation\n• สาเหตุบ่อย: autoimmune, TB\nTrap: K ↑ ชี้ว่า aldosterone ขาด = adrenal เอง (secondary ไม่มี K ↑)",
+   "explanation": "Hyperpigmentation + hyperkalemia + hyponatremia + hypotension → primary adrenal insufficiency (Addison)",
+   "source_note": "หิวเกลือ แปลวา ขับเกลือมาก ขาด hormone ที่คอยดูดซึมคือ aldosterone และ aldosterone สงผลให BP เพิ่ม",
+   "refs": [
+    {
+     "lecture": "CC2",
+     "pages": [
+      7,
+      7
+     ],
+     "focus": "Case Addison: fatigue, tanned, Na ↓ K ↑, ACTH ↑",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "Addison disease presentation",
+    "lecture_guess": [
+     "CC2"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-038",
+   "n": 38,
+   "type": "MCQ",
+   "stem": "A 40-year-old woman presents with a 2-year history of hypertension. She has been taking hydrochlorothiazide for blood pressure control. Routine blood work today shows hypokalemia (serum potassium 2.9 mmol/L). She denies using laxatives or having gastrointestinal losses. Blood pressure today is 160/95 mmHg. Physical examination is unremarkable. Which of the following is the most appropriate next investigation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Serum metanephrine",
+     "why": "ใช้เมื่อสงสัย pheochromocytoma (paroxysmal symptoms)"
+    },
+    {
+     "key": "B",
+     "text": "24-hour urine free cortisol",
+     "why": "ใช้เมื่อสงสัย Cushing"
+    },
+    {
+     "key": "C",
+     "text": "Observe and monitor potassium",
+     "why": "K 2.9 + HT ดื้อยา ต้องหาสาเหตุ"
+    },
+    {
+     "key": "D",
+     "text": "Renal artery Doppler ultrasound",
+     "why": "Renovascular HT — renin ↑ (ทำหลัง ARR)"
+    },
+    {
+     "key": "E",
+     "text": "Plasma aldosterone concentration and plasma renin activity",
+     "why": "ถูก — HT + hypokalemia → screen primary aldosteronism ด้วย ARR"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• ข้อบ่งชี้ screen PA: HT + K ↓ (แม้ได้ diuretic), resistant HT, adrenal incidentaloma\n• ARR = PAC/PRA สูง + PAC สูง → ยืนยันด้วย saline/captopril test\n• Thiazide ทำ K ↓ ได้ แต่ K 2.9 รุนแรงเกิน → ต้องหาสาเหตุ\nTrap: ต้องแก้ K ให้ปกติก่อนวัด (hypokalemia กด aldosterone → false negative)",
+   "explanation": "HT + hypokalemia (ไม่ได้เกิดจาก GI) → screen primary aldosteronism ด้วย PAC/PRA (ARR)",
+   "source_note": "hypertension + hypokalemia นึกถึง hyperaldosteronism",
+   "refs": [
+    {
+     "lecture": "L08",
+     "pages": [
+      32,
+      33
+     ],
+     "focus": "ARR screening + Conn syndrome",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL1",
+     "pages": [
+      32,
+      32
+     ],
+     "focus": "Conn’s syndrome: HT + hypokalemia → PAC/PRA",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "Screening primary aldosteronism (ARR)",
+    "lecture_guess": [
+     "L08",
+     "SDL1"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-040",
+   "n": 40,
+   "type": "MCQ",
+   "stem": "A 23-year-old man comes to the clinic with complaints of excessive urination, excessive thirst, and unintended weight loss over the past month. He denies recent illness or medication use. On examination, he appears mildly dehydrated. Laboratory tests reveal a fasting plasma glucose level of 350 mg/dL. Urinalysis is positive for glucose and ketones, and serum ketones are markedly elevated. Which of the following best explains the mechanism for his elevated ketone levels?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increased breakdown of fat leading to excess production of acetyl-CoA",
+     "why": "ถูก — insulin ↓ → lipolysis → FFA → β-oxidation → acetyl-CoA เกิน → ketone"
+    },
+    {
+     "key": "B",
+     "text": "Decreased oxidative metabolism of fatty acids in the mitochondria",
+     "why": "β-oxidation 'เพิ่ม' ไม่ใช่ลด"
+    },
+    {
+     "key": "C",
+     "text": "Increased uptake of glucose into muscle and adipose tissue",
+     "why": "Insulin ขาด → uptake ลด"
+    },
+    {
+     "key": "D",
+     "text": "Increased gluconeogenesis and glycogen synthesis",
+     "why": "Glycogen synthesis ลด"
+    },
+    {
+     "key": "E",
+     "text": "Increased insulin release from pancreatic beta cells",
+     "why": "T1DM insulin ↓"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Insulin ↓ / glucagon ↑",
+    "Hormone-sensitive lipase ↑ → lipolysis ↑",
+    "FFA → ตับ → β-oxidation ↑",
+    {
+     "s": "Acetyl-CoA เกิน",
+     "answer": true
+    },
+    "Ketone bodies ↑ (DKA)"
+   ],
+   "key_concept": "• Insulin ↓ → HSL active → FFA ไปตับ\n• Glucagon ↑ → malonyl-CoA ↓ → CPT-1 ไม่ถูกยับยั้ง → β-oxidation ↑\n• Acetyl-CoA ↑ + oxaloacetate ไปทาง gluconeogenesis → ketone (acetoacetate, β-OHB)\nTrap: B ทิศกลับ — fatty acid oxidation เพิ่มขึ้น",
+   "explanation": "Insulin ↓ + glucagon ↑ → lipolysis → acetyl-CoA เกิน capacity ของ TCA → ketogenesis",
+   "source_note": "insulin def. → lipolysis เพิ่ม",
+   "refs": [
+    {
+     "lecture": "L10",
+     "pages": [
+      15,
+      15
+     ],
+     "focus": "Insulin deficiency → lipolysis → ketogenesis",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L10",
+     "pages": [
+      24,
+      24
+     ],
+     "focus": "Lipolysis → ketogenesis → ketone bodies",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "understand",
+    "topic": "Ketogenesis in insulin deficiency",
+    "lecture_guess": [
+     "L10",
+     "SDL4"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-041",
+   "n": 41,
+   "type": "MCQ",
+   "stem": "Which of the following mechanisms is primarily involved in normalizing plasma glucose levels in individuals with insulin resistance?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Decreased appetite",
+     "why": "ไม่ใช่กลไกหลัก"
+    },
+    {
+     "key": "B",
+     "text": "Decreased intestinal glucose reabsorption",
+     "why": "Glucose absorption ไม่ได้ลด"
+    },
+    {
+     "key": "C",
+     "text": "Increased urinary glucose excretion",
+     "why": "เกิดเมื่อ glucose > renal threshold (ไม่ใช่กลไก normalize)"
+    },
+    {
+     "key": "D",
+     "text": "Increased insulin secretion",
+     "why": "ถูก — β-cell ชดเชยด้วย hyperinsulinemia"
+    },
+    {
+     "key": "E",
+     "text": "Increased glucose uptake in brain tissue",
+     "why": "สมองใช้ GLUT1/3 ไม่ขึ้นกับ insulin"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Insulin resistance",
+    "Glucose uptake ↓ → blood glucose ↑ เล็กน้อย",
+    {
+     "s": "β-cell หลั่ง insulin ↑",
+     "answer": true
+    },
+    "Glucose กลับสู่ปกติ (จนกว่า β-cell fail)"
+   ],
+   "key_concept": "• ระยะแรกของ T2DM: insulin resistance + compensatory hyperinsulinemia → glucose ปกติ\n• เมื่อ β-cell ชดเชยไม่ไหว (β-cell failure) → IFG/IGT → DM\nTrap: glucosuria เป็นผลของ hyperglycemia ไม่ใช่กลไกควบคุม",
+   "explanation": "Insulin resistance → β-cell หลั่ง insulin มากขึ้นชดเชย → glucose ปกติได้ระยะหนึ่ง",
+   "source_note": "glucose ไมเขาเซลล → glucose ในเลือดยังสูง → หลั่ง insulin เพิ่ม เพื่อเอา glucose เขาเซลล",
+   "refs": [
+    {
+     "lecture": "SDL4",
+     "pages": [
+      4,
+      4
+     ],
+     "focus": "T2DM: insulin resistance + compensatory insulin secretion",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Compensatory hyperinsulinemia",
+    "lecture_guess": [
+     "SDL3",
+     "SDL4"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-042",
+   "n": 42,
+   "type": "MCQ",
+   "stem": "A man with DM type 1 taking insulin before eating meals. Which of the following is correct after taking insulin? choice PFK-2 F26BP Muscle glucose uptake Phosphorylation Activity A No High Increase Increase B No Low Decrease Increase C Yes High Increase Increase D No Low Decrease Decrease E Yes High Increase Decrease",
+   "options": [
+    {
+     "key": "A",
+     "text": "PFK-2 phosphorylation: No · activity: High · F2,6BP: Increase · muscle glucose uptake: Increase",
+     "why": "ถูก — insulin → PFK-2 dephosphorylated (active) → F2,6BP ↑ + GLUT4 → muscle uptake ↑"
+    },
+    {
+     "key": "B",
+     "text": "No · Low · Decrease · Increase",
+     "why": "PFK-2 active ต้องให้ F2,6BP ↑ ไม่ใช่ low"
+    },
+    {
+     "key": "C",
+     "text": "Yes · High · Increase · Increase",
+     "why": "Insulin ทำ dephosphorylation ไม่ใช่ phosphorylation"
+    },
+    {
+     "key": "D",
+     "text": "No · Low · Decrease · Decrease",
+     "why": "ทุกอย่างลด = ผลของ glucagon"
+    },
+    {
+     "key": "E",
+     "text": "Yes · High · Increase · Decrease",
+     "why": "Phosphorylation = ผลของ glucagon (PKA)"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Insulin ↑",
+    "Protein phosphatase ↑",
+    "PFK-2 dephosphorylated → kinase active",
+    {
+     "s": "F2,6BP ↑ → PFK-1 ↑ → glycolysis ↑",
+     "answer": true
+    },
+    {
+     "s": "GLUT4 translocation → muscle glucose uptake ↑",
+     "answer": true
+    }
+   ],
+   "key_concept": "• Bifunctional enzyme PFK-2/FBPase-2 ที่ตับ\n• Insulin (phosphatase): dephospho → kinase active → F2,6BP ↑ → PFK-1 ↑ → glycolysis\n• Glucagon (PKA): phospho → phosphatase active → F2,6BP ↓ → gluconeogenesis\n• Insulin → GLUT4 translocation ใน muscle/fat\nTrap: 'phosphorylation = active' ใช้ไม่ได้กับ PFK-2 (และ glycogen synthase)",
+   "explanation": "Insulin → protein phosphatase → PFK-2 dephosphorylated (active) → F2,6BP ↑ → glycolysis ↑; GLUT4 → muscle uptake ↑",
+   "refs": [
+    {
+     "lecture": "SDL3",
+     "pages": [
+      13,
+      14
+     ],
+     "focus": "PFK-2/FBPase-2 และ F2,6BP ถูกควบคุมด้วย insulin/glucagon",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L10",
+     "pages": [
+      9,
+      10
+     ],
+     "focus": "Insulin → GLUT4 uptake + glycogen synthesis",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "apply",
+    "topic": "Insulin regulation of PFK-2 / F2,6BP",
+    "lecture_guess": [
+     "L10",
+     "SDL3"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-044",
+   "n": 44,
+   "type": "MCQ",
+   "stem": "A 40-year-old female presents with a Cushingoid appearance. After taking 1 mg dexamethasone at 11 PM, her morning serum cortisol level the next day remains very high. What is the most likely mechanism explaining this result?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Loss of circadian rhythm",
+     "why": "Loss of circadian rhythm มีจริงใน Cushing แต่ไม่ใช่สิ่งที่ DST ทดสอบ"
+    },
+    {
+     "key": "B",
+     "text": "Increased production of cortisol",
+     "why": "เป็นผล ไม่ใช่กลไกที่ test วัด"
+    },
+    {
+     "key": "C",
+     "text": "Loss of negative feedback",
+     "why": "ถูก — dexamethasone กด ACTH ไม่ได้ = feedback เสีย (autonomous)"
+    },
+    {
+     "key": "D",
+     "text": "Interference of cortisol assay by dexamethasone",
+     "why": "Dexamethasone ไม่ cross-react กับ cortisol assay (จึงใช้)"
+    },
+    {
+     "key": "E",
+     "text": "Increased cortisol binding protein",
+     "why": "CBG ↑ (เช่น estrogen) ทำ total cortisol ↑ ได้ แต่ไม่ใช่คำอธิบายหลักใน Cushingoid"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• 1 mg overnight DST: ปกติ cortisol เช้า < 1.8 µg/dL\n• Cushing (ทุกสาเหตุ) กดไม่ลง → แยกสาเหตุด้วย ACTH + high-dose DST\n• Test อื่น: 24-h UFC, late-night salivary cortisol (circadian)\nTrap: dexamethasone ถูกเลือกเพราะไม่ถูกวัดใน cortisol assay",
+   "explanation": "1 mg overnight DST แล้ว cortisol ไม่ถูกกด → loss of negative feedback → Cushing syndrome",
+   "source_note": "dexamethasone suppression test ทำไปเพื่อดู negative feedback: ระดับ cortisol ตอนเชาควรตํ่าหลังกินยา",
+   "refs": [
+    {
+     "lecture": "SDL1",
+     "pages": [
+      15,
+      15
+     ],
+     "focus": "Low-dose overnight DST: Cushing ไม่ถูกกด",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L08",
+     "pages": [
+      26,
+      26
+     ],
+     "focus": "Lab investigations for Cushing syndrome",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "understand",
+    "topic": "Dexamethasone suppression test",
+    "lecture_guess": [
+     "L08",
+     "SDL1"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-045",
+   "n": 45,
+   "type": "MCQ",
+   "stem": "Which hormone primarily stimulates hunger?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ghrelin",
+     "why": "ถูก — ghrelin จากกระเพาะ → hypothalamus (NPY/AgRP) → หิว"
+    },
+    {
+     "key": "B",
+     "text": "GLP-1 (Glucagon-like peptide-1)",
+     "why": "Satiety (incretin)"
+    },
+    {
+     "key": "C",
+     "text": "Insulin",
+     "why": "Satiety signal ระยะยาว"
+    },
+    {
+     "key": "D",
+     "text": "Leptin",
+     "why": "Adipose → satiety (POMC)"
+    },
+    {
+     "key": "E",
+     "text": "Cholecystokinin (CCK)",
+     "why": "Satiety จาก duodenum"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Orexigenic: ghrelin, NPY, AgRP\n• Anorexigenic: leptin, insulin, GLP-1, PYY, CCK, POMC/α-MSH\n• Obesity: leptin resistance\nTrap: ghrelin สูงก่อนมื้ออาหาร ลดลงหลังกิน",
+   "explanation": "Ghrelin = hunger hormone (stomach); ที่เหลือเป็น satiety signal",
+   "source_note": "ghrelin (hunger hormone), ตัวอื่นทำใหอิ่ม",
+   "refs": [
+    {
+     "lecture": "CCX",
+     "pages": [
+      31,
+      34
+     ],
+     "focus": "Brain control of appetite: ghrelin (orexigenic) vs leptin/GLP-1/PYY",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "recall",
+    "topic": "Appetite hormones",
+    "lecture_guess": [
+     "CCX"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-046",
+   "n": 46,
+   "type": "MCQ",
+   "stem": "A 65-year-old man arrives at the emergency department with several days of progressive weakness, confusion, and frequent urination. He has no known history of diabetes or other chronic diseases. On examination, he appears severely dehydrated. Laboratory tests reveal a blood glucose level of 460 mg/dL, normal arterial blood pH of 7.10, and negative serum ketones. What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Diabetic ketoacidosis (DKA)",
+     "why": "ต้องมี ketone + pH ต่ำจาก ketoacid"
+    },
+    {
+     "key": "B",
+     "text": "Hyperosmolar hyperglycemic state (HHS)",
+     "why": "ถูก — glucose สูงมาก + dehydration + confusion + ketone (–) ในผู้สูงอายุ"
+    },
+    {
+     "key": "C",
+     "text": "Acute renal failure",
+     "why": "ไม่อธิบาย glucose 460"
+    },
+    {
+     "key": "D",
+     "text": "Sepsis",
+     "why": "ไม่มีข้อมูล infection"
+    },
+    {
+     "key": "E",
+     "text": "Hypoglycemic coma",
+     "why": "Glucose สูง ไม่ใช่ต่ำ"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• HHS: glucose > 600, osm > 320, pH > 7.3, ketone น้อย/ไม่มี (insulin พอกด lipolysis)\n• DKA: glucose > 250, pH < 7.3, HCO3 < 18, ketone +\n• HHS พบใน T2DM ผู้สูงอายุ dehydrate มาก, mortality สูงกว่า\nTrap: โจทย์เขียน 'normal pH 7.10' ขัดกัน (7.10 = acidosis) — น่าจะจำค่าผิด ยึด ketone (–)",
+   "explanation": "ผู้สูงอายุ glucose สูง + dehydrated + ซึม + ketone (–) → HHS",
+   "source_note": "insulin deficiency → glucose uptake ลดลง →severe hyperglycemia Osmotic diuresis → นํ้า + electrolyte loss → severe dehydration ( frequent urination) แตยังมี insulin พอ → ketogenesis ไมเกิด → no acidosis (แกโจทยเปน pH ปกติ = 7.4)",
+   "refs": [
+    {
+     "lecture": "SDL4",
+     "pages": [
+      10,
+      11
+     ],
+     "focus": "Hyperglycemic crises: DKA vs HHS (ketone, osmolality)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "HHS vs DKA",
+    "lecture_guess": [
+     "SDL4",
+     "CC3"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-047",
+   "n": 47,
+   "type": "MCQ",
+   "stem": "A 40-year-old man presents to the emergency department with complaints of increased thirst, frequent urination, and abdominal pain. On examination, he appears dehydrated and confused. Laboratory investigations reveal elevated fasting plasma glucose, low serum bicarbonate (HCO3-), and strongly positive urine ketones (4+). What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Diabetes insipidus",
+     "why": "Polyuria แต่ glucose ปกติ, ไม่มี ketone"
+    },
+    {
+     "key": "B",
+     "text": "Diabetic ketoacidosis (DKA)",
+     "why": "ถูก — hyperglycemia + HCO3 ↓ + ketone 4+"
+    },
+    {
+     "key": "C",
+     "text": "Hyperosmolar hyperglycemic state (HHS)",
+     "why": "Ketone ไม่สูง, pH ปกติ"
+    },
+    {
+     "key": "D",
+     "text": "Lactic acidosis",
+     "why": "Ketone ไม่สูงแบบนี้"
+    },
+    {
+     "key": "E",
+     "text": "Hypoglycemic coma",
+     "why": "Glucose สูง"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• DKA triad: hyperglycemia + ketosis + anion-gap metabolic acidosis\n• อาการ: polyuria, polydipsia, abdominal pain, Kussmaul, fruity breath\n• รักษา: IV fluid ก่อน, insulin, K replacement\nTrap: abdominal pain ใน DKA ทำให้นึกถึง surgical abdomen",
+   "explanation": "Hyperglycemia + metabolic acidosis (HCO3 ↓) + ketonuria 4+ → DKA",
+   "source_note": "dehydrated and confused + elevated fasting plasma glucose + low serum bicarbonate (HCO3-) + positive urine ketones (4+) → DKA",
+   "refs": [
+    {
+     "lecture": "SDL4",
+     "pages": [
+      10,
+      11
+     ],
+     "focus": "DKA: hyperglycemia + ketosis + acidosis",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL5",
+     "pages": [
+      34,
+      34
+     ],
+     "focus": "Lab ใน DKA",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "DKA diagnosis",
+    "lecture_guess": [
+     "SDL4",
+     "CC3"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-048",
+   "n": 48,
+   "type": "MCQ",
+   "stem": "A 28-year-old pregnant woman at 24 weeks gestation undergoes a 50-gram oral glucose challenge test (OGCT) as part of routine prenatal screening. Her blood glucose level 1 hour after the test is 170 mg/dL. Which of the following is the next appropriate step in management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "100-gram oral glucose tolerance test (100g-OGTT)",
+     "why": "ถูก — 50-g GCT ≥ 140 mg/dL (two-step) → ทำ 100-g OGTT ยืนยัน"
+    },
+    {
+     "key": "B",
+     "text": "HbA1c",
+     "why": "HbA1c ไม่ใช้ยืนยัน GDM"
+    },
+    {
+     "key": "C",
+     "text": "Repeat 50-gram OGCT",
+     "why": "ไม่ต้องทำซ้ำ — ผิดปกติแล้วไปขั้นถัดไป"
+    },
+    {
+     "key": "D",
+     "text": "Start insulin therapy immediately",
+     "why": "ยังไม่วินิจฉัย GDM"
+    },
+    {
+     "key": "E",
+     "text": "No further testing needed",
+     "why": "≥ 140 ผิดปกติ ต้องตรวจต่อ"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Two-step (Carpenter–Coustan): 50-g GCT ที่ 24–28 สัปดาห์; ≥ 140 → 100-g OGTT\n• 100-g OGTT: ผิดปกติ ≥ 2 ค่า (95/180/155/140) = GDM\n• One-step: 75-g OGTT (92/180/153), 1 ค่าก็พอ\nTrap: 50-g GCT ≥ 200 บางแนวทางวินิจฉัยได้เลย แต่ 170 ต้องทำ OGTT",
+   "explanation": "Two-step: 50-g GCT 1 h = 170 (≥ 140) → 100-g OGTT 3 h",
+   "source_note": "50-g OGCT เปนการคัดกรอง ตองยืนยันดวย 100-g OGTT",
+   "refs": [
+    {
+     "lecture": "SDL5",
+     "pages": [
+      14,
+      15
+     ],
+     "focus": "GDM two-step: 50-g GCT → 100-g OGTT",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "GDM screening (two-step)",
+    "lecture_guess": [
+     "SDL5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-049",
+   "n": 49,
+   "type": "MCQ",
+   "stem": "Which lab test can best differentiate type 1 diabetes mellitus from type 2 diabetes mellitus?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Serum insulin",
+     "why": "Insulin ต่ำได้ทั้ง T1 ระยะท้ายและ T2 ระยะท้าย"
+    },
+    {
+     "key": "B",
+     "text": "C-peptide",
+     "why": "C-peptide บอก residual β-cell function แต่ไม่จำเพาะ"
+    },
+    {
+     "key": "C",
+     "text": "Glutamic acid decarboxylase (GAD) antibody",
+     "why": "ถูก — autoantibody (GAD, IA-2, ICA) = autoimmune T1DM"
+    },
+    {
+     "key": "D",
+     "text": "HbA1c",
+     "why": "Glycemic control ไม่บอกชนิด"
+    },
+    {
+     "key": "E",
+     "text": "Fasting plasma glucose",
+     "why": "บอก hyperglycemia ไม่บอกชนิด"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Autoantibodies: GAD65, IA-2, ICA, insulin autoantibody, ZnT8\n• C-peptide: ประเมิน endogenous insulin (ต่ำใน T1) — ช่วยแต่ไม่จำเพาะ\n• LADA: ผู้ใหญ่ที่ GAD +\nTrap: C-peptide เป็นตัวเลือกล่อ — ข้อสอบต้องการ 'differentiate' = autoantibody",
+   "explanation": "Anti-GAD antibody = marker ของ autoimmune β-cell destruction → แยก T1 จาก T2",
+   "refs": [
+    {
+     "lecture": "SDL4",
+     "pages": [
+      2,
+      2
+     ],
+     "focus": "Autoantibodies ใน T1DM (GAD65, IA-2) — พบ 85–90%",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Lab: T1 vs T2 DM (autoantibodies)",
+    "lecture_guess": [
+     "SDL5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-050",
+   "n": 50,
+   "type": "MCQ",
+   "stem": "Which laboratory test is most appropriate for monitoring plasma glucose control over the past 2-3 weeks?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Fasting plasma glucose",
+     "why": "ค่า ณ ขณะนั้น"
+    },
+    {
+     "key": "B",
+     "text": "Hemoglobin A1c (HbA1c)",
+     "why": "สะท้อน 2–3 เดือน (RBC อายุ 120 วัน)"
+    },
+    {
+     "key": "C",
+     "text": "Fructosamine",
+     "why": "ถูก — glycated albumin/serum protein อายุ ~ 2–3 สัปดาห์"
+    },
+    {
+     "key": "D",
+     "text": "Random plasma glucose",
+     "why": "ค่า ณ ขณะนั้น"
+    },
+    {
+     "key": "E",
+     "text": "Oral glucose tolerance test (OGTT)",
+     "why": "ใช้วินิจฉัย ไม่ใช่ติดตาม"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• HbA1c: 2–3 เดือน; ผิดพลาดใน hemolysis, Hb variant, CKD, ตั้งครรภ์\n• Fructosamine: 2–3 สัปดาห์ (albumin half-life ~ 20 วัน)\n• ใช้ fructosamine เมื่อ HbA1c เชื่อไม่ได้ หรือเปลี่ยนการรักษาเร็ว\nTrap: albumin ต่ำ (nephrotic, cirrhosis) ทำ fructosamine ต่ำผิด",
+   "explanation": "Glycemic control 2–3 สัปดาห์ = fructosamine (glycated serum protein)",
+   "source_note": "Fructosamine = glycated serum proteins (สวนใหญเปน albumin) → half-life ~20 days → สะทอนการ ควบคุมนํ้าตาล 2–3 สัปดาหที่ผานมา HbA1c = glycated hemoglobin → lifespan RBC ~120 วัน → สะทอน 2–3 เดือน FPG / Random glucose / OGTT = ใช diagnosis & short-term monitoring ไมสะทอนการควบคุมในชวง สัปดาหที่ผานมา",
+   "refs": [
+    {
+     "lecture": "SDL5",
+     "pages": [
+      27,
+      27
+     ],
+     "focus": "Fructosamine: glycemic control 2–3 สัปดาห์",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL5",
+     "pages": [
+      17,
+      17
+     ],
+     "focus": "Lab tests for glycemic control (HbA1c 2–3 เดือน)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Fructosamine vs HbA1c",
+    "lecture_guess": [
+     "SDL5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-051",
+   "n": 51,
+   "type": "MCQ",
+   "stem": "What is the main protective function of HDL against atherosclerosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Active efflux of cholesterol and oxidized LDL to the liver",
+     "why": "ถูก — reverse cholesterol transport (ABCA1, LCAT) นำ cholesterol กลับตับ"
+    },
+    {
+     "key": "B",
+     "text": "Active conversion of cholesterol to bile acids",
+     "why": "ตับเป็นผู้เปลี่ยนเป็น bile acid ไม่ใช่ HDL"
+    },
+    {
+     "key": "C",
+     "text": "Facilitate cholesterol delivery to peripheral tissues",
+     "why": "เป็นบทบาทของ LDL"
+    },
+    {
+     "key": "D",
+     "text": "Promote adhesion and activation of vascular inflammation",
+     "why": "HDL ต้าน inflammation"
+    },
+    {
+     "key": "E",
+     "text": "Activate macrophage foam cell formation",
+     "why": "HDL ต้าน foam cell"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• ABCA1 ที่ macrophage → cholesterol ไป nascent HDL → LCAT esterify → HDL2\n• ส่งกลับตับทาง SR-BI หรือผ่าน CETP ไป LDL/VLDL\n• PON-1 ของ HDL ต้าน LDL oxidation\nTrap: C เป็นงานของ LDL (forward transport)",
+   "explanation": "HDL ป้องกัน atherosclerosis ด้วย reverse cholesterol transport (+ antioxidant)",
+   "source_note": "HDL รับคอเลสเตอรอลจากแมคโครฟาจ (ผาน ABCA1/ABCG1) → สงตับ (ผาน SR-BI) เพื่อนำออกทางนํ้าดี (reverse cholesterol transport)",
+   "refs": [
+    {
+     "lecture": "L12",
+     "pages": [
+      16,
+      16
+     ],
+     "focus": "HDL metabolism: reverse cholesterol transport",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL7",
+     "pages": [
+      6,
+      6
+     ],
+     "focus": "Ox-LDL → foam cell; HDL efflux",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "understand",
+    "topic": "HDL reverse cholesterol transport",
+    "lecture_guess": [
+     "L12",
+     "SDL7"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-052",
+   "n": 52,
+   "type": "MCQ",
+   "stem": "What is the diagnosis in a patient who has undergone pancreatectomy and now requires insulin injections?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Type 1 diabetes mellitus",
+     "why": "Autoimmune β-cell destruction"
+    },
+    {
+     "key": "B",
+     "text": "Type 2 diabetes mellitus",
+     "why": "Insulin resistance + relative deficiency"
+    },
+    {
+     "key": "C",
+     "text": "Other diabetes (secondary diabetes due to pancreatic disease)",
+     "why": "ถูก — diseases of exocrine pancreas (pancreatectomy) = other specific types"
+    },
+    {
+     "key": "D",
+     "text": "Gestational diabetes mellitus",
+     "why": "เกิดในการตั้งครรภ์"
+    },
+    {
+     "key": "E",
+     "text": "Maturity-onset diabetes of the young (MODY)",
+     "why": "Monogenic"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• ADA: T1, T2, GDM, other specific types\n• Other: monogenic (MODY), exocrine pancreas (pancreatitis, pancreatectomy, CF), endocrinopathy (Cushing, acromegaly), drug (steroid)\nTrap: ต้องฉีด insulin ไม่ได้แปลว่าเป็น T1",
+   "explanation": "DM หลัง pancreatectomy = other specific type (exocrine pancreas disease, type 3c)",
+   "source_note": "ขาดอินซูลินจากการสูญเสียเบตาเซลลเพราะถูกตัดออก",
+   "refs": [
+    {
+     "lecture": "SDL4",
+     "pages": [
+      6,
+      6
+     ],
+     "focus": "เบาหวานที่มีสาเหตุจำเพาะ (โรคตับอ่อน, pancreatectomy)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Classification of DM",
+    "lecture_guess": [
+     "SDL4",
+     "CC3"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-053",
+   "n": 53,
+   "type": "MCQ",
+   "stem": "A patient diagnosed with Addison’s disease shows low cortisol and low ACTH levels. To differentiate whether the cause is a pituitary defect or a hypothalamic defect, which test is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "ACTH stimulation test",
+     "why": "ใช้แยก primary (adrenal) — ไม่แยก pituitary vs hypothalamus"
+    },
+    {
+     "key": "B",
+     "text": "CRH stimulation test",
+     "why": "ถูก — ให้ CRH: pituitary defect ACTH ไม่ขึ้น; hypothalamic ACTH ขึ้น"
+    },
+    {
+     "key": "C",
+     "text": "Dexamethasone suppression test",
+     "why": "ใช้ใน Cushing"
+    },
+    {
+     "key": "D",
+     "text": "Insulin tolerance test",
+     "why": "ทดสอบทั้ง axis (ไม่แยกระดับ)"
+    },
+    {
+     "key": "E",
+     "text": "24-hour urinary free cortisol",
+     "why": "ใช้ screen Cushing"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• CRH test: secondary (pituitary) → ACTH ไม่ตอบสนอง; tertiary (hypothalamus) → ACTH ตอบสนอง (มัก exaggerated/delayed)\n• ACTH (cosyntropin) test: ยืนยัน AI, primary ไม่ตอบสนอง\n• ITT: gold standard ประเมิน HPA axis ทั้งหมด\nTrap: โจทย์ใช้คำ 'Addison' ทั้งที่ ACTH ต่ำ — Addison = primary; ยึดข้อมูล lab",
+   "explanation": "ACTH ต่ำ แยก pituitary vs hypothalamus → CRH stimulation test",
+   "source_note": "ถา defect อยูที่ pituitary (secondary) → ให CRH แลว ACTH ไมเพิ่ม (เพราะ pituitary ไมตอบสนอง), ถา defect อยูที่ hypothalamus (tertiary) → ให CRH → ACTH ขึ้น (เพราะ pituitary ยังปกติ)",
+   "refs": [
+    {
+     "lecture": "SDL1",
+     "pages": [
+      18,
+      18
+     ],
+     "focus": "CRH stimulation test: แยก pituitary vs hypothalamic",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L08",
+     "pages": [
+      18,
+      18
+     ],
+     "focus": "CRH Stimulation Test",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "CRH stimulation test",
+    "lecture_guess": [
+     "SDL1",
+     "L08"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-054",
+   "n": 54,
+   "type": "MCQ",
+   "stem": "A patient is suspected to have pheochromocytoma. Which of the following tests is most appropriate for diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Serum cortisol",
+     "why": "Cushing"
+    },
+    {
+     "key": "B",
+     "text": "Plasma free metanephrines",
+     "why": "ถูก — metanephrine (O-methylated metabolite) ไวสุด"
+    },
+    {
+     "key": "C",
+     "text": "Serum aldosterone",
+     "why": "Primary aldosteronism"
+    },
+    {
+     "key": "D",
+     "text": "Urinary glucose",
+     "why": "DM"
+    },
+    {
+     "key": "E",
+     "text": "Serum insulin",
+     "why": "Insulinoma"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Tumor สร้าง catecholamine และเปลี่ยนเป็น metanephrine ต่อเนื่องด้วย COMT ในเซลล์ → ไวกว่าการวัด catecholamine\n• ยืนยันแล้วทำ imaging (CT/MRI), MIBG\nTrap: VMA ไวต่ำ ไม่ใช้ screen แล้ว",
+   "explanation": "Pheochromocytoma → plasma free metanephrines (หรือ 24-h urine fractionated metanephrines)",
+   "source_note": "sensitivity สูง เพราะ metanephrines ถูกสรางตอเนื่องจาก catecholamines เหมาะใช screening pheochromocytoma มากกวา catecholamine หรือ VMA ที่ผันผวน",
+   "refs": [
+    {
+     "lecture": "L08",
+     "pages": [
+      40,
+      40
+     ],
+     "focus": "Pheochromocytoma: plasma free metanephrines",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Pheochromocytoma lab",
+    "lecture_guess": [
+     "L08"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-055",
+   "n": 55,
+   "type": "MCQ",
+   "stem": "Which of the following mechanisms is involved in maintaining glucose homeostasis during the fed state?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increased glucose uptake in brain tissue",
+     "why": "สมองใช้ GLUT1/3 คงที่ ไม่ขึ้นกับ fed/fast"
+    },
+    {
+     "key": "B",
+     "text": "Increased hepatic glucose production",
+     "why": "Fasting"
+    },
+    {
+     "key": "C",
+     "text": "Increased hepatic glycogenolysis",
+     "why": "Fasting"
+    },
+    {
+     "key": "D",
+     "text": "Increased urinary excretion of glucose",
+     "why": "เกิดเมื่อ glucose เกิน threshold"
+    },
+    {
+     "key": "E",
+     "text": "Increased glucose uptake in muscle tissues",
+     "why": "ถูก — insulin → GLUT4 → muscle uptake ↑"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Fed: insulin ↑ glucagon ↓ → uptake ↑ (muscle, fat), glycogenesis, lipogenesis, hepatic glucose output ↓\n• Fasting: glucagon ↑ → glycogenolysis → gluconeogenesis\nTrap: muscle เป็นแหล่งรับ glucose หลังมื้อที่ใหญ่สุด",
+   "explanation": "Fed state: insulin ↑ → GLUT4 → muscle/fat glucose uptake ↑ + glycogen synthesis",
+   "source_note": "หลังอาหาร อินซูลินสูง → กระตุน GLUT4 translocation ที่กลามเนื้อ และไขมัน → เพิ่มการนำกลูโคสเขาสูเซลล",
+   "refs": [
+    {
+     "lecture": "L10",
+     "pages": [
+      9,
+      10
+     ],
+     "focus": "Insulin → muscle glucose uptake (GLUT4) + glycogen synthesis",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL3",
+     "pages": [
+      3,
+      3
+     ],
+     "focus": "Glucose transporters (GLUT4 insulin-dependent)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Fed-state glucose homeostasis",
+    "lecture_guess": [
+     "SDL3",
+     "L10"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-056",
+   "n": 56,
+   "type": "MCQ",
+   "stem": "A 45-year-old male with type 2 diabetes has been prescribed sulfonylurea for blood glucose control. Which of the following is the effect of this drug on pancreatic beta-cells?",
+   "options": [
+    {
+     "key": "A",
+     "text": "ATP-gated K⁺ channel is activated",
+     "why": "ทิศกลับ — SU ปิด K-ATP"
+    },
+    {
+     "key": "B",
+     "text": "Pancreatic beta-cell membrane depolarization",
+     "why": "ถูก — K-ATP ปิด → depolarization"
+    },
+    {
+     "key": "C",
+     "text": "Insulin granules are secreted by voltage-gated channel",
+     "why": "Granule หลั่งโดย Ca²⁺ ไม่ใช่ 'voltage-gated channel'"
+    },
+    {
+     "key": "D",
+     "text": "Decreased intracellular concentration of Ca²⁺",
+     "why": "Ca²⁺ ใน cell เพิ่ม"
+    },
+    {
+     "key": "E",
+     "text": "Voltage-dependent Ca²⁺ channel is inhibited",
+     "why": "Ca²⁺ channel เปิด"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "SU จับ SUR1",
+    "K-ATP channel ปิด",
+    {
+     "s": "β-cell membrane depolarization",
+     "answer": true
+    },
+    "Voltage-gated Ca²⁺ channel เปิด → Ca²⁺ ↑",
+    "Insulin exocytosis"
+   ],
+   "key_concept": "• Glucose → ATP ↑ → K-ATP (Kir6.2/SUR1) ปิด → depolarize → VDCC เปิด → Ca²⁺ ↑ → insulin release\n• SU/meglitinide ข้ามขั้น ATP — ปิด channel ตรง\n• Diazoxide เปิด K-ATP (ใช้ใน insulinoma)\nTrap: ADR = hypoglycemia, weight gain",
+   "explanation": "Sulfonylurea จับ SUR1 → ปิด K-ATP → depolarization → Ca²⁺ เข้า → exocytosis insulin",
+   "source_note": "Sulfonylurea block K⁺ channel → β-cell depolarization → Ca²⁺ เขาเซลล → หลั่งอินซูลิน",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      36,
+      38
+     ],
+     "focus": "Sulfonylurea: block ATP-sensitive K⁺ channel → depolarization → insulin release",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL3",
+     "pages": [
+      5,
+      6
+     ],
+     "focus": "กลไกการหลั่ง insulin (K-ATP, Ca²⁺)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "understand",
+    "topic": "Sulfonylurea MOA (K-ATP)",
+    "lecture_guess": [
+     "L11",
+     "L10"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-057",
+   "n": 57,
+   "type": "MCQ",
+   "stem": "Which of the following antidiabetic drugs is most commonly associated with the risk of lactic acidosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sulfonylureas",
+     "why": "Hypoglycemia"
+    },
+    {
+     "key": "B",
+     "text": "Metformin",
+     "why": "ถูก — ยับยั้ง mitochondrial complex I/ glycerophosphate DH → lactate ↑"
+    },
+    {
+     "key": "C",
+     "text": "Pioglitazone",
+     "why": "Edema/HF"
+    },
+    {
+     "key": "D",
+     "text": "Saxagliptin",
+     "why": "Pancreatitis/ joint pain"
+    },
+    {
+     "key": "E",
+     "text": "Acarbose",
+     "why": "GI"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Metformin: AMPK ↑, hepatic gluconeogenesis ↓, ไม่ทำ hypoglycemia\n• Lactic acidosis เสี่ยง: renal failure, hypoxia, sepsis, contrast, alcohol\n• ADR อื่น: GI, B12 deficiency\nTrap: lactic acidosis พบน้อยแต่เป็น 'most associated'",
+   "explanation": "Metformin → ยับยั้ง hepatic gluconeogenesis (ใช้ lactate) → lactic acidosis (ระวัง eGFR < 30)",
+   "source_note": "ออกฤทธิ์ลด hepatic gluconeogenesis → เพิ่ม lactate เพราะยับยั้งการใช lactate ในกระบวนการสรางกลูโคส → rare แต serious adverse effect = lactic acidosis",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      46,
+      47
+     ],
+     "focus": "Metformin: side effects (lactic acidosis), contraindication (renal)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Metformin adverse effects",
+    "lecture_guess": [
+     "L11"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-058",
+   "n": 58,
+   "type": "MCQ",
+   "stem": "Which of the following is the main mechanism by which glyburide (glibenclamide) lowers blood glucose levels?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase insulin synthesis",
+     "why": "ไม่เพิ่มการสร้าง"
+    },
+    {
+     "key": "B",
+     "text": "Promote glucose uptake by muscle, liver, and adipose tissue",
+     "why": "กลไก metformin/TZD"
+    },
+    {
+     "key": "C",
+     "text": "Enhance renal excretion of glucose",
+     "why": "กลไก SGLT2i"
+    },
+    {
+     "key": "D",
+     "text": "Decrease insulin resistance by lowering body weight",
+     "why": "ไม่ลดน้ำหนัก (เพิ่ม)"
+    },
+    {
+     "key": "E",
+     "text": "Release insulin from the pancreas",
+     "why": "ถูก — insulin secretagogue"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Secretagogue: SU, meglitinide (repaglinide), incretin\n• Sensitizer: metformin, TZD\n• SU ต้องมี β-cell function เหลือ — ใช้ไม่ได้ใน T1DM\nTrap: SU ไม่เพิ่ม insulin synthesis โดยตรง",
+   "explanation": "Glyburide (glibenclamide) = 2nd-gen SU → กระตุ้นการหลั่ง insulin จาก β-cell",
+   "source_note": "Glyburide (glibenclamide) จัดอยูในกลุม Sulfonylureas; Sulfonylurea ปด K⁺ channel → β-cell depolarization → Ca²⁺ เขาเซลล → หลั่งอินซูลิน",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      36,
+      36
+     ],
+     "focus": "Sulfonylurea: promote insulin release from β-cells",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Sulfonylurea MOA",
+    "lecture_guess": [
+     "L11"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-059",
+   "n": 59,
+   "type": "MCQ",
+   "stem": "A 55-year-old man with a history of hypertension and smoking presents with sudden onset chest pain radiating to his left arm. Laboratory tests show elevated cardiac enzymes. Coronary angiography reveals an occluded coronary artery due to thrombus formation. What is the primary initial pathological event that leads to this myocardial infarction?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Platelet aggregation",
+     "why": "ตามหลัง plaque rupture"
+    },
+    {
+     "key": "B",
+     "text": "Endothelial injury",
+     "why": "เป็นจุดเริ่ม atherogenesis (เรื้อรัง) ไม่ใช่ event เฉียบพลัน"
+    },
+    {
+     "key": "C",
+     "text": "Vasospasm",
+     "why": "Prinzmetal ไม่ใช่ thrombus จาก plaque"
+    },
+    {
+     "key": "D",
+     "text": "Thrombus formation",
+     "why": "เป็นผล ไม่ใช่ initial"
+    },
+    {
+     "key": "E",
+     "text": "Atherosclerotic plaque rupture",
+     "why": "ถูก — vulnerable plaque (thin fibrous cap) แตก → thrombus"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Vulnerable plaque (thin cap)",
+    {
+     "s": "Plaque rupture",
+     "answer": true
+    },
+    "Collagen + tissue factor exposed",
+    "Platelet aggregation + coagulation",
+    "Occlusive thrombus → MI"
+   ],
+   "key_concept": "• Vulnerable plaque: lipid core ใหญ่, fibrous cap บาง, macrophage มาก (MMP)\n• Rupture → platelet adhesion/aggregation → thrombus → occlusion\n• Endothelial injury = initiating event ของ atherosclerosis (เรื้อรัง)\nTrap: แยกคำถาม 'เริ่มต้น atherosclerosis' (B) vs 'เริ่มต้น MI' (E)",
+   "explanation": "Acute MI: plaque rupture → collagen/TF สัมผัสเลือด → platelet → thrombus",
+   "source_note": "Myocardial infarction เกิดจาก atherosclerotic plaque rupture → ทำใหสาร thrombogenic ภายใน ถูกเปดออก → กระตุน platelet aggregation และ thrombus formation → อุดตันหลอดเลือด",
+   "refs": [
+    {
+     "lecture": "SDL7",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "Plaque rupture → thrombosis",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "understand",
+    "topic": "Plaque rupture in ACS",
+    "lecture_guess": [
+     "SDL7"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-060",
+   "n": 60,
+   "type": "MCQ",
+   "stem": "How do small dense LDL particles contribute to the development of atherosclerosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "They promote the formation of fatty streaks in the arterial wall",
+     "why": "ถูก — sdLDL เข้า intima ง่าย ถูก oxidize ง่าย → foam cell → fatty streak"
+    },
+    {
+     "key": "B",
+     "text": "They decrease endothelial permeability",
+     "why": "ทิศกลับ — permeability ↑"
+    },
+    {
+     "key": "C",
+     "text": "They are resistant to oxidation and inflammation",
+     "why": "ทิศกลับ — ถูก oxidize ง่าย"
+    },
+    {
+     "key": "D",
+     "text": "They increase HDL cholesterol levels",
+     "why": "สัมพันธ์กับ HDL ต่ำ"
+    },
+    {
+     "key": "E",
+     "text": "They inhibit macrophage activation",
+     "why": "ทิศกลับ"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• sdLDL พบใน TG สูง (metabolic syndrome, T2DM) ร่วมกับ HDL ต่ำ (atherogenic dyslipidemia)\n• Ox-LDL → scavenger receptor (SR-A, CD36) ของ macrophage → foam cell\nTrap: C ทิศกลับ — sdLDL oxidize ง่ายกว่า",
+   "explanation": "sdLDL: affinity ต่อ LDLR ต่ำ อยู่นาน เข้า intima ง่าย oxidize ง่าย → foam cell/fatty streak",
+   "source_note": "small dense LDL ซึมผานผนังหลอดเลือดไดงายและถูกออกซิไดซไดเร็ว → ถูก macrophage จับกินกลายเปน foam cells → สะสมเกิด fatty streak → พัฒนาไปสู atherosclerotic plaque",
+   "refs": [
+    {
+     "lecture": "SDL8",
+     "pages": [
+      22,
+      24
+     ],
+     "focus": "Small dense LDL: atherogenic, oxidize ง่าย",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL7",
+     "pages": [
+      6,
+      6
+     ],
+     "focus": "Ox-LDL → foam cell → fatty streak",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "understand",
+    "topic": "Small dense LDL atherogenicity",
+    "lecture_guess": [
+     "SDL7",
+     "SDL6"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-061",
+   "n": 61,
+   "type": "MCQ",
+   "stem": "A 45-year-old male presents with chronic fatigue, decreased libido, and cold intolerance. Physical examination reveals pale skin, sparse body hair, and low blood pressure. Laboratory tests show low levels of T4, cortisol, and testosterone, with inappropriately low TSH, ACTH, and LH/FSH. Which of the following laboratory findings is most likely in this patient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Response, CRH stimulation test",
+     "why": "Pituitary เสีย → ACTH ไม่ขึ้น"
+    },
+    {
+     "key": "B",
+     "text": "Response, ACTH stimulation test",
+     "why": "Adrenal ฝ่อจาก ACTH ต่ำนาน → ตอบสนองต่ำ"
+    },
+    {
+     "key": "C",
+     "text": "No response, triple stimulation test",
+     "why": "ถูก — panhypopituitarism → pituitary ไม่ตอบสนองต่อ releasing hormones"
+    },
+    {
+     "key": "D",
+     "text": "Suppression, low-dose dexamethasone suppression test",
+     "why": "ใช้ใน Cushing"
+    },
+    {
+     "key": "E",
+     "text": "Suppression, high-dose dexamethasone suppression test",
+     "why": "ใช้ใน Cushing"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Triple (combined) pituitary stimulation: insulin (GH, ACTH) + TRH (TSH, PRL) + GnRH (LH/FSH)\n• Pituitary failure → ไม่ตอบสนอง; hypothalamic → ตอบสนอง (delayed)\n• Dexamethasone test ใช้กับ hypercortisolism\nTrap: ต้องดูว่า trophic hormone 'inappropriately low' = central",
+   "explanation": "Hormone ปลายทางต่ำ + trophic hormone ต่ำ หลายแกน = panhypopituitarism → triple stimulation ไม่ตอบสนอง",
+   "source_note": "เปน panhypopituitarism (secondary hypopituitarism) ใหตัวกระตุนตอม ใตสมอง (TRH/GnRH/CRH) แลวไมตอบสนองเพราะตอมใตสมองบกพรอง",
+   "refs": [
+    {
+     "lecture": "SDL1",
+     "pages": [
+      37,
+      39
+     ],
+     "focus": "Pituitary function tests: combined stimulation (hypopituitarism)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "apply",
+    "topic": "Pituitary stimulation tests",
+    "lecture_guess": [
+     "SDL1"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-062",
+   "n": 62,
+   "type": "MCQ",
+   "stem": "A 64-year-old man with a history of type 2 diabetes mellitus and chronic congestive heart failure was started on a new oral anti-diabetic medication. Two months later, he presents with worsening shortness of breath, peripheral edema, and weight gain. Which of the following drugs is the most likely cause?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Metformin",
+     "why": "ไม่ทำ fluid retention"
+    },
+    {
+     "key": "B",
+     "text": "Pioglitazone",
+     "why": "ถูก — TZD → fluid retention → HF แย่ลง"
+    },
+    {
+     "key": "C",
+     "text": "Empagliflozin",
+     "why": "SGLT2i ลด HF"
+    },
+    {
+     "key": "D",
+     "text": "Glipizide",
+     "why": "SU ไม่ทำ HF"
+    },
+    {
+     "key": "E",
+     "text": "Pramlintide",
+     "why": "Amylin analog — ADR = hypoglycemia, nausea"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• ดูข้อ 5 (ซ้ำแนวเดียวกันในชุดนี้)\n• TZD: PPAR-γ ที่ collecting duct → ENaC ↑ → Na/water retention\nTrap: empagliflozin = ทางเลือกที่ 'ดี' ใน HF",
+   "explanation": "T2DM + CHF + เริ่มยาใหม่ → บวม หอบ น้ำหนักขึ้น → pioglitazone",
+   "source_note": "Pioglitazone เปนยาในกลุม Thiazolidinedione หรือ glitazone โดยมี side effects ที่สำคัญ คือ Fluid retention กอใหเกิด edema , Weight gain , Hepatotoxicity รวมไปถึง Cardiovascular risk ซึ่งตรงกับสถานการณที่โจทย ใหมาอยางครบถวน [Lect : Antibiabetic Drugs หนา 51-52]",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      51,
+      51
+     ],
+     "focus": "TZD: edema, CHF",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "apply",
+    "topic": "TZD adverse effects (HF)",
+    "lecture_guess": [
+     "L11"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-063",
+   "n": 63,
+   "type": "MCQ",
+   "stem": "A 6-year-old child with hyperglycemia is diagnosed with type 1 diabetes. Which of the following metabolic changes is expected to occur in this child?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increased ketogenesis",
+     "why": "ถูก — insulin absolute deficiency → ketogenesis ↑ (ลักษณะเด่นของ T1)"
+    },
+    {
+     "key": "B",
+     "text": "Decreased glycogenolysis",
+     "why": "ทิศกลับ"
+    },
+    {
+     "key": "C",
+     "text": "Increased gluconeogenesis",
+     "why": "จริงเช่นกัน (insulin ↓ → gluconeogenesis ↑) แต่ไม่จำเพาะ T1"
+    },
+    {
+     "key": "D",
+     "text": "Increased protein synthesis",
+     "why": "ทิศกลับ — protein catabolism ↑"
+    },
+    {
+     "key": "E",
+     "text": "Decreased lipolysis",
+     "why": "ทิศกลับ — lipolysis ↑"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Insulin ↓: glycogenolysis ↑, gluconeogenesis ↑, lipolysis ↑, ketogenesis ↑, proteolysis ↑\n• Ketogenesis เด่นใน T1 (T2 ยังมี insulin พอกด lipolysis)\nTrap: C ก็เป็นจริง — ข้อนี้กำกวม ตอบ A เพราะจำเพาะต่อ T1",
+   "explanation": "T1DM (insulin ขาดสมบูรณ์) → lipolysis ↑ → ketogenesis ↑",
+   "source_note": "type 1 diabetes มักพบบอยในผูที่มีอายุตํ่ากวา 20 ป เปนผลมากจากการที่มีระบบภูมิคุมกันเขาไปทำลาย beta-cell ของตับออน ทำให insulin หลั่งออกมาไมเพียงพอ จนเกิดการใช pathway ketogenesis ในที่สุด และกอใหเกิดภาวะ ketoacidosis ไดนั่นเอง ซึ่งเปนคุณลักษณะที่สำคัญใน",
+   "refs": [
+    {
+     "lecture": "L10",
+     "pages": [
+      15,
+      15
+     ],
+     "focus": "Effects of insulin deficiency: ketogenesis, gluconeogenesis",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "understand",
+    "topic": "Metabolic changes in insulin deficiency",
+    "lecture_guess": [
+     "L10",
+     "SDL4"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-065",
+   "n": 65,
+   "type": "MCQ",
+   "stem": "Which of the following drugs is the most common cause of hypoglycemia when used as monotherapy in patients with type 2 diabetes mellitus?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Glibenclamide",
+     "why": "ถูก — SU (glibenclamide ออกฤทธิ์นาน + active metabolite) → hypoglycemia บ่อยสุด"
+    },
+    {
+     "key": "B",
+     "text": "Pramlintide",
+     "why": "Hypoglycemia เกิดเมื่อใช้ร่วมกับ insulin"
+    },
+    {
+     "key": "C",
+     "text": "Metformin",
+     "why": "Monotherapy ไม่ทำ hypoglycemia"
+    },
+    {
+     "key": "D",
+     "text": "Acarbose",
+     "why": "Monotherapy ไม่ทำ"
+    },
+    {
+     "key": "E",
+     "text": "Pioglitazone",
+     "why": "Monotherapy ไม่ทำ"
+    }
+   ],
+   "answer": "A",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Hypoglycemia เสี่ยง: insulin, SU, meglitinide\n• ไม่เสี่ยง (เดี่ยว): metformin, TZD, DPP-4i, SGLT2i, acarbose, GLP-1 RA\n• Glibenclamide เสี่ยงสุดใน SU (ผู้สูงอายุ, CKD) → glipizide/gliclazide ปลอดภัยกว่า\nTrap: hypoglycemia จาก acarbose ต้องแก้ด้วย glucose ไม่ใช่ sucrose",
+   "explanation": "Monotherapy ที่ทำ hypoglycemia บ่อยสุด = sulfonylurea (glibenclamide)",
+   "source_note": "เปน second generation ในยากลุม Sulfonylureas ซึ่งมี MOA หลักคือ กระตุนการหลั่ง insulin จาก beta-cell ใน ตับออน โดยการไป block ATP-sensitive K+ channel ทำใหมีการนำนํ้าตาลเขา cell มากเกินไป เสี่ยงตอการเกิด Hypoglycemia ในผูปวยโรคเบาหวานนั่นเอง [Lect : Antibiabetic Drugs หนา 36-39]",
+   "refs": [
+    {
+     "lecture": "L11",
+     "pages": [
+      39,
+      39
+     ],
+     "focus": "Sulfonylurea side effect: hypoglycemia (long acting, elderly)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Antidiabetics causing hypoglycemia",
+    "lecture_guess": [
+     "L11"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-066",
+   "n": 66,
+   "type": "MCQ",
+   "stem": "A 58-year-old man with a history of atrial fibrillation and hyperlipidemia is being treated with amiodarone, a known CYP3A4 inhibitor. He requires initiation of statin therapy for elevated LDL cholesterol. Considering potential drug interactions and the risk of statin- induced myopathy, which of the following statins would be the safest choice for this patient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Simvastatin",
+     "why": "CYP3A4 substrate → myopathy ↑ (ห้ามใช้ร่วมกับ amiodarone ขนาดสูง)"
+    },
+    {
+     "key": "B",
+     "text": "Atorvastatin",
+     "why": "CYP3A4 substrate"
+    },
+    {
+     "key": "C",
+     "text": "Niacin",
+     "why": "ไม่ใช่ statin"
+    },
+    {
+     "key": "D",
+     "text": "Pravastatin",
+     "why": "ถูก — ไม่ผ่าน CYP (sulfation) → interaction น้อย"
+    },
+    {
+     "key": "E",
+     "text": "Evolocumab",
+     "why": "PCSK9 mAb ไม่ใช่ statin (ไม่ใช่ initiation)"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• CYP3A4: simvastatin, lovastatin, atorvastatin\n• CYP2C9: fluvastatin, rosuvastatin (เล็กน้อย)\n• ไม่ผ่าน CYP: pravastatin\n• Inhibitor: amiodarone, macrolide, azole, HIV PI, grapefruit\nTrap: niacin/evolocumab ไม่ใช่ statin",
+   "explanation": "ใช้ CYP3A4 inhibitor → เลือก statin ที่ไม่ผ่าน CYP3A4 = pravastatin (หรือ rosuvastatin)",
+   "source_note": "Pravastatin เปนยาในกลุม Statin ที่ไมไดเกิด metabolized ผานทาง CYP3A4 ทำใหมีความปลอดภัยมากที่สุด (จากโจทย หากเราใหยาในกลุมที่ตอง metabolized ผาน CYP3A4 เชน Simvastatin, Atorvastatin ยาเหลานี้จะสะสมอยูใน plasma มากขึ้น เพราะยาที่กินคูกันเปนกลุม CYP3A4 inhibitor มีความเสี่ยงที่จะทำใหเกิดความเปนพิษตอคนไขได สวน Niacin และ Evolocumab ไมใชยาในกลุม Statin)",
+   "refs": [
+    {
+     "lecture": "L13",
+     "pages": [
+      8,
+      8
+     ],
+     "focus": "Statin metabolism: CYP3A4 (simva/lova/atorva) vs pravastatin",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L13",
+     "pages": [
+      13,
+      13
+     ],
+     "focus": "CYP3A4 inhibitors → statin myopathy",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "apply",
+    "topic": "Statin–CYP3A4 interactions",
+    "lecture_guess": [
+     "L13"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-067",
+   "n": 67,
+   "type": "MCQ",
+   "stem": "Which of the following drugs increases LDL receptor production by decreasing delivery of chylomicron remnants to the liver?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Fenofibrate",
+     "why": "PPAR-α → TG ↓"
+    },
+    {
+     "key": "B",
+     "text": "Niacin",
+     "why": "ลด VLDL synthesis (ยับยั้ง lipolysis + DGAT2)"
+    },
+    {
+     "key": "C",
+     "text": "Ezetimibe",
+     "why": "ถูก — ยับยั้ง NPC1L1 → cholesterol ใน chylomicron remnant ↓ → ตับ upregulate LDLR"
+    },
+    {
+     "key": "D",
+     "text": "Colestipol",
+     "why": "Bile acid sequestrant (เพิ่ม LDLR ผ่านการใช้ cholesterol สร้าง bile acid)"
+    },
+    {
+     "key": "E",
+     "text": "Atorvastatin",
+     "why": "HMG-CoA reductase inhibitor"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "both",
+   "mechanism": [
+    "Ezetimibe ยับยั้ง NPC1L1",
+    "Cholesterol absorption ↓",
+    "Chylomicron remnant ส่ง cholesterol ไปตับ ↓",
+    "Hepatic cholesterol ↓ → SREBP-2",
+    {
+     "s": "LDL receptor ↑ → plasma LDL ↓",
+     "answer": true
+    }
+   ],
+   "key_concept": "• Statin: ↓ synthesis → SREBP → LDLR ↑\n• Ezetimibe: ↓ absorption (NPC1L1) → LDLR ↑\n• Bile acid sequestrant: ↓ bile acid recycling → ใช้ cholesterol → LDLR ↑ (TG อาจ ↑)\n• Fibrate: PPAR-α; Niacin: ↓ VLDL, HDL ↑\nTrap: D ก็เพิ่ม LDLR แต่กลไกคือ bile acid ไม่ใช่ chylomicron remnant",
+   "explanation": "Ezetimibe ยับยั้ง NPC1L1 → cholesterol ไปตับทาง chylomicron remnant ↓ → LDLR ↑",
+   "source_note": "ลดการดูดซึม Cholesterol บริเวณลำไสเล็ก โดยการไปยับยั้ง NPCL1 transporter ทำใหมีการลำเลียง Cholesterol ในรูป chylomicron และ chylomicron remnant ไปยังตับนอยลง ตับจึงสามารถสราง LDL receptor เพิ่มไดมากขึ้น และดึง LDL cholesterol ออกจากกระแสเลือด ทำใหระดับ LDL cholesterol ในเลือดลดลงไดนั่นเอง",
+   "refs": [
+    {
+     "lecture": "L13",
+     "pages": [
+      14,
+      15
+     ],
+     "focus": "Cholesterol absorption inhibitor (ezetimibe, NPC1L1) → LDLR ↑",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "understand",
+    "topic": "Ezetimibe MOA (NPC1L1)",
+    "lecture_guess": [
+     "L13"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-068",
+   "n": 68,
+   "type": "MCQ",
+   "stem": "Which of the following drugs acts as a PPAR-alpha agonist to lower triglyceride levels in patients with hyperlipidemia?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Atorvastatin",
+     "why": "HMG-CoA reductase inhibitor"
+    },
+    {
+     "key": "B",
+     "text": "Fenofibrate",
+     "why": "ถูก — PPAR-α agonist → LPL ↑, ApoC-III ↓ → TG ↓"
+    },
+    {
+     "key": "C",
+     "text": "Ezetimibe",
+     "why": "NPC1L1 inhibitor"
+    },
+    {
+     "key": "D",
+     "text": "Niacin",
+     "why": "ยับยั้ง lipolysis ใน adipose → VLDL ↓"
+    },
+    {
+     "key": "E",
+     "text": "Simvastatin",
+     "why": "HMG-CoA reductase inhibitor"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• PPAR-α: ↑ LPL, ↓ ApoC-III, ↑ fatty acid oxidation → TG ↓ 30–50%, HDL ↑\n• ADR: myopathy (gemfibrozil + statin เสี่ยงสุด), gallstone\n• PPAR-γ = TZD (pioglitazone)\nTrap: α = lipid (fibrate), γ = glucose (glitazone)",
+   "explanation": "Fibrate (fenofibrate, gemfibrozil) = PPAR-α agonist → ลด TG",
+   "source_note": "ลดการดูดซึม Cholesterol บริเวณลำไสเล็ก โดยการไปยับยั้ง NPCL1 transporter ทำใหมีการลำเลียง Cholesterol ในรูป chylomicron และ chylomicron remnant ไปยังตับนอยลง ตับจึงสามารถสราง LDL receptor เพิ่มไดมากขึ้น และดึง LDL cholesterol ออกจากกระแสเลือด ทำใหระดับ LDL cholesterol ในเลือดลด ลงไดนั่นเอง",
+   "refs": [
+    {
+     "lecture": "L13",
+     "pages": [
+      20,
+      22
+     ],
+     "focus": "Fibrates: PPAR-α → TG ↓",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Fibrates (PPAR-α)",
+    "lecture_guess": [
+     "L13"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-069",
+   "n": 69,
+   "type": "MCQ",
+   "stem": "Thiazide diuretics inhibit sodium reabsorption in the distal convoluted tubule. What is the immediate effect on intracellular sodium concentration in tubular cells at this site? (จำได้ ไม่หมด แต่เติมช้อยให้แล้ว)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Intracellular Na+ increases",
+     "why": "ทิศกลับ — Na เข้าเซลล์ลดลง"
+    },
+    {
+     "key": "B",
+     "text": "Intracellular Na+ decreases",
+     "why": "ถูก — NCC ถูกยับยั้ง แต่ Na⁺/K⁺-ATPase ยังสูบ Na ออก → Na ใน cell ↓"
+    },
+    {
+     "key": "C",
+     "text": "Intracellular K+ increases",
+     "why": "ไม่ใช่ผลหลัก"
+    },
+    {
+     "key": "D",
+     "text": "Intracellular Cl- increases",
+     "why": "Cl⁻ เข้าเซลล์ลดลง (NCC พา Cl เข้า)"
+    },
+    {
+     "key": "E",
+     "text": "Intracellular Ca2+ decreases",
+     "why": "ไม่ใช่ผล 'ทันที' ที่ถาม — Ca²⁺ ถูก NCX สูบออกด้าน basolateral มากขึ้น (ผลตามมา)"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Thiazide ยับยั้ง NCC (apical DCT)",
+    {
+     "s": "Na⁺ เข้าเซลล์ ↓ → intracellular Na⁺ ↓",
+     "answer": true
+    },
+    "Basolateral Na⁺/Ca²⁺ exchanger ทำงาน ↑",
+    "Ca²⁺ reabsorption ↑ → urinary Ca ↓"
+   ],
+   "key_concept": "• Thiazide: ยับยั้ง Na⁺-Cl⁻ cotransporter (apical DCT)\n• Na ใน cell ↓ → gradient ของ Na⁺/Ca²⁺ exchanger ↑ → Ca ออกสู่เลือด ↑ → TRPV5 นำ Ca เข้า apical มากขึ้น\n• ผล: hypercalciuria ↓ (ใช้ป้องกัน Ca stone), serum Ca ↑\nTrap: loop diuretic ตรงข้าม → Ca excretion ↑",
+   "explanation": "Thiazide ปิด NCC → Na ใน DCT cell ↓ → NCX (basolateral) ทำงานมากขึ้น → Ca reabsorption ↑ (hypercalcemia)",
+   "source_note": "Thiazide ยับยั้ง Na⁺/Cl⁻ symporter ที่ luminal membrane ของ DCT cell",
+   "refs": [
+    {
+     "lecture": "L14",
+     "pages": [
+      14,
+      14
+     ],
+     "focus": "Thiazide ยับยั้ง Na⁺-Cl⁻ cotransport → intracellular Na⁺ ↓ → Ca reabsorption ↑",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Thiazide and renal Ca reabsorption",
+    "lecture_guess": [
+     "L14"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-070",
+   "n": 70,
+   "type": "MCQ",
+   "stem": "Which of following lipoprotein particles involved in storing fat after eating a meal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "VLDL",
+     "why": "ขนส่ง TG จากตับ (endogenous)"
+    },
+    {
+     "key": "B",
+     "text": "LDL",
+     "why": "ขนส่ง cholesterol ไปเนื้อเยื่อ"
+    },
+    {
+     "key": "C",
+     "text": "IDL",
+     "why": "Remnant ของ VLDL"
+    },
+    {
+     "key": "D",
+     "text": "HDL",
+     "why": "Reverse cholesterol transport"
+    },
+    {
+     "key": "E",
+     "text": "Chylomicron",
+     "why": "ถูก — ขนส่ง dietary TG จากลำไส้ไป adipose (LPL) เพื่อเก็บ"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Exogenous: chylomicron (B-48, C-II, E) → remnant → ตับ (ApoE)\n• Endogenous: VLDL (B-100) → IDL → LDL\n• Reverse: HDL (A-I)\nTrap: VLDL ก็ขน TG แต่เป็น TG ที่ตับสร้าง ไม่ใช่จากอาหาร",
+   "explanation": "หลังมื้ออาหาร dietary fat → chylomicron (ApoB-48) → LPL ปล่อย FFA ให้ adipose เก็บ",
+   "source_note": "เกิดจาก intestinal mucosa หลังการดูดซึมอาหาร มีหนาที่หลักคือ ขนสง triglyceride จากอาหาร (exogenous lipid) ไปยังเนื้อเยื่อ (เชน adipose, muscle)",
+   "refs": [
+    {
+     "lecture": "L12",
+     "pages": [
+      12,
+      14
+     ],
+     "focus": "Exogenous pathway: chylomicron + LPL",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "recall",
+    "topic": "Lipoprotein pathways (exogenous)",
+    "lecture_guess": [
+     "L12"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-071",
+   "n": 71,
+   "type": "MCQ",
+   "stem": "Which of the following lipoprotein particles increased when ApoE is abnormal?",
+   "options": [
+    {
+     "key": "A",
+     "text": "VLDL",
+     "why": "VLDL remnant สะสมได้ แต่ตัวที่ขึ้นเด่นคือ IDL"
+    },
+    {
+     "key": "B",
+     "text": "LDL",
+     "why": "LDL clearance ใช้ ApoB-100 เป็นหลัก"
+    },
+    {
+     "key": "C",
+     "text": "IDL",
+     "why": "ถูก — ApoE ผิดปกติ (E2/E2) → IDL + chylomicron remnant ไม่ถูกจับที่ตับ"
+    },
+    {
+     "key": "D",
+     "text": "HDL",
+     "why": "HDL ไม่ขึ้นกับ ApoE ในการ clearance"
+    },
+    {
+     "key": "E",
+     "text": "Chylomicron",
+     "why": "Chylomicron remnant ↑ ด้วย แต่ chylomicron เดิมถูก LPL ย่อยได้ปกติ"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• ApoE = ligand ให้ remnant จับ LDLR/LRP ที่ตับ\n• E2/E2 → type III: cholesterol + TG ↑ ใกล้กัน, palmar xanthoma, tuberoeruptive xanthoma\n• ApoC-II ขาด → chylomicron ↑ (type I)\nTrap: แยก 'chylomicron' กับ 'chylomicron remnant'",
+   "explanation": "ApoE ผิดปกติ → remnant (IDL, chylomicron remnant) สะสม = dysbetalipoproteinemia (type III)",
+   "source_note": "ถา ApoE abnormal/deficient → chylomicron remnants และ IDL ไมถูกเคลียร → สะสมในเลือด",
+   "refs": [
+    {
+     "lecture": "SDL6",
+     "pages": [
+      22,
+      22
+     ],
+     "focus": "ApoE defect → remnant (IDL) accumulation (dysbetalipoproteinemia)",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L12",
+     "pages": [
+      10,
+      10
+     ],
+     "focus": "Apolipoprotein composition (ApoE)",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "biochem",
+    "bloom": "understand",
+    "topic": "ApoE and remnant clearance (type III)",
+    "lecture_guess": [
+     "L12",
+     "SDL6"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-072",
+   "n": 72,
+   "type": "MCQ",
+   "stem": "A 46-year-old woman presented with upper abdominal pain and headache. She was diagnosed with acute pancreatitis. Which of the following laboratory results is most likely associated with her diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Total triglyceride 500 mg/dL",
+     "why": "TG 500 เสี่ยงต่ำกว่า"
+    },
+    {
+     "key": "B",
+     "text": "Total triglyceride 1,200 mg/dL",
+     "why": "ถูก — TG > 1,000 mg/dL เสี่ยง acute pancreatitis"
+    },
+    {
+     "key": "C",
+     "text": "LDL cholesterol 300 mg/dL",
+     "why": "LDL สูงสัมพันธ์ ASCVD ไม่ใช่ pancreatitis"
+    },
+    {
+     "key": "D",
+     "text": "Total cholesterol 500 mg/dL",
+     "why": "Cholesterol ไม่ทำ pancreatitis"
+    },
+    {
+     "key": "E",
+     "text": "Total cholesterol 1,200 mg/dL",
+     "why": "Cholesterol ไม่ทำ pancreatitis"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• TG ≥ 500: เริ่มเสี่ยง → รักษาเพื่อลด TG ก่อน (fibrate)\n• TG > 1,000: chylomicron → lipase ใน pancreas ย่อยเป็น FFA → injury\n• ระวัง lipemic sample → amylase ต่ำผิด\nTrap: cholesterol สูงไม่ทำ pancreatitis",
+   "explanation": "Hypertriglyceridemia > 1,000 mg/dL (chylomicronemia) → acute pancreatitis",
+   "source_note": "Triglyceride > 1,000 mg/dL มีความเสี่ยงสูงตอการเกิด pancreatitis (เพราะ free fatty acid จากการสลาย TG ไปทำลายตับออน)",
+   "refs": [
+    {
+     "lecture": "SDL8",
+     "pages": [
+      13,
+      13
+     ],
+     "focus": "Hypertriglyceridemia → pancreatitis",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "Hypertriglyceridemia and pancreatitis",
+    "lecture_guess": [
+     "SDL8",
+     "SDL6"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-073",
+   "n": 73,
+   "type": "MCQ",
+   "stem": "A 30-year-old man underwent thyroidectomy with inadvertent damage to the parathyroid glands. Two weeks after surgery, he presents with arrhythmia and muscle spasms. Which of the following mechanisms explains his calcium dyshomeostasis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Decreased calcitonin release",
+     "why": "Calcitonin ↓ ทำ Ca 'สูง' (ไม่ใช่ปัญหาหลัก)"
+    },
+    {
+     "key": "B",
+     "text": "Decreased bone resorption",
+     "why": "จริงเช่นกัน — PTH ↓ → bone resorption ↓"
+    },
+    {
+     "key": "C",
+     "text": "Increased fibroblast growth factor-23 (FGF-23)",
+     "why": "FGF-23 ↑ ไม่ใช่ผลของ PTH ↓"
+    },
+    {
+     "key": "D",
+     "text": "Increased 1,25-dihydroxycholecalciferol (active vitamin D)",
+     "why": "ทิศกลับ — 1α-hydroxylase ต้องการ PTH"
+    },
+    {
+     "key": "E",
+     "text": "Decreased intestinal calcium absorption",
+     "why": "ถูก (ตามเฉลย) — PTH ↓ → 1,25(OH)2D ↓ → Ca absorption ↓"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "sequence",
+   "mechanism": [
+    "Parathyroid ถูกทำลาย → PTH ↓",
+    "Renal 1α-hydroxylase ↓",
+    "1,25(OH)2D ↓",
+    {
+     "s": "Intestinal Ca absorption ↓",
+     "answer": true
+    },
+    "(+ bone resorption ↓, renal Ca reabsorption ↓)",
+    "Hypocalcemia → tetany, QT ยาว"
+   ],
+   "key_concept": "• PTH ↓ → bone resorption ↓, renal Ca reabsorption ↓, renal 1α-hydroxylase ↓\n• 1,25(OH)2D ↓ → intestinal Ca + PO4 absorption ↓\n• ผล: Ca ↓, PO4 ↑\nTrap: B ก็เป็นกลไกจริง — ข้อนี้กำกวม; เฉลยเลือกทางวิตามิน D",
+   "explanation": "Hypoparathyroidism หลังผ่าตัด → PTH ↓ → 1,25(OH)2D ↓ → intestinal Ca absorption ↓ → hypocalcemia (tetany, arrhythmia)",
+   "source_note": "PTH ↓ → 1,25(OH)₂D ↓ → Ca²⁺ absorption จากลำไสลดลง → hypocalcemia",
+   "refs": [
+    {
+     "lecture": "L14",
+     "pages": [
+      26,
+      26
+     ],
+     "focus": "Actions of vitamin D, PTH, calcitonin (Ca absorption, bone, kidney)",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L14",
+     "pages": [
+      8,
+      11
+     ],
+     "focus": "Calcium homeostasis + intestinal Ca transport",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "understand",
+    "topic": "Hypoparathyroidism: Ca homeostasis",
+    "lecture_guess": [
+     "L14"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-075",
+   "n": 75,
+   "type": "MCQ",
+   "stem": "A 48-year-old woman was admitted with a complaint of diffuse bone pain. She had been taking oral unregulated herbal remedies for 2 years. Physical examination revealed fractures of the left hip and waist. Further diagnosis, including laboratory tests and imaging, confirmed glucocorticoid-induced osteoporosis. Which of the following factors associated with this condition? (ไม่แน่ใจ)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Increase of osteoprotegerin (OPG)",
+     "why": "Glucocorticoid ทำ OPG ↓"
+    },
+    {
+     "key": "B",
+     "text": "Down-regulation of receptor activator of nuclear factor kappa-B (RANK)",
+     "why": "Glucocorticoid ทำ RANK/RANKL signaling ↑"
+    },
+    {
+     "key": "C",
+     "text": "Down-regulation of receptor activator of nuclear factor kappa-B ligand (RANKL)",
+     "why": "Glucocorticoid ทำ RANKL ↑"
+    },
+    {
+     "key": "D",
+     "text": "Down-regulation of runt-related transcription factor 2 (Runx2)",
+     "why": "ถูก — GC ยับยั้ง Runx2 → osteoblast differentiation ↓ (กลไกหลักของ GIOP)"
+    },
+    {
+     "key": "E",
+     "text": "Down-regulation of nuclear factor of activated T cells c1 (NFATc1)",
+     "why": "NFATc1 ↓ จะลด osteoclast — ทิศกลับ"
+    }
+   ],
+   "answer": "D",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• GIOP กลไกหลัก = bone formation ↓: Runx2 ↓, Wnt ↓ (DKK1, sclerostin ↑), osteoblast/osteocyte apoptosis\n• Bone resorption ↑ ระยะแรก: RANKL ↑, OPG ↓\n• ลด Ca absorption ที่ลำไส้, Ca excretion ↑\nTrap: A, C ทิศกลับ — steroid ทำ OPG ↓ และ RANKL ↑",
+   "explanation": "Glucocorticoid-induced osteoporosis: ↓ osteoblast (Runx2 ↓, apoptosis ↑) + RANKL ↑/OPG ↓",
+   "source_note": "Glucocorticoids inhibit osteoblast differentiation by suppressing Runx2, leading to decreased bone formation.",
+   "refs": [
+    {
+     "lecture": "SDL9",
+     "pages": [
+      7,
+      7
+     ],
+     "focus": "Glucocorticoid-induced osteoporosis",
+     "confidence": "high"
+    },
+    {
+     "lecture": "SDL9",
+     "pages": [
+      2,
+      3
+     ],
+     "focus": "Osteoblast differentiation (Runx2), RANKL",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pathology",
+    "bloom": "understand",
+    "topic": "Glucocorticoid-induced osteoporosis",
+    "lecture_guess": [
+     "SDL9",
+     "CC5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-076",
+   "n": 76,
+   "type": "MCQ",
+   "stem": "Which of the following is an effective inhibitor of osteoclast differentiation, activation and survival?",
+   "options": [
+    {
+     "key": "A",
+     "text": "RUNX2",
+     "why": "Transcription factor ของ osteoblast"
+    },
+    {
+     "key": "B",
+     "text": "RANKL",
+     "why": "กระตุ้น osteoclast"
+    },
+    {
+     "key": "C",
+     "text": "Osteoprotegerin (OPG)",
+     "why": "ถูก — decoy receptor จับ RANKL ไม่ให้จับ RANK"
+    },
+    {
+     "key": "D",
+     "text": "BMP-2",
+     "why": "กระตุ้น osteoblast"
+    },
+    {
+     "key": "E",
+     "text": "Alkaline phosphatase",
+     "why": "Marker ของ osteoblast"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Osteoblast/stromal cell สร้าง RANKL + M-CSF → osteoclastogenesis\n• OPG จับ RANKL → บล็อก RANK\n• Denosumab = mAb ต่อ RANKL (ทำงานเหมือน OPG)\n• Estrogen ↑ OPG; glucocorticoid ↓ OPG\nTrap: RUNX2/BMP-2/ALP เป็นฝั่ง osteoblast",
+   "explanation": "OPG = decoy receptor ของ RANKL → ยับยั้ง osteoclast differentiation/activation/survival",
+   "source_note": "block RANKL–RANK interaction → osteoclastogenesis ↓",
+   "refs": [
+    {
+     "lecture": "SDL9",
+     "pages": [
+      3,
+      3
+     ],
+     "focus": "RANKL/RANK/OPG: OPG = decoy receptor ยับยั้ง osteoclast",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "physiology",
+    "bloom": "recall",
+    "topic": "RANKL/RANK/OPG",
+    "lecture_guess": [
+     "SDL9"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-077",
+   "n": 77,
+   "type": "MCQ",
+   "stem": "Which drug is a selective estrogen receptor modulator used to treat osteoporosis in postmenopausal women?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Alendronate",
+     "why": "Bisphosphonate"
+    },
+    {
+     "key": "B",
+     "text": "Teriparatide",
+     "why": "PTH analog (anabolic)"
+    },
+    {
+     "key": "C",
+     "text": "Raloxifene",
+     "why": "ถูก — SERM: agonist ที่กระดูก, antagonist ที่เต้านม/มดลูก"
+    },
+    {
+     "key": "D",
+     "text": "Calcitonin",
+     "why": "ยับยั้ง osteoclast (weak)"
+    },
+    {
+     "key": "E",
+     "text": "Denosumab",
+     "why": "Anti-RANKL mAb"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Antiresorptive: bisphosphonate, denosumab, SERM, calcitonin, estrogen\n• Anabolic: teriparatide/abaloparatide (PTH), romosozumab (anti-sclerostin)\n• Raloxifene ADR: VTE, hot flush; ไม่ลด hip fracture\nTrap: tamoxifen ก็ SERM แต่ใช้ breast cancer และเป็น agonist ที่ endometrium",
+   "explanation": "Raloxifene = SERM รักษา postmenopausal osteoporosis (+ ลด breast cancer)",
+   "source_note": "ทำหนาที่เปน estrogen receptor agonist ที่ bone → ลด bone resorption, เพิ่ม bone density, เปน antagonist ที่ breast & endometrium → ลด risk มะเร็งเตานมและเยื่อบุโพรงมดลูก",
+   "refs": [
+    {
+     "lecture": "CC5",
+     "pages": [
+      60,
+      60
+     ],
+     "focus": "Antiosteoporosis medication: SERMs (raloxifene)",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Osteoporosis drugs: SERM",
+    "lecture_guess": [
+     "CC5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-078",
+   "n": 78,
+   "type": "MCQ",
+   "stem": "Which adverse effect is most commonly associated with calcium supplement use?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Diarrhea",
+     "why": "Mg-containing มากกว่า"
+    },
+    {
+     "key": "B",
+     "text": "Constipation",
+     "why": "ถูก — Ca carbonate → constipation, bloating"
+    },
+    {
+     "key": "C",
+     "text": "Hypertension",
+     "why": "ไม่ใช่"
+    },
+    {
+     "key": "D",
+     "text": "Hypotension",
+     "why": "ไม่ใช่"
+    },
+    {
+     "key": "E",
+     "text": "Hyperglycemia",
+     "why": "ไม่ใช่"
+    }
+   ],
+   "answer": "B",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Ca carbonate: ต้องการกรดในการดูดซึม (กินพร้อมอาหาร), constipation, gas\n• Ca citrate: ดูดซึมดีกว่าเมื่อใช้ PPI\n• ADR อื่น: kidney stone, hypercalcemia\nTrap: Mg ทำ diarrhea; Ca ทำ constipation",
+   "explanation": "ADR ที่พบบ่อยสุดของ calcium supplement = constipation (GI)",
+   "source_note": "พบบอยสุดคือ ทองผูก (constipation) รองลงมาอาจมี ทองอืด, เรอบอย, คลื่นไส",
+   "refs": [
+    {
+     "lecture": "CC5",
+     "pages": [
+      59,
+      60
+     ],
+     "focus": "Therapy of osteoporosis: calcium + vitamin D",
+     "confidence": "low"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "recall",
+    "topic": "Calcium supplement adverse effects",
+    "lecture_guess": [
+     "CC5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-079",
+   "n": 79,
+   "type": "MCQ",
+   "stem": "Which antidiabetic drug is associated with increased risk of bone fractures due to decreased osteoblast differentiation and increased adipocyte formation in the bone marrow? (มียา 5 ตัว แล้วถามประมาณว่าตัวไหนทำให้เกิด osteoporosis ได้บ้าง)",
+   "options": [
+    {
+     "key": "A",
+     "text": "Metformin",
+     "why": "อาจป้องกันกระดูก (เป็นกลาง)"
+    },
+    {
+     "key": "B",
+     "text": "Glyburide",
+     "why": "ไม่มีผลชัด"
+    },
+    {
+     "key": "C",
+     "text": "Pioglitazone",
+     "why": "ถูก — PPAR-γ ดึง mesenchymal stem cell ไปเป็น adipocyte แทน osteoblast"
+    },
+    {
+     "key": "D",
+     "text": "Sitagliptin",
+     "why": "เป็นกลาง"
+    },
+    {
+     "key": "E",
+     "text": "Empagliflozin",
+     "why": "Canagliflozin เสี่ยง fracture บ้าง แต่ไม่ใช่กลไกนี้"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• PPAR-γ กระตุ้น adipogenesis และยับยั้ง Runx2\n• Fracture เสี่ยงในหญิงวัยหมดประจำเดือน (distal limb)\n• ยาอื่นที่ทำ bone loss: glucocorticoid, PPI, heparin, anticonvulsant\nTrap: ซ้ำ TZD ในชุดนี้ 3 ข้อ (5, 62, 79) — HF + fracture + weight gain",
+   "explanation": "TZD (PPAR-γ) → MSC → adipocyte แทน osteoblast → bone formation ↓ → fracture",
+   "source_note": "กระตุน differentiation ของ mesenchymal stem cells → ไปทาง adipocyte มากกวา osteoblast ทำให osteoblast activity ↓, bone formation ↓",
+   "refs": [
+    {
+     "lecture": "CC5",
+     "pages": [
+      28,
+      28
+     ],
+     "focus": "PPAR-γ → MSC ไป adipocyte แทน osteoblast",
+     "confidence": "high"
+    },
+    {
+     "lecture": "L11",
+     "pages": [
+      51,
+      51
+     ],
+     "focus": "TZD side effects",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "pharmacology",
+    "bloom": "understand",
+    "topic": "TZD and bone",
+    "lecture_guess": [
+     "L11",
+     "CC5"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-080",
+   "n": 80,
+   "type": "MCQ",
+   "stem": "A 68-year-old postmenopausal woman with no history of bone fracture presents for routine evaluation. Her bone mineral density (BMD) T-score is -2.6 at the lumbar spine and - 2.0 at the hip. Laboratory tests show serum calcium: high, phosphate: low, and parathyroid hormone (PTH): upper limit of normal. Which of the following is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Osteoporosis",
+     "why": "T-score ≤ −2.5 เข้าได้ แต่ต้องหาสาเหตุ secondary — Ca สูง PTH ไม่ถูกกด"
+    },
+    {
+     "key": "B",
+     "text": "Osteopenia",
+     "why": "T-score −1 ถึง −2.5"
+    },
+    {
+     "key": "C",
+     "text": "Primary hyperparathyroidism",
+     "why": "ถูก — Ca ↑ + PO4 ↓ + PTH ปกติสูง (ควรถูกกด) = PTH autonomous"
+    },
+    {
+     "key": "D",
+     "text": "Secondary hyperparathyroidism",
+     "why": "Ca ต่ำ/ปกติ + PTH สูง (CKD, vit D ขาด)"
+    },
+    {
+     "key": "E",
+     "text": "Osteomalacia",
+     "why": "Ca/PO4 ต่ำ, ALP ↑"
+    }
+   ],
+   "answer": "C",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• Ca ↑ ควรกด PTH — PTH ปกติ/สูงเมื่อ Ca สูง = primary HPT\n• PTH → renal PO4 excretion ↑ → PO4 ↓\n• Primary HPT ทำ BMD ลดที่ cortical bone (distal radius) มากกว่า\nTrap: T-score −2.6 ล่อให้ตอบ osteoporosis — โจทย์ถามสาเหตุจาก lab",
+   "explanation": "Ca ↑ + PO4 ↓ + PTH 'inappropriately normal' → primary hyperparathyroidism (สาเหตุ secondary osteoporosis)",
+   "source_note": "PTH ↑ → ↑ Ca reabsorption, ↑ bone resorption, ↓ phosphate reabsorption → hypercalcemia + hypophosphatemia (ถาเปน osteoporosis ธรรมดา → ไมควรเจอ Ca สูง/PTH สูง)",
+   "refs": [
+    {
+     "lecture": "L04",
+     "pages": [
+      71,
+      73
+     ],
+     "focus": "Primary vs secondary vs tertiary hyperparathyroidism",
+     "confidence": "high"
+    },
+    {
+     "lecture": "CC5",
+     "pages": [
+      45,
+      45
+     ],
+     "focus": "Secondary osteoporosis causes",
+     "confidence": "medium"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "analyze",
+    "topic": "Primary hyperparathyroidism (secondary osteoporosis)",
+    "lecture_guess": [
+     "CC5",
+     "L14",
+     "L04"
+    ]
+   }
+  },
+  {
+   "id": "52-MCQ-081",
+   "n": 81,
+   "type": "MCQ",
+   "stem": "A 72-year-old postmenopausal woman presents with acute hip pain after a fall. X-ray confirms a hip fracture. She has no prior bone health evaluation. Which of the following is the most appropriate next investigation to assess her underlying bone status?",
+   "options": [
+    {
+     "key": "A",
+     "text": "MRI of the hip",
+     "why": "ไม่ใช่การประเมิน bone status"
+    },
+    {
+     "key": "B",
+     "text": "Bone mineral density (BMD) test",
+     "why": "BMD test ก็คือ DEXA (กำกวมกับ E)"
+    },
+    {
+     "key": "C",
+     "text": "Serum bone-specific alkaline phosphatase",
+     "why": "Bone turnover marker ไม่ใช้วินิจฉัย"
+    },
+    {
+     "key": "D",
+     "text": "Serum calcium and phosphate levels",
+     "why": "Screen secondary cause แต่ไม่ประเมิน bone density"
+    },
+    {
+     "key": "E",
+     "text": "Dual-energy X-ray absorptiometry (DEXA) scan",
+     "why": "ถูก (ตามเฉลย) — DEXA = gold standard ของ BMD"
+    }
+   ],
+   "answer": "E",
+   "answer_verified": true,
+   "answer_status": "source_agree",
+   "explanation_style": "principle",
+   "key_concept": "• WHO: T-score ≤ −2.5 = osteoporosis; −1 ถึง −2.5 = osteopenia\n• Fragility hip/vertebral fracture = วินิจฉัย osteoporosis ทางคลินิกได้เลย\n• DEXA ใช้เป็น baseline เพื่อติดตามการรักษา\nTrap: B กับ E คือ test เดียวกัน — ข้อนี้กำกวม",
+   "explanation": "ประเมินกระดูกหลัง hip fracture → BMD ด้วย DEXA (central: hip + lumbar spine)",
+   "source_note": "Gold standard วัด bone mineral density ใชคำนวณ T-score → แยก normal, osteopenia, osteoporosis",
+   "refs": [
+    {
+     "lecture": "CC5",
+     "pages": [
+      33,
+      34
+     ],
+     "focus": "Osteoporosis definition: BMD (DEXA) T-score",
+     "confidence": "high"
+    }
+   ],
+   "tags": {
+    "discipline": "clinical",
+    "bloom": "recall",
+    "topic": "DEXA / BMD",
+    "lecture_guess": [
+     "CC5"
+    ]
+   }
+  }
+ ]
+}

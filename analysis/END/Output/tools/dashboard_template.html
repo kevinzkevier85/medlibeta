@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CVS Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAFAFB; --surface:#FFFFFF; --ink:#18202E; --muted:#5B6474; --line:#E2E4EA;
+  --artery:#B3202E; --artery-soft:#FBEDEE; --vein:#2C5AA0; --vein-soft:#EDF2FA;
+  --ok:#1E7A4F; --ok-soft:#E8F4EE; --partial:#A86400; --partial-soft:#FBF2E2;
+  --heat:179,32,46;
+  --font:"Anuphan","Leelawadee UI","Segoe UI","Noto Sans Thai","Thonburi",system-ui,sans-serif;
+  --r-sm:6px; --r-md:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#11141B; --surface:#191E28; --ink:#E7E9EF; --muted:#9AA3B2; --line:#2A303C;
+    --artery:#E25562; --artery-soft:#38191E; --vein:#77A2E6; --vein-soft:#1B2538;
+    --ok:#4DB886; --ok-soft:#15302A; --partial:#E3A443; --partial-soft:#33281A; --heat:226,85,98;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#11141B; --surface:#191E28; --ink:#E7E9EF; --muted:#9AA3B2; --line:#2A303C;
+  --artery:#E25562; --artery-soft:#38191E; --vein:#77A2E6; --vein-soft:#1B2538;
+  --ok:#4DB886; --ok-soft:#15302A; --partial:#E3A443; --partial-soft:#33281A; --heat:226,85,98;
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--vein);outline-offset:2px}
+a{color:var(--vein)}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header h1{font-size:1.15rem;margin:0;padding-top:12px}
+header .sub{color:var(--muted);font-size:.88rem}
+nav.tabs{display:flex;gap:4px;margin-top:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{background:none;border:0;padding:8px 12px;border-bottom:2px solid transparent;color:var(--muted);font-weight:600;white-space:nowrap}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--artery)}
+.hidden{display:none!important}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px}
+.stat b{display:block;font-size:1.35rem}
+.stat span{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:6px 12px;font-size:.92rem}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+select,input[type=search]{border:1px solid var(--line);background:var(--surface);border-radius:var(--r-sm);padding:6px 8px;font-size:.92rem;max-width:100%}
+input[type=search]{flex:1;min-width:140px}
+.count{color:var(--muted);font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin:10px 0}
+.card .top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.rank{font-weight:700;color:var(--muted);min-width:2.2em}
+.tier{font-size:.75rem;font-weight:700;border-radius:999px;padding:1px 8px}
+.t1{background:var(--artery-soft);color:var(--artery)}
+.t2{background:var(--partial-soft);color:var(--partial)}
+.t3{background:var(--vein-soft);color:var(--vein)}
+.lec{font-weight:700}
+.topic{font-weight:600}
+.meta{color:var(--muted);font-size:.86rem;margin-top:2px}
+.yr{display:inline-block;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:.78rem;margin-right:3px}
+.cov{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.cov i{display:block;height:100%;background:var(--ok)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--vein);font-size:.9rem;font-weight:600}
+.sub-t{border-top:1px solid var(--line);padding:8px 0 4px}
+.sub-t:first-of-type{border-top:0}
+.sub-t .h{font-weight:600}
+.sub-t .s{font-size:.9rem;color:var(--muted)}
+.sub-t ul{margin:4px 0 0;padding-left:20px;font-size:.92rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{padding:5px 8px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font-weight:600}
+td.l,th.l{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+td.l small{color:var(--muted);display:block;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+tr.clk{cursor:pointer}
+tr.clk:hover td.l{color:var(--artery)}
+td.c{min-width:38px;font-weight:600}
+td.tos{color:var(--muted)}
+.recentcol{border-left:2px solid var(--line)}
+.note{color:var(--muted);font-size:.85rem;margin:8px 0 24px}
+@media (max-width:520px){td.l small{max-width:130px}}
+.legend{display:flex;gap:6px;align-items:center;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:12px;border-radius:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>CVS Dashboard</h1>
+  <div class="sub" id="sub"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="read">ควรอ่านหน้าไหน</button>
+    <button role="tab" aria-selected="false" data-tab="heat">Heatmap Lecture × รุ่น</button>
+    <button role="tab" aria-selected="false" data-tab="lec">สรุปราย Lecture</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section id="tab-read">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="รายการ">
+        <button data-view="min" aria-pressed="true">Minimum set</button>
+        <button data-view="all" aria-pressed="false">ทั้งหมดตาม Tier</button>
+      </div>
+      <select id="fLec" aria-label="Lecture"></select>
+      <select id="fTier" aria-label="Tier"><option value="">ทุก Tier</option><option value="1">Tier 1</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+      <input type="search" id="fq" placeholder="ค้นหัวข้อ เช่น axis, TOF, shock">
+    </div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="tab-heat" class="hidden">
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="ประเภทข้อสอบ">
+        <button data-fmt="ALL" aria-pressed="true">รวม</button>
+        <button data-fmt="MCQ" aria-pressed="false">MCQ</button>
+        <button data-fmt="KF" aria-pressed="false">KF</button>
+        <button data-fmt="OSPE" aria-pressed="false">OSPE</button>
+      </div>
+      <span class="legend">น้อย <i style="background:rgba(var(--heat),.12)"></i><i style="background:rgba(var(--heat),.4)"></i><i style="background:rgba(var(--heat),.75)"></i> มาก</span>
+    </div>
+    <div class="scroll"><table id="heat"></table></div>
+    <p class="note">จำนวนข้อต่อ Lecture หลัก (Lecture แรกที่ map) ต่อรุ่น · ToS = จำนวนข้อที่วางไว้ (ToS 2569) · รุ่น 40–49 นับจากหัวข้อที่จดได้ บางรุ่นไม่ครบ 100 ข้อ (MCQ 41, 43 ไม่มีไฟล์; KF 41–43 รวมเป็นไฟล์ 43) · แตะชื่อ Lecture เพื่อดูหน้าที่ควรอ่าน</p>
+  </section>
+
+  <section id="tab-lec" class="hidden">
+    <div class="scroll"><table id="lecTable"></table></div>
+    <p class="note">นับเฉพาะรุ่นที่ map ถึงระดับหน้าแล้ว (คะแนนถ่วงน้ำหนักปีล่าสุด) · Tier ดีที่สุดของหัวข้อใน Lecture นั้น</p>
+  </section>
+</main>
+<script>
+var D = /*__DATA__*/null;
+var $ = function(s){ return document.querySelector(s); };
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+var LEC = {}; D.lectures.forEach(function(l){ LEC[l.id] = l; });
+function order(id){
+  var m = /^L(\d+)$/.exec(id); if(m) return +m[1];
+  m = /^CC(\d+)$/.exec(id); if(m) return 100 + +m[1];
+  return id === "CCX" ? 106 : id === "SDL1" ? 110 : 200;
+}
+function pdf(id, p){
+  var L = LEC[id]; if(!L || !L.file) return null;
+  if(D.viewer) return D.viewer + "#lecture=" + encodeURIComponent(L.file) + (p ? "&page=" + p : "");
+  return D.lecture_base + encodeURI(L.file) + (p ? "#page=" + p : "");
+}
+function pages(id, pg){
+  var t = pg[0] === pg[1] ? "หน้า " + pg[0] : "หน้า " + pg[0] + "–" + pg[1], h = pdf(id, pg[0]);
+  return h ? '<a href="'+esc(h)+'" target="cvs-lecture" rel="noopener">'+t+'</a>' : t;
+}
+function title(id){ return LEC[id] ? LEC[id].title : id; }
+
+/* header + stats */
+var t1 = D.windows.filter(function(w){ return w.tier === 1; }).length, t2 = D.windows.filter(function(w){ return w.tier === 2; }).length;
+$("#sub").textContent = "ระดับหน้า: รุ่น " + D.recent.join(", ") + " · Heatmap: รุ่น " + D.cohorts[D.cohorts.length-1] + "–" + D.cohorts[0] + " · อัปเดต " + D.generated;
+$("#stats").innerHTML = [
+  [D.n_items, "ข้อที่ map ถึงหน้า Lecture"],
+  [D.min.pages_total + " หน้า", "Minimum set ครอบคลุม " + Math.round(D.min.coverage*100) + "%"],
+  [t1, "หัวข้อ Tier 1"], [t2, "หัวข้อ Tier 2"]
+].map(function(s){ return '<div class="stat"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>'; }).join("");
+
+/* tabs */
+document.querySelectorAll("[data-tab]").forEach(function(b){ b.onclick = function(){ showTab(b.dataset.tab); }; });
+function showTab(n){
+  document.querySelectorAll("[data-tab]").forEach(function(b){ b.setAttribute("aria-selected", b.dataset.tab === n); });
+  ["read","heat","lec"].forEach(function(t){ $("#tab-"+t).classList.toggle("hidden", t !== n); });
+}
+
+/* reading list */
+var view = "min";
+var lecIds = Array.from(new Set(D.windows.map(function(w){ return w.lecture; }))).sort(function(a,b){ return order(a)-order(b); });
+$("#fLec").innerHTML = '<option value="">ทุก Lecture</option>' + lecIds.map(function(id){ return '<option value="'+esc(id)+'">'+esc(id+" · "+title(id))+'</option>'; }).join("");
+document.querySelectorAll("[data-view]").forEach(function(b){ b.onclick = function(){
+  view = b.dataset.view; document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderList(); }; });
+["#fLec","#fTier"].forEach(function(s){ $(s).onchange = renderList; });
+$("#fq").oninput = renderList;
+
+function card(w){
+  var yrs = (w.years||[]).map(function(y){ return '<span class="yr">'+y+'</span>'; }).join("");
+  var h = '<div class="card"><div class="top">'
+    + '<span class="rank">#'+(view === "min" ? w.min_set_order : w.rank)+'</span>'
+    + '<span class="tier t'+w.tier+'">Tier '+w.tier+'</span>'
+    + '<span class="lec">'+esc(w.lecture)+'</span> '+pages(w.lecture, w.pages)
+    + '</div><div class="topic">'+esc(w.topic)+'</div>'
+    + '<div class="meta">'+esc(title(w.lecture))+' · '+w.n_items+' ข้อ · '+yrs+(w.reason ? ' · '+esc(w.reason) : '')+'</div>';
+  if(view === "min" && w.cumulative_coverage != null)
+    h += '<div class="cov" title="ครอบคลุมสะสม"><i style="width:'+Math.round(w.cumulative_coverage*100)+'%"></i></div><div class="meta">อ่านถึงตรงนี้ครอบคลุม '+Math.round(w.cumulative_coverage*100)+'% ของข้อ</div>';
+  var subs = (w.subtopics||[]).filter(function(s){ return s.item_ids && s.item_ids.length; });
+  if(subs.length){
+    h += '<details><summary>หัวข้อย่อยที่ข้อสอบถาม ('+subs.length+')</summary>';
+    subs.forEach(function(s){
+      h += '<div class="sub-t"><div class="h">'+pages(w.lecture, s.pages)+' · '+esc(s.heading)+'</div>'
+        + (s.summary ? '<div class="s">'+esc(s.summary)+'</div>' : '')
+        + '<ul>'+(s.focus||[]).map(function(f){ return '<li>'+esc(f.text)+' '+(f.years||[]).map(function(y){ return '<span class="yr">'+y+'</span>'; }).join("")+'</li>'; }).join("")+'</ul>'
+        + '<div class="meta">ข้อ: '+esc(s.item_ids.join(", "))+'</div></div>';
+    });
+    h += '</details>';
+  }
+  return h + '</div>';
+}
+function renderList(){
+  var lec = $("#fLec").value, tier = $("#fTier").value, q = $("#fq").value.trim().toLowerCase();
+  var ws = D.windows.filter(function(w){
+    if(view === "min" && !w.in_minimum_set) return false;
+    if(lec && w.lecture !== lec) return false;
+    if(tier && String(w.tier) !== tier) return false;
+    if(q){
+      var hay = (w.topic+" "+w.lecture+" "+(w.subtopics||[]).map(function(s){ return s.heading+" "+(s.summary||"")+" "+(s.focus||[]).map(function(f){ return f.text; }).join(" "); }).join(" ")).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
+  ws.sort(view === "min" ? function(a,b){ return a.min_set_order - b.min_set_order; } : function(a,b){ return a.tier - b.tier || a.rank - b.rank; });
+  var pg = ws.reduce(function(s,w){ return s + (w.page_count || (w.pages[1]-w.pages[0]+1)); }, 0);
+  $("#count").textContent = ws.length + " หัวข้อ · รวม " + pg + " หน้า";
+  $("#list").innerHTML = ws.map(card).join("") || '<p class="note">ไม่มีหัวข้อที่ตรงกับตัวกรอง</p>';
+}
+
+/* heatmap */
+var fmt = "ALL";
+document.querySelectorAll("[data-fmt]").forEach(function(b){ b.onclick = function(){
+  fmt = b.dataset.fmt; document.querySelectorAll("[data-fmt]").forEach(function(x){ x.setAttribute("aria-pressed", x === b); }); renderHeat(); }; });
+function cnt(l, y){
+  var f = fmt === "ALL" ? ["MCQ","KF","OSPE"] : [fmt];
+  return f.reduce(function(s, t){ return s + (((D.heat[t]||{})[l]||{})[y] || 0); }, 0);
+}
+function plan(l){
+  var p = D.planned[l] || {};
+  if(fmt === "ALL") return (p.MCQ||0) + (p.KF||0) + (p.OSPE||0) || "";
+  return p[fmt] || "";
+}
+function renderHeat(){
+  var f = fmt === "ALL" ? ["MCQ","KF","OSPE"] : [fmt], ids = {};
+  f.forEach(function(t){ Object.keys(D.heat[t]||{}).forEach(function(l){ ids[l] = 1; }); });
+  Object.keys(D.planned).forEach(function(l){ if(plan(l)) ids[l] = 1; });
+  var rows = Object.keys(ids).filter(function(l){ return l !== "?"; }).sort(function(a,b){ return order(a)-order(b); });
+  var max = 1; rows.forEach(function(l){ D.cohorts.forEach(function(y){ max = Math.max(max, cnt(l, y)); }); });
+  var recent = D.recent.map(String);
+  var h = '<thead><tr><th class="l">Lecture</th><th>ToS</th>' + D.cohorts.map(function(y, i){ return '<th'+(i && recent.indexOf(String(y)) < 0 && recent.indexOf(String(D.cohorts[i-1])) >= 0 ? ' class="recentcol"' : '')+'>'+y+'</th>'; }).join("") + '<th>รวม</th></tr></thead><tbody>';
+  rows.forEach(function(l){
+    var tot = 0;
+    h += '<tr class="clk" data-lec="'+esc(l)+'"><td class="l">'+esc(l)+'<small>'+esc(title(l))+'</small></td><td class="tos">'+plan(l)+'</td>';
+    D.cohorts.forEach(function(y, i){
+      var c = cnt(l, y); tot += c;
+      var a = c ? (.1 + .75 * c / max).toFixed(2) : 0;
+      var cls = "c" + (i && recent.indexOf(String(y)) < 0 && recent.indexOf(String(D.cohorts[i-1])) >= 0 ? " recentcol" : "");
+      h += '<td class="'+cls+'" style="background:rgba(var(--heat),'+a+');'+(a > .5 ? 'color:#fff' : '')+'">'+(c || '<span style="color:var(--line)">·</span>')+'</td>';
+    });
+    h += '<td><b>'+tot+'</b></td></tr>';
+  });
+  $("#heat").innerHTML = h + '</tbody>';
+}
+$("#heat").addEventListener("click", function(e){
+  var tr = e.target.closest("tr[data-lec]"); if(!tr) return;
+  var id = tr.dataset.lec;
+  if(!lecIds.includes(id)) return;
+  $("#fLec").value = id; view = "all";
+  document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.view === "all"); });
+  renderList(); showTab("read"); window.scrollTo(0, 0);
+});
+
+/* lecture summary */
+function renderLec(){
+  var ys = D.recent.slice().sort().reverse();
+  var h = '<thead><tr><th class="l">Lecture</th>' + ys.map(function(y){ return '<th>'+y+'</th>'; }).join("") + '<th>รวม</th><th>คะแนน</th><th>Tier</th><th>PDF</th></tr></thead><tbody>';
+  D.summary.filter(function(s){ return s.n_items; }).forEach(function(s){
+    var link = pdf(s.lecture);
+    h += '<tr class="clk" data-lec="'+esc(s.lecture)+'"><td class="l">'+esc(s.lecture)+'<small>'+esc(s.title)+'</small></td>'
+      + ys.map(function(y){ return '<td>'+(s.by_year[y] || "")+'</td>'; }).join("")
+      + '<td><b>'+s.n_items+'</b></td><td>'+s.weighted_score+'</td><td><span class="tier t'+s.best_tier+'">'+s.best_tier+'</span></td>'
+      + '<td>'+(link ? '<a href="'+esc(link)+'" target="cvs-lecture" rel="noopener">เปิด</a>' : '')+'</td></tr>';
+  });
+  $("#lecTable").innerHTML = h + '</tbody>';
+}
+$("#lecTable").addEventListener("click", function(e){
+  if(e.target.closest("a")) return;
+  var tr = e.target.closest("tr[data-lec]"); if(!tr) return;
+  $("#fLec").value = tr.dataset.lec; view = "all";
+  document.querySelectorAll("[data-view]").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.view === "all"); });
+  renderList(); showTab("read"); window.scrollTo(0, 0);
+});
+
+renderList(); renderHeat(); renderLec();
+</script>
+</body>
+</html>
