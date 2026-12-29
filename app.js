@@ -317,8 +317,8 @@
         return [`<button class="nav yrbtn" data-act="navyr" data-y="${y}" aria-expanded="${open}" aria-controls="yr-${y}"><span>${esc(yearName(y))}</span><small>${bs.length}</small><i class="chev" aria-hidden="true"></i></button>`,
           `<div class="yrlist" id="yr-${y}"${open ? "" : " hidden"}>${bs.map((b) => `<a class="nav ${cur === b.id ? "on" : ""}" href="${lecMode ? `#/lec/${enc(b.id)}` : `#/b/${enc(b.id)}`}" style="--blk:${esc(b.color || "var(--artery)")}"><i class="dot"></i>${esc(b.name)}</a>`).join("")}</div>`];
       }),
-      // bottom of the menu: contact + credit (phones use the page footer instead)
-      `<div class="sidefoot"><button class="nav sidecontact" data-act="contact" aria-controls="cpanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ติดต่อผู้ดูแล</button><small class="sidecredit">Powered by Kelvin and Fin</small></div>`,
+      // bottom of the menu: contact (phones use the page footer instead)
+      `<div class="sidefoot"><button class="nav sidecontact" data-act="contact" aria-controls="cpanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ติดต่อผู้ดูแล</button></div>`,
     ].join("");
     const IC = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const ICONS = {
