@@ -242,6 +242,8 @@
     const setPh = () => { if (qi) qi.placeholder = mq.matches ? "ค้น" : long; };
     setPh(); if (mq.addEventListener) mq.addEventListener("change", setPh);
   }
+  // link to the current page for reports/messages: always the public address in site.json, never the host the page was opened from
+  const pageLink = () => String(APP.config.site_url || "") + (location.hash || "#/");
   async function contactSend() {
     const cats = [...document.querySelectorAll('#cpanel [data-act="ccat"][aria-pressed="true"]')].map((b) => b.dataset.c);
     const text = ($("#ctext").value || "").trim(), msg = $("#cmsg");
@@ -251,13 +253,13 @@
     msg.textContent = "กำลังส่ง…";
     let num = null;
     if (url) {
-      try { const r = await fetch(url + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "contact", category: cats, reason: text, page: location.href }) }); if (r.ok) num = (await r.json().catch(() => ({}))).number || 0; } catch (e) { num = null; }
+      try { const r = await fetch(url + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "contact", category: cats, reason: text, page: pageLink() }) }); if (r.ok) num = (await r.json().catch(() => ({}))).number || 0; } catch (e) { num = null; }
     }
     const names = cats.map((c) => (CONTACT_CATS.find((x) => x[0] === c) || [c, c])[1]).join(", ");
     if (num !== null) CT.sent = { ok: true, text, html: `ได้รับแล้ว ขอบคุณ ผู้ดูแลจะอ่านเร็ว ๆ นี้${num ? ` (เรื่องที่ #${num})` : ""}` };
     else {
-      const body = `เรื่อง: ${names}\n${text}\n${location.href}`, repo = APP.config.repo;
-      CT.sent = { ok: false, text, html: `ส่งอัตโนมัติไม่ได้ (ยังไม่ได้ตั้งคิว) · <button class="linkbtn" data-copy="${esc(body)}">คัดลอกข้อความ</button>${repo ? ` · <a target="_blank" rel="noopener" href="https://github.com/${esc(repo)}/issues/new?labels=contact&title=${enc(`[ติดต่อ] ${names}`)}&body=${enc(body)}">เปิด GitHub Issue</a>` : ""}` };
+      const body = `เรื่อง: ${names}\n${text}\n${pageLink()}`;
+      CT.sent = { ok: false, text, html: `ส่งอัตโนมัติไม่ได้ (ยังไม่ได้ตั้งคิว) · <button class="linkbtn" data-copy="${esc(body)}">คัดลอกข้อความ</button>` };
     }
     drawContact();
   }
@@ -317,8 +319,8 @@
         return [`<button class="nav yrbtn" data-act="navyr" data-y="${y}" aria-expanded="${open}" aria-controls="yr-${y}"><span>${esc(yearName(y))}</span><small>${bs.length}</small><i class="chev" aria-hidden="true"></i></button>`,
           `<div class="yrlist" id="yr-${y}"${open ? "" : " hidden"}>${bs.map((b) => `<a class="nav ${cur === b.id ? "on" : ""}" href="${lecMode ? `#/lec/${enc(b.id)}` : `#/b/${enc(b.id)}`}" style="--blk:${esc(b.color || "var(--artery)")}"><i class="dot"></i>${esc(b.name)}</a>`).join("")}</div>`];
       }),
-      // bottom of the menu: contact + credit (phones use the page footer instead)
-      `<div class="sidefoot"><button class="nav sidecontact" data-act="contact" aria-controls="cpanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ติดต่อผู้ดูแล</button><small class="sidecredit">Powered by Kelvin and Fin</small></div>`,
+      // bottom of the menu: contact (phones use the page footer instead)
+      `<div class="sidefoot"><button class="nav sidecontact" data-act="contact" aria-controls="cpanel"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>ติดต่อผู้ดูแล</button></div>`,
     ].join("");
     const IC = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const ICONS = {
@@ -1319,7 +1321,7 @@
     }
   }
 
-  const ML = { $, esc, enc, main, APP, S, visibleBlocks, findBlock, findSet, setOff, docOf, findQuestion, examsOf, allExams, armed, toast, parseHash, notFound,
+  const ML = { $, esc, enc, main, APP, S, visibleBlocks, findBlock, findSet, setOff, docOf, findQuestion, examsOf, allExams, armed, toast, pageLink, parseHash, notFound,
     route: () => route(), prog: () => PROG, saveProg, syncSoon };
   const QZ = window.MedLibQuizUI(ML);
 

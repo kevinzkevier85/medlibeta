@@ -49,7 +49,7 @@ Worker `medlib` → **Settings** → **Variables and Secrets** → **Add**
 | `DRIVE_API_KEY` | **Secret** | key จากขั้น 4.1 |
 | `GITHUB_TOKEN` | **Secret** | token จากขั้น 4.2 |
 | `GITHUB_REPO` | Text | `kevinzkevier85/medlibeta` |
-| `ALLOWED_ORIGINS` | Text | `https://kevinzkevier85.github.io,https://medlibeta.pages.dev,http://localhost:8765,http://127.0.0.1:8765` |
+| `ALLOWED_ORIGINS` | Text | `https://medlibeta.pages.dev,http://localhost:8765,http://127.0.0.1:8765` |
 
 กด **Deploy** อีกครั้งถ้ามีปุ่มขึ้น
 
@@ -81,7 +81,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -H "Origin: https://evil.example" "<URL
 ## 7. ให้เว็บใช้ Worker
 1. สร้าง branch ใหม่ (เช่น `kevin-worker-url`) แก้ `site.json`:
    ```json
-   { "drive_proxy_url": "<URL>", "report_url": "", "repo": "kevinzkevier85/medlibeta" }
+   { "drive_proxy_url": "<URL>", "report_url": "", "site_url": "https://medlibeta.pages.dev/" }
    ```
    (`report_url` เว้นว่างได้ เว็บใช้ `drive_proxy_url` แทน)
 2. เปิด PR ให้อีกคนตรวจ แล้ว merge
