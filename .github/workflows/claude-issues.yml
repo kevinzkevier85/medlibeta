@@ -4,6 +4,9 @@
 #   GitHub repo → Settings → Secrets and variables → Actions → New repository secret
 #   ชื่อ CLAUDE_CODE_OAUTH_TOKEN (หรือใช้ ANTHROPIC_API_KEY ก็ได้)
 # ถ้าโทเค็นของคนหนึ่งหมด อีกคนเปลี่ยนค่า secret เป็นของตัวเองแทนได้
+# โทเค็นต้องมาจากบัญชีส่วนตัว (Pro/Max) · บัญชีองค์กร (Team/Enterprise) ที่ปิดสิทธิ์ใช้ Claude Code
+#   จะพังด้วย "oauth_not_allowed_for_organization" ทุกรอบ → เปลี่ยน secret หรือใช้ ANTHROPIC_API_KEY
+# ถ้าตั้ง ANTHROPIC_API_KEY ไว้ จะใช้ key นั้นก่อนโทเค็น (secret ที่ไม่ได้ตั้งจะว่างและถูกข้าม)
 name: Claude แก้ issue
 on:
   issues:
@@ -30,6 +33,7 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           show_full_output: true
           prompt: |
             อ่าน CLAUDE.md หัวข้อ "รับปัญหาจาก GitHub issue" และ HANDOFF.md แล้วแก้ issue #${{ github.event.issue.number }} ของ repo นี้
