@@ -943,9 +943,9 @@
     "D": "Adventitia",
     "E": "Muscularis externa with both skeletal and smooth muscle"
    },
-   "answer": "D",
-   "answer_status": "disputed",
-   "explanation": "หลอดอาหารส่วนกลาง: muscularis externa เป็นกล้ามเนื้อผสม skeletal + smooth (ชั้นนอกเป็น adventitia)",
+   "answer": "E",
+   "answer_status": "verified",
+   "explanation": "หลอดอาหารส่วนกลางมีลักษณะจำเพาะคือ muscularis externa เป็นกล้ามเนื้อผสม skeletal + smooth muscle",
    "refs": [
     {
      "paper": "MCQ50",
@@ -968,13 +968,13 @@
     "middle esophagus"
    ],
    "option_why": {
-    "A": "mucosa มีทุกส่วน",
-    "B": "submucosa มีทุกส่วน",
-    "C": "muscularis mucosae มีทุกส่วน",
-    "D": "✓ ตามเฉลย (ลักษณะเฉพาะส่วนกลาง: กล้ามเนื้อผสม/adventitia)",
-    "E": "muscularis externa ผสม skeletal+smooth คือลักษณะส่วนกลาง (AI)"
+    "A": "mucosa พบได้ตลอดทุกส่วนของหลอดอาหาร ไม่จำเพาะส่วนกลาง",
+    "B": "submucosa พบได้ตลอดทุกส่วนของหลอดอาหาร ไม่จำเพาะส่วนกลาง",
+    "C": "muscularis mucosae พบได้ตลอดทุกส่วนของหลอดอาหาร",
+    "D": "adventitia หุ้มหลอดอาหารส่วนอกทั้งหมด ไม่ได้จำเพาะเฉพาะส่วนกลาง",
+    "E": "✓ muscularis externa ผสมทั้ง skeletal และ smooth muscle คือลักษณะเฉพาะของ middle esophagus"
    },
-   "audit_note": "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน muscularis externa ไว้ข้างๆ) · ช้อยส์ E AI เติมให้ครบ 5 ตัว · ไม่มีเฉลยต้นฉบับ AI ทำเฉลยให้"
+   "audit_note": "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน muscularis externa ไว้ข้างๆ) · ช้อยส์ E AI เติมให้ครบ 5 ตัว · แก้เฉลยตาม issue #119/#124: ต้นฉบับไม่ได้วงช้อยส์แต่ผู้เฉลยเขียนข้าง ๆ ว่า muscularis externa (skeletal + smooth muscle) ซึ่งตรงกับช้อยส์ E ที่เติมเข้ามา"
   },
   {
    "id": "GI-50-MCQ-019",
@@ -2047,9 +2047,9 @@
     "D": "Barrett's esophagus",
     "E": "GERD"
    },
-   "answer": "E",
-   "answer_status": "disputed",
-   "explanation": "Achalasia เกิดจากการสูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus (ช้อยส์ที่ AI แทน ตามเฉลย)",
+   "answer": "A",
+   "answer_status": "verified",
+   "explanation": "Achalasia เกิดจากการสูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus ทำให้ LES ไม่คลายตัว",
    "refs": [
     {
      "paper": "MCQ50",
@@ -2074,18 +2074,26 @@
    "tags": [],
    "source": "import",
    "audit_ref": "gi_50_MCQ_038",
-   "key_concept": "• idiopathic หรือ Chagas\n• LES ไม่คลาย\n• manometry ยืนยัน",
+   "key_concept": "• idiopathic หรือ Chagas disease (Trypanosoma cruzi)\n• LES ไม่คลายและขาด peristalsis → bird's beak\n• ยืนยันด้วย esophageal manometry",
+   "mechanism": [
+    {
+     "s": "สูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus",
+     "answer": true
+    },
+    "LES ไม่คลายตัวขณะกลืนและขาด peristalsis",
+    "อาหารค้างในหลอดอาหาร เกิด achalasia"
+   ],
    "key_phrases": [
     "cause of achalasia"
    ],
    "option_why": {
-    "A": "esophageal ring ไม่ใช่สาเหตุ",
-    "B": "esophageal ring ไม่ใช่สาเหตุ",
-    "C": "esophagitis ไม่ใช่สาเหตุ",
-    "D": "Barrett ไม่ใช่สาเหตุ",
-    "E": "✓ loss of inhibitory (NO/VIP) neurons (ตามเฉลย)"
+    "A": "✓ สูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus ทำให้ LES ไม่คลายตัว",
+    "B": "esophageal ring (เช่น Schatzki ring) ทำให้กลืนติดเป็นพัก ๆ ไม่ใช่สาเหตุ achalasia",
+    "C": "esophagitis เป็นการอักเสบของเยื่อบุหลอดอาหาร ไม่ใช่สาเหตุ achalasia",
+    "D": "Barrett's esophagus เป็น metaplasia จากกรดไหลย้อนเรื้อรัง",
+    "E": "GERD เกิดจาก LES คลายตัวผิดปกติ ตรงข้ามกับ achalasia ที่ LES ไม่คลาย"
    },
-   "audit_note": "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน 'ไม่มีช้อย') AI แทนช้อยส์ A (Esophageal web) ด้วยคำตอบที่ถูก · ช้อยส์ A AI เติมให้ครบ 5 ตัว · ไม่มีเฉลยต้นฉบับ AI ทำเฉลยให้"
+   "audit_note": "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน 'ไม่มีช้อย') AI แทนช้อยส์ A (Esophageal web) ด้วยคำตอบที่ถูก · ช้อยส์ A AI เติมให้ครบ 5 ตัว · แก้เฉลยตาม issue #126/#134: ต้นฉบับเขียนว่าไม่มีช้อยส์ (nerve destruction / NO ลดลง) และได้แทนช้อยส์ A ด้วยคำตอบที่ถูกต้องแล้ว"
   },
   {
    "id": "GI-50-MCQ-041",
@@ -3625,7 +3633,7 @@
    },
    "answer": "E",
    "answer_status": "verified",
-   "explanation": "ภาพยืนเห็นลมใต้กระบังลม + colon ขยาย = large bowel obstruction with pneumoperitoneum",
+   "explanation": "ดูทั้ง 2 ภาพประกอบกัน: ซ้าย (ท่ายืน) เห็นลมใต้กะบังลม + ขวา (ท่านอน) เห็น colon โป่งพอง = LBO with pneumoperitoneum",
    "refs": [
     {
      "paper": "MCQ50",
@@ -3656,13 +3664,14 @@
     "constipation"
    ],
    "option_why": {
-    "A": "ileus ไม่มี free air",
-    "B": "perforation อย่างเดียวไม่ครบ",
-    "C": "SBO เห็นลำไส้เล็กขยาย",
-    "D": "LBO อย่างเดียวไม่ครบ",
-    "E": "✓ LBO with pneumoperitoneum"
+    "A": "ileus ไม่มี free air ใต้กะบังลม",
+    "B": "perforation อย่างเดียวอธิบายไม่ครบเพราะภาพขวาเห็น colon โป่งพองมากด้วย",
+    "C": "SBO จะเห็นลำไส้เล็กโป่งอยู่กลางท้อง มี valvulae conniventes",
+    "D": "LBO อย่างเดียวไม่ครบ เพราะภาพซ้ายเห็นลมใต้กะบังลมด้วย",
+    "E": "✓ LBO with pneumoperitoneum (จากภาพยืน + ภาพนอนของผู้ป่วยคนเดียวกัน)"
    },
-   "image": "img/GI-50-MCQ-078.jpg"
+   "image": "img/GI-50-MCQ-078.jpg",
+   "image_caption": "ภาพทั้ง 2 ภาพเป็นผู้ป่วยคนเดียวกัน (ซ้าย: ท่ายืน upright · ขวา: ท่านอนหงาย supine) ให้ดูประกอบกัน"
   },
   {
    "id": "GI-50-MCQ-079",

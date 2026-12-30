@@ -111,16 +111,13 @@
    "issues": [
     "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน muscularis externa ไว้ข้างๆ)"
    ],
-   "flags": [
-    "needs_review"
-   ],
-   "explanation": "หลอดอาหารส่วนกลาง: muscularis externa เป็นกล้ามเนื้อผสม skeletal + smooth (ชั้นนอกเป็น adventitia)",
+   "explanation": "หลอดอาหารส่วนกลางมีลักษณะจำเพาะคือ muscularis externa เป็นกล้ามเนื้อผสม skeletal + smooth muscle",
    "option_why": {
-    "A": "mucosa มีทุกส่วน",
-    "B": "submucosa มีทุกส่วน",
-    "C": "muscularis mucosae มีทุกส่วน",
-    "D": "✓ ตามเฉลย (ลักษณะเฉพาะส่วนกลาง: กล้ามเนื้อผสม/adventitia)",
-    "E": "muscularis externa ผสม skeletal+smooth คือลักษณะส่วนกลาง (AI)"
+    "A": "mucosa พบได้ตลอดทุกส่วนของหลอดอาหาร ไม่จำเพาะส่วนกลาง",
+    "B": "submucosa พบได้ตลอดทุกส่วนของหลอดอาหาร ไม่จำเพาะส่วนกลาง",
+    "C": "muscularis mucosae พบได้ตลอดทุกส่วนของหลอดอาหาร",
+    "D": "adventitia หุ้มหลอดอาหารส่วนอกทั้งหมด ไม่ได้จำเพาะเฉพาะส่วนกลาง",
+    "E": "✓ muscularis externa ผสมทั้ง skeletal และ smooth muscle คือลักษณะเฉพาะของ middle esophagus"
    },
    "key_concept": "• บน 1/3 skeletal, กลางผสม, ล่าง smooth\n• adventitia ไม่มี serosa\n• stratified squamous non-keratinized",
    "key_phrases": [
@@ -464,18 +461,23 @@
    "issues": [
     "ต้นฉบับไม่มีช้อยส์ที่ถูก (ผู้เฉลยเขียน 'ไม่มีช้อย') AI แทนช้อยส์ A (Esophageal web) ด้วยคำตอบที่ถูก"
    ],
-   "flags": [
-    "needs_review"
-   ],
-   "explanation": "Achalasia เกิดจากการสูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus (ช้อยส์ที่ AI แทน ตามเฉลย)",
+   "explanation": "Achalasia เกิดจากการสูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus ทำให้ LES ไม่คลายตัว",
    "option_why": {
-    "A": "esophageal ring ไม่ใช่สาเหตุ",
-    "B": "esophageal ring ไม่ใช่สาเหตุ",
-    "C": "esophagitis ไม่ใช่สาเหตุ",
-    "D": "Barrett ไม่ใช่สาเหตุ",
-    "E": "✓ loss of inhibitory (NO/VIP) neurons (ตามเฉลย)"
+    "A": "✓ สูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus ทำให้ LES ไม่คลายตัว",
+    "B": "esophageal ring (เช่น Schatzki ring) ทำให้กลืนติดเป็นพัก ๆ ไม่ใช่สาเหตุ achalasia",
+    "C": "esophagitis เป็นการอักเสบของเยื่อบุหลอดอาหาร ไม่ใช่สาเหตุ achalasia",
+    "D": "Barrett's esophagus เป็น metaplasia จากกรดไหลย้อนเรื้อรัง",
+    "E": "GERD เกิดจาก LES คลายตัวผิดปกติ ตรงข้ามกับ achalasia ที่ LES ไม่คลาย"
    },
-   "key_concept": "• idiopathic หรือ Chagas\n• LES ไม่คลาย\n• manometry ยืนยัน",
+   "key_concept": "• idiopathic หรือ Chagas disease (Trypanosoma cruzi)\n• LES ไม่คลายและขาด peristalsis → bird's beak\n• ยืนยันด้วย esophageal manometry",
+   "mechanism": [
+    {
+     "s": "สูญเสีย inhibitory neurons (NO/VIP) ใน myenteric plexus",
+     "answer": true
+    },
+    "LES ไม่คลายตัวขณะกลืนและขาด peristalsis",
+    "อาหารค้างในหลอดอาหาร เกิด achalasia"
+   ],
    "key_phrases": [
     "cause of achalasia"
    ]
@@ -1918,13 +1920,13 @@
    ]
   },
   "78": {
-   "explanation": "ภาพยืนเห็นลมใต้กระบังลม + colon ขยาย = large bowel obstruction with pneumoperitoneum",
+   "explanation": "ดูทั้ง 2 ภาพประกอบกัน: ซ้าย (ท่ายืน) เห็นลมใต้กะบังลม + ขวา (ท่านอน) เห็น colon โป่งพอง = LBO with pneumoperitoneum",
    "option_why": {
-    "A": "ileus ไม่มี free air",
-    "B": "perforation อย่างเดียวไม่ครบ",
-    "C": "SBO เห็นลำไส้เล็กขยาย",
-    "D": "LBO อย่างเดียวไม่ครบ",
-    "E": "✓ LBO with pneumoperitoneum"
+    "A": "ileus ไม่มี free air ใต้กะบังลม",
+    "B": "perforation อย่างเดียวอธิบายไม่ครบเพราะภาพขวาเห็น colon โป่งพองมากด้วย",
+    "C": "SBO จะเห็นลำไส้เล็กโป่งอยู่กลางท้อง มี valvulae conniventes",
+    "D": "LBO อย่างเดียวไม่ครบ เพราะภาพซ้ายเห็นลมใต้กะบังลมด้วย",
+    "E": "✓ LBO with pneumoperitoneum (จากภาพยืน + ภาพนอนของผู้ป่วยคนเดียวกัน)"
    },
    "key_concept": "• cecum > 9 cm เสี่ยงแตก\n• สาเหตุ: มะเร็ง, volvulus\n• ผ่าตัดฉุกเฉิน",
    "key_phrases": [
