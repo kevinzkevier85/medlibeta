@@ -1452,7 +1452,7 @@
    },
    "answer": "C",
    "answer_status": "verified",
-   "explanation": "Vegan หลายปี → B12 deficiency → macrocytic anemia + hypersegmented neutrophil + ชา (neuropathy)",
+   "explanation": "Vegan หลายปี → B12 deficiency → macrocytic anemia + hypersegmented neutrophil + อาการชา (neuropathy)",
    "refs": [
     {
      "paper": "MCQ52",
@@ -1476,7 +1476,7 @@
    "tags": [],
    "source": "import",
    "audit_ref": "gi_52_MCQ_025",
-   "key_concept": "• B12 มีเฉพาะในสัตว์\n• neuro: subacute combined degeneration\n• MMA สูงใน B12",
+   "key_concept": "• ขาดทั้ง B12 และ folate ทำให้ macrocytic anemia + hypersegmented neutrophil เหมือนกัน\n• แยกด้วยอาการชา (subacute combined degeneration) และอาหาร: B12 มีในสัตว์ + ทำ neuropathy (MMA สูง), folate มีในผักใบเขียว + ไม่ทำ neuropathy",
    "mechanism": [
     {
      "s": "ขาด vitamin B12",
@@ -1491,11 +1491,11 @@
     "strict vegan diet"
    ],
    "option_why": {
-    "A": "B6 → microcytic/neuropathy",
-    "B": "vitamin C → scurvy",
-    "C": "✓ vitamin B12",
-    "D": "folate ไม่ทำ neuropathy",
-    "E": "vitamin D → กระดูก"
+    "A": "B6 ขาดทำให้ microcytic (sideroblastic) anemia ไม่ใช่ macrocytic",
+    "B": "vitamin C ขาดทำให้ scurvy เลือดออกตามไรฟัน ไม่ใช่ macrocytic anemia",
+    "C": "✓ vitamin B12 มีเฉพาะในอาหารจากสัตว์ (คนกิน vegan เสี่ยงขาด) ทำให้ทั้ง macrocytic anemia และ neuropathy",
+    "D": "folate ทำให้ macrocytic anemia เหมือนกัน (L21 หน้า 14) แต่ไม่ทำให้ชาปลายมือปลายเท้า และคนกิน vegan ได้ folate จากผักใบเขียวมากอยู่แล้ว",
+    "E": "vitamin D ขาดทำให้ osteomalacia ปวดกระดูก ไม่ใช่ซีดและชา"
    }
   },
   {
@@ -5599,7 +5599,7 @@
    },
    "answer": "B",
    "answer_status": "verified",
-   "explanation": "SAAG 1.9 (สูง) ในคน alcoholic liver disease = ascites จาก cirrhosis (portal hypertension)",
+   "explanation": "SAAG 1.9 (≥ 1.1 = portal HT) ร่วมกับประวัติ alcoholic liver disease → liver cirrhosis (ต้นฉบับจำค่า ascitic protein ตกหล่น)",
    "refs": [
     {
      "paper": "MCQ52",
@@ -5624,18 +5624,19 @@
    "tags": [],
    "source": "import",
    "audit_ref": "gi_52_MCQ_098",
-   "key_concept": "• ปวดท้อง+ไข้ต้องเจาะหา SBP\n• SAAG ไม่ขึ้นกับการติดเชื้อ\n• alcohol → cirrhosis",
+   "key_concept": "• ปวดท้อง+ไข้ในคนไข้ cirrhosis ต้องเจาะตรวจหา SBP (PMN ≥ 250)\n• SAAG ≥ 1.1 = portal HT (แยก cirrhosis vs cardiac ด้วย ascitic protein < 2.5 vs ≥ 2.5)\n• SAAG ไม่เปลี่ยนแปลงแม้มี SBP ร่วม",
    "key_phrases": [
     "alcoholic liver disease",
     "SAAG: 1.9 g/dL (high)"
    ],
    "option_why": {
-    "A": "cardiac ไม่มีประวัติหัวใจ",
-    "B": "✓ liver cirrhosis",
-    "C": "nephrotic SAAG ต่ำ",
-    "D": "peritonitis SAAG ต่ำ",
-    "E": "TB peritonitis SAAG ต่ำ"
-   }
+    "A": "cardiac ascites ให้ SAAG สูงเหมือนกัน (แต่ ascitic protein ≥ 2.5) รายนี้มีประวัติโรคตับจากสุราและไม่มีประวัติหัวใจ",
+    "B": "✓ liver cirrhosis (portal HT จาก alcoholic liver disease)",
+    "C": "nephrotic syndrome ให้ SAAG ต่ำ (< 1.1)",
+    "D": "peritonitis ให้ SAAG ต่ำ (< 1.1)",
+    "E": "TB peritonitis ให้ SAAG ต่ำ (< 1.1)"
+   },
+   "audit_note": "ต้นฉบับจำค่าแล็บไม่ครบ (ผู้เฉลยต้นฉบับระบุว่าข้อสอบจริงให้ค่า ascitic fluid protein เหมือนข้อ 97 ด้วย เพื่อแยก cirrhosis กับ cardiac ascites)"
   },
   {
    "id": "GI-52-MCQ-099",
